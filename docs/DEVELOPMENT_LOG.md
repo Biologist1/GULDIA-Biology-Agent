@@ -1,0 +1,187 @@
+# Mühendislik geliştirme günlüğü
+
+## GULDIA — Biology Agent
+
+Bu günlük gerçek işlem tarihlerini, teknik kararları,
+kanıtları, test sonuçlarını ve sonraki adımları kaydeder.
+Doğrulanmamış sonuçlar tamamlanmış olarak gösterilmez.
+
+## LOG-001 — 2026-12-14
+
+**Konu:** Bağımsız NLP projesinin kaynak kod envanteri
+ve GitHub deposunun oluşturulması.
+
+**Gerçekleşen:** Yerel WSL Ubuntu ortamındaki NLP
+kaynak kodlarımı, algoritmalarımı, deney betiklerimi
+ve uygulama arayüzümü listeledim.
+
+GULDIA-Biology-Agent adlı özel GitHub deposunu oluşturdum.
+
+**Karar:** NLP projemi CAMIID-Guldia projesinden
+bağımsız olarak geliştireceğim.
+
+**Doğrulama:** GitHub depo erişimi, yazma yetkisi,
+Git 2.53.0 ve GitHub CLI kurulumu doğrulandı.
+
+**Durum:** Kaynak kod aktarımı henüz yapılmadı.
+
+## LOG-002 — 2026-12-14
+
+**Konu:** Kaynak kodların güvenli yedeklenmesi.
+
+**Gerçekleşen:** Python, Bash, HTML, deney kodları
+ve bilimsel bilgi tabanımı yerel arşiv olarak yedekledim.
+
+**Doğrulama:**
+
+- Arşiv boyutu: 91 KB.
+- Arşiv girdi sayısı: 86.
+- GZIP bütünlük testi: Başarılı.
+- SHA-256:
+  70355ea7f9eab426a433750475efedd4e75bcfeb797638ecc85cbe504ee44e18
+
+**Karar:** Orijinal kaynak kod yedeğini koruyacağım.
+
+**Durum:** Yedekleme tamamlandı.
+
+## LOG-003 — 2026-12-14
+
+**Konu:** Yerel Git deposu ve güvenli dosya politikası.
+
+**Gerçekleşen:** Yerel Git depomu main dalıyla
+başlattım. Allowlist tabanlı .gitignore oluşturdum.
+
+**Karar:** Kaynak kodları ve teknik belgeleri sürüm
+kontrolüne alacağım. Ses kayıtları, loglar, bilimsel
+PDF kaynakları, deney verileri, erişim bilgileri
+ve eski geçici yedekleri aktarım dışında tutacağım.
+
+**Doğrulama:** Belirlenen dışlama kuralları
+git check-ignore komutuyla doğrulandı.
+
+**Durum:** Yerel Git yapılandırması tamamlandı.
+
+## LOG-004 — 2026-12-14
+
+**Konu:** Kaynak kod güvenlik ön taraması.
+
+**Gerçekleşen:** 56 kaynak kod dosyamı gömülü API
+anahtarları ve olası erişim bilgileri açısından taradım.
+
+**Doğrulama:**
+
+- Taranan dosya: 56.
+- Şüpheli bulgu: 0.
+- Ön tarama sonucu: PASS.
+- Mühendislik günlüğü izin kuralı: OK.
+
+**Sınırlılık:** Düzenli ifade tabanlı ön tarama,
+kapsamlı bir güvenlik denetimi değildir.
+
+**Durum:** Güvenlik ön taraması tamamlandı.
+
+## LOG-005 — 2026-12-14
+
+**Konu:** Sözdizimi ve bağımlılık kontrolleri.
+
+**Gerçekleşen:** Python kaynak kodlarımın AST
+ayrıştırma kontrollerini ve Bash sözdizimi
+testlerini gerçekleştirdim.
+
+**Doğrulama:**
+
+- Başarılı Python kontrolü: 52.
+- Başarısız Python kontrolü: 0.
+- Başarılı Bash kontrolü: 3.
+- CAMIID import referansı: 1.
+- GitHub kimlik doğrulaması: Başarılı.
+
+**Karar:** live_pedagogy.py modülünün bağımlılığı
+nedeniyle camiid_analysis.py korunacak.
+
+**Sınırlılık:** HTML/JavaScript, çalışma zamanı,
+entegrasyon ve uçtan uca testleri henüz yapılmadı.
+
+**Sonraki adım:** Uzak GitHub deposuyla bağlantı
+kurmak ve mevcut Git geçmişini koruyarak kaynak
+kod aktarımını hazırlamak.
+
+**Durum:** Statik ön kontroller tamamlandı.
+
+## LOG-006 — 2026-12-14
+
+**Konu:** Uzak GitHub deposuna bağlantı sırasında
+hash algoritması uyumsuzluğu.
+
+**Gerçekleşen:** Yerel Git depomu uzak GitHub
+deposuna bağlarken aşağıdaki hatayla karşılaştım:
+
+fatal: mismatched algorithms: client sha1; server sha256
+
+**Tanı:** Yerel depo SHA-1, uzak depo ise
+SHA-256 nesne biçimini kullanıyordu.
+
+**Karar:** Kaynak kodlarımı değiştirmeden SHA-256
+tabanlı yeni Git yapılandırması oluşturacağım.
+
+**Durum:** İlk bağlantı başarısız oldu.
+Kaynak kod aktarımı gerçekleştirilmedi.
+
+## LOG-007 — 2026-12-14
+
+**Konu:** SHA-256 tabanlı Git yapılandırmasına geçiş.
+
+**Gerçekleşen:** Ayrı bir SHA-256 Git deposu
+oluşturdum. Uzak GitHub deposunun nesnelerini
+başarıyla yerel ortama indirdim.
+
+Eski SHA-1 Git yapılandırmasını silmeden yedekledim.
+
+**Doğrulama:**
+
+- Yerel nesne biçimi: SHA-256.
+- Uzak depo bağlantısı: Başarılı.
+- Uzak başlangıç commit kimliği: b1096d3.
+- SHA-256 geçiş testi: OK.
+
+**Karar:** GitHub üzerindeki mevcut commit
+geçmişini koruyacağım. Force push kullanmayacağım.
+
+**Durum:** Algoritma uyumsuzluğu giderildi.
+Kaynak kod aktarımı henüz yapılmadı.
+
+## LOG-008 — 2026-12-14
+
+**Konu:** NLP kaynak kodlarının temel sürüm için hazırlanması.
+
+**Gerçekleşen:** Uzak GitHub geçmişini yerel depomla
+eşleştirdim. 56 kaynak kod dosyasını, Git yapılandırmasını
+ve mühendislik günlüğünü staging alanına aldım.
+
+**Doğrulama:** Toplam 58 değişiklik doğrulandı.
+Mevcut README ve uzak commit geçmişi korundu.
+
+**Sınırlılık:** Bağımsız kurulum, entegrasyon ve
+uçtan uca uygulama testleri henüz tamamlanmadı.
+Bilgi tabanı aktarım kapsamı dışında tutuldu.
+
+**Durum:** Commit hazırlığı tamamlandı.
+
+## LOG-009 — 2026-12-14
+
+**Konu:** Git geliştirici kimliği hatasının giderilmesi.
+
+**Gerçekleşen:** İlk commit girişiminde
+Author identity unknown hatasıyla karşılaştım.
+
+**Çözüm:** Projeye özel geliştirici adı ve GitHub
+noreply e-posta yapılandırmasını tanımladım.
+
+**Doğrulama:** Git author ve committer kimlik
+kontrolleri başarılı oldu. Hazırlanan 58 dosya korundu.
+
+**Karar:** Diğer projelerin Git yapılandırmasını
+değiştirmeden yerel proje kimliğini kullanacağım.
+
+**Durum:** Kimlik sorunu giderildi.
+İlk kaynak kod commit'i için ön koşullar sağlandı.

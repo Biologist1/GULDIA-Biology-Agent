@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Güldia Live</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #101e19;
+    color: #f1f5f3;
+    text-align: center;
+    padding: 45px 20px;
+}
+h1 { font-size: 42px; }
+button {
+    padding: 14px 25px;
+    margin: 6px;
+    font-size: 17px;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+}
+#start { background: #58c99b; }
+#stop { background: #efb4b4; }
+#status { color: #9cdbbc; }
+#log {
+    max-width: 700px;
+    margin: 25px auto;
+    text-align: left;
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+</style>
+
+<style id="nlp-hide-microscope">
+img[src*="microscope-image"],
+img[src*="live_microscope"],
+img[src*="EMDS"] {
+    display: none !important;
+}
+</style>
+</head>
+<body>
+
+<h1>GÜLDİA</h1>
+<p>AI-Powered Microscopy Education</p>
+
+<h3 id="status">Bağlantı bekleniyor</h3>
+
+<button id="start">Konuşmaya başla</button>
+<button id="stop">Durdur</button>
+
+
+<div id="microscope" style="margin:25px auto">
+    <img src="/microscope-image"
+         style="width:500px;max-width:95%;
+                border-radius:15px;">
+</div>
+<div id="log"></div>
+
+
+<script>
+let ws, mic, inputCtx, outputCtx, recorder;
+let nextTime = 0;
+let greetingComplete = false;
+let greetingTurnEnded = false;
+
+function enableMicrophone() {
+    if (greetingTurnEnded && sources.size === 0 && vcPending === 0 && vcTurn === null) {
+        greetingComplete = true;
+        status.textContent = "Seni dinliyorum...";
+    }
+}
+
+let sources = new Set();
+
+const status = document.getElementById("status");
+const log = document.getElementById("log");
+const start = document.getElementById("start");
+const stop = document.getElementById("stop");
+
+
+const VC_SR = 24000;
+const CORE = 38400;
+const OVERLAP = 3840;
+const CONTEXT = 5760;
+const HOP = CORE - OVERLAP;
+
+let vcTurn = null;
+let vcChain = Promise.resolve();
+let vcEpoch = 0;
+let vcPending = 0;
+
+function newVoiceTurn() {
+    return {
+        data: new Int16Array(0),
+        id: crypto.randomUUID(),
+        index: 0,
+        start: 0,
+        lastEnd: 0,
+        tail: new Int16Array(0),
+        firstTime: performance.now(),
+        played: false
+    };
+}
+
+
+
+function emitPCM(samples, turn) {
+
+    if (!samples.length) return;
+
+    const bytes = new Uint8Array(
+        samples.buffer,
+        samples.byteOffset,
+        samples.byteLength
+    );
+
+    let binary = "";
+
+    for (const byte of bytes)
+        binary += String.fromCharCode(byte);
+
+    const firstChunk = !turn.played;
+
+    if (firstChunk) {
+
+        console.info(
+            "[VC FIRST AUDIO]",
+            Math.round(
+                performance.now() - turn.firstTime
+            ),
+            "ms"
+        );
+
+        turn.played = true;
+    }
+
+    playAudio(btoa(binary), firstChunk);
+}
+
+function enqueueVoice(job) {
+
+    const epoch = vcEpoch;
+    vcPending++;
+    syncTestMicrophone();
+
+    vcChain = vcChain.then(async () => {
+
+        if (epoch !== vcEpoch) return;
+
+        try {
+
+            await job(epoch);
+
+        } catch (error) {
+
+            if (epoch === vcEpoch) {
+                log.textContent +=
+                    "\nSes dönüşümü hatası: " + error.message;
+                shutdown();
+            }
+
+        } finally {
+
+            if (epoch === vcEpoch) {
+                vcPending--;
+                syncTestMicrophone();
+                enableMicrophone();
+            }
+
+        }
+    });
+}
+
+function queueWindow(turn, start, end, final) {
+
+    const left = Math.max(0, start - CONTEXT);
+    const right = Math.min(
+        turn.data.length, end + CONTEXT
+    );
+
+    // GULDIA_FINAL_PADDING_V1
+    const rawInput = turn.data.slice(left, right);
+    const finalPadding = final ? 7680 : 0;
+
+    const input = new Int16Array(
+        rawInput.length + finalPadding
+    );
+
+    input.set(rawInput);
+
+    if (final) {
+        traceVC("FINAL_WINDOW", {
+            padding_ms: 320,
+            input_samples: input.length
+        });
+    }
+    const index = turn.index++;
+
+    enqueueVoice(async epoch => {
+
+        const response = await fetch("/convert-voice", {
+            method: "POST",
+            headers: {
+                "X-VC-Turn": turn.id,
+                "X-VC-Left": String(left),
+                "X-VC-Index": String(index)
+            },
+            body: input.buffer
+        });
+
+        if (!response.ok)
+            throw new Error("VC HTTP " + response.status);
+
+        const converted = new Int16Array(
+            await response.arrayBuffer()
+        );
+
+        if (epoch !== vcEpoch) return;
+
+        if (converted.length !== input.length)
+            throw new Error("Ses uzunluğu uyuşmuyor");
+
+        const segment = converted.slice(
+            start-left, end-left + finalPadding
+        );
+
+        const n = Math.min(
+            turn.tail.length,
+            segment.length
+        );
+
+        // Onceki pencere ile yumusak gecis.
+        for (let i = 0; i < n; i++) {
+
+            const fade = Math.min(120, n);
+            const midpoint = Math.floor((n-fade)/2);
+            const a = Math.max(0, Math.min(
+                1, (i-midpoint)/Math.max(1, fade-1)
+            ));
+
+            segment[i] = Math.round(
+                turn.tail[i] * (1-a)
+                + segment[i] * a
+            );
+        }
+
+        if (final) {
+
+            emitPCM(segment, turn);
+            
+            turn.tail = new Int16Array(0);
+
+        } else {
+
+            const split = segment.length - OVERLAP;
+
+            emitPCM(segment.slice(0, split), turn);
+
+            turn.tail = segment.slice(split);
+        }
+    });
+
+    turn.lastEnd = end;
+}
+
+function collectVoice(b64) {
+
+    if (!vcTurn)
+        vcTurn = newVoiceTurn();
+
+    const raw = Uint8Array.from(
+        atob(b64), c => c.charCodeAt(0)
+    );
+
+    const incoming = new Int16Array(raw.buffer);
+
+    const merged = new Int16Array(
+        vcTurn.data.length + incoming.length
+    );
+
+    merged.set(vcTurn.data);
+    merged.set(incoming, vcTurn.data.length);
+
+    vcTurn.data = merged;
+    syncTestMicrophone();
+
+    while (
+        vcTurn.data.length >=
+        vcTurn.start + CORE + CONTEXT
+    ) {
+
+        queueWindow(
+            vcTurn,
+            vcTurn.start,
+            vcTurn.start + CORE,
+            false
+        );
+
+        vcTurn.start += HOP;
+    }
+}
+
+function flushVoice() {
+
+    if (!vcTurn) return;
+
+    const turn = vcTurn;
+
+    vcTurn = null;
+
+    if (turn.lastEnd < turn.data.length) {
+
+        queueWindow(
+            turn,
+            turn.start,
+            turn.data.length,
+            true
+        );
+
+    } else {
+
+        enqueueVoice(async epoch => {
+            if (epoch !== vcEpoch) return;
+
+            emitPCM(turn.tail, turn);
+            
+            turn.tail = new Int16Array(0);
+        });
+    }
+}
+
+
+
+function traceVC(event, details = {}) {
+
+    if (event === "UNDERRUN")
+        console.warn("[VC UNDERRUN]", details);
+}
+
+// GULDIA_MIC_TEST_V1
+
+const halfDuplexTest =
+    new URLSearchParams(location.search)
+    .get("halfduplex") !== "0";
+
+const testMutedTracks = new Set();
+
+
+// GULDIA_SYNC_V2
+
+let micReleaseTimer = null;
+
+function voiceBusy() {
+    return (
+        sources.size > 0 ||
+        vcPending > 0 ||
+        vcTurn !== null
+    );
+}
+
+// SOFTWARE_MIC_GATE_V1
+
+let micSoftwareMuted = false;
+
+
+// DUAL_AUDIO_DIAGNOSTICS_V2
+
+let diagnosticActive = false;
+let rawFrames = [];
+let sentFrames = [];
+
+function saveWav(frames, filename) {
+
+    const size = frames.reduce(
+        (n, f) => n + f.byteLength, 0
+    );
+
+    const header = new ArrayBuffer(44);
+    const v = new DataView(header);
+
+    function str(offset, text) {
+        for (let i = 0; i < text.length; i++)
+            v.setUint8(offset+i, text.charCodeAt(i));
+    }
+
+    str(0, "RIFF");
+    v.setUint32(4, 36+size, true);
+    str(8, "WAVE");
+    str(12, "fmt ");
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true);
+    v.setUint32(24, 16000, true);
+    v.setUint32(28, 32000, true);
+    v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true);
+    str(36, "data");
+    v.setUint32(40, size, true);
+
+    const blob = new Blob(
+        [header, ...frames],
+        {type: "audio/wav"}
+    );
+
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.textContent = filename;
+    a.style.display = "block";
+
+    diagnosticPanel.appendChild(a);
+}
+
+const diagnosticPanel = document.createElement("div");
+
+diagnosticPanel.style.cssText =
+    "position:fixed;top:15px;right:15px;" +
+    "z-index:999999;background:white;color:black;" +
+    "padding:15px;border:2px solid green;" +
+    "border-radius:8px;";
+
+const diagnosticButton = document.createElement("button");
+
+diagnosticButton.textContent = "SES KAYDI BASLAT";
+
+function finishDiagnostic() {
+
+    diagnosticActive = false;
+
+    saveWav(rawFrames, "A_ham_mikrofon.wav");
+    saveWav(sentFrames, "B_gonderilen_ses.wav");
+
+    rawFrames = [];
+    sentFrames = [];
+
+    diagnosticButton.textContent = "YENI KAYIT BASLAT";
+}
+
+diagnosticButton.onclick = () => {
+
+    if (diagnosticActive) {
+        finishDiagnostic();
+    } else {
+
+        diagnosticPanel.querySelectorAll("a")
+            .forEach(a => {
+                URL.revokeObjectURL(a.href);
+                a.remove();
+            });
+
+        rawFrames = [];
+        sentFrames = [];
+        diagnosticActive = true;
+
+        diagnosticButton.textContent = "SES KAYDI BITIR";
+    }
+};
+
+diagnosticPanel.appendChild(diagnosticButton);
+
+if (new URLSearchParams(location.search)
+    .get("audio_debug") === "1") {
+
+    document.body.appendChild(diagnosticPanel);
+}
+
+function syncTestMicrophone() {
+
+    if (!halfDuplexTest || !mic) return;
+
+    clearTimeout(micReleaseTimer);
+
+    if (voiceBusy()) {
+
+        micSoftwareMuted = true;
+        traceVC("SOFTWARE_MIC_HOLD");
+
+    } else {
+
+        micReleaseTimer = setTimeout(() => {
+
+            if (voiceBusy()) return;
+
+            micSoftwareMuted = false;
+            traceVC("SOFTWARE_MIC_RELEASE");
+
+        }, 300);
+
+    }
+}
+
+function clearAudio() {
+    traceVC("CLEAR", {
+        caller: (new Error().stack || "")
+            .split("\n").slice(2, 4).join(" ")
+    });
+
+    console.info("[VC TRACE] CLEAR", {
+        sources: sources.size,
+        pending: vcPending
+    });
+
+
+    vcEpoch++;
+    vcPending = 0;
+    vcTurn = null;
+
+    for (const source of sources) {
+        try { source.stop(); } catch (_) {}
+    }
+    sources.clear();
+    syncTestMicrophone();
+    nextTime = 0;
+}
+
+function playAudio(b64, firstChunk = false) {
+    console.info("[VC TRACE] PLAY", {
+        queue_ms: Math.round(
+            (nextTime-outputCtx.currentTime)*1000
+        ),
+        sources: sources.size,
+        pending: vcPending
+    });
+
+
+    const raw = atob(b64);
+    const bytes = Uint8Array.from(
+        raw, c => c.charCodeAt(0)
+    );
+
+    const pcm = new DataView(bytes.buffer);
+    const n = Math.floor(bytes.length / 2);
+
+    const buffer = outputCtx.createBuffer(1, n, 24000);
+    const channel = buffer.getChannelData(0);
+
+    for (let i = 0; i < n; i++) {
+        channel[i] =
+            pcm.getInt16(i * 2, true) / 32768;
+    }
+
+    const previousEnd = nextTime;
+    const queueBefore = nextTime - outputCtx.currentTime;
+
+    const isFirst = typeof firstChunk !== "undefined"
+        ? firstChunk : null;
+
+    const source = outputCtx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(outputCtx.destination);
+
+    if (nextTime < outputCtx.currentTime) {
+        nextTime = outputCtx.currentTime + 0.03;
+    }
+
+    
+    const gap = previousEnd > 0
+        ? Math.max(0, nextTime - previousEnd)
+        : 0;
+
+    traceVC("QUEUE", {
+        queue_ms: Math.round(queueBefore * 1000),
+        gap_ms: Math.round(gap * 1000),
+        duration_ms: Math.round(buffer.duration * 1000),
+        first_chunk: isFirst,
+        audio_state: outputCtx.state
+    });
+
+    if (queueBefore < 0 && previousEnd > 0
+        && isFirst === false) {
+
+        traceVC("UNDERRUN", {
+            deficit_ms: Math.round(-queueBefore * 1000),
+            gap_ms: Math.round(gap * 1000)
+        });
+    }
+
+    source.start(nextTime);
+    nextTime += buffer.duration;
+
+    sources.add(source);
+    syncTestMicrophone();
+
+    source.onended = () => {
+        sources.delete(source);
+    syncTestMicrophone();
+        enableMicrophone();
+    };
+
+    status.textContent = "Güldia konuşuyor...";
+}
+
+async function shutdown() {
+
+    clearAudio();
+
+    if (recorder) recorder.disconnect();
+    if (mic) mic.getTracks().forEach(t => t.stop());
+    if (ws) ws.close();
+
+    if (inputCtx && inputCtx.state !== "closed")
+        await inputCtx.close();
+
+    if (outputCtx && outputCtx.state !== "closed")
+        await outputCtx.close();
+
+    status.textContent = "Bağlantı kapalı";
+    start.disabled = false;
+}
+
+start.onclick = async () => {
+
+    start.disabled = true;
+    greetingComplete = false;
+    greetingTurnEnded = false;
+    status.textContent = "Bağlanıyor...";
+
+    try {
+
+        outputCtx = new AudioContext();
+        inputCtx = new AudioContext({
+            sampleRate: 16000
+        });
+
+        await Promise.all([
+            outputCtx.resume(),
+            inputCtx.resume()
+        ]);
+
+        if (inputCtx.sampleRate !== 16000)
+            throw new Error("16 kHz desteklenmiyor.");
+
+        mic = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                channelCount: 1,
+                echoCancellation: true,
+                noiseSuppression: true
+            }
+        });
+
+        await inputCtx.audioWorklet.addModule("/recorder.js");
+
+        ws = new WebSocket(
+            "ws://" + location.host + "/live"
+        );
+
+        ws.onmessage = (event) => {
+
+            const data = JSON.parse(event.data);
+
+            if (data.ready) {
+
+                const source =
+                    inputCtx.createMediaStreamSource(mic);
+
+                recorder = new AudioWorkletNode(
+                    inputCtx, "recorder"
+                );
+
+                
+recorder.port.onmessage = (event) => {
+
+    const frame = event.data;
+
+    const ready = greetingComplete &&
+        ws.readyState === WebSocket.OPEN;
+
+    const gated = halfDuplexTest &&
+        micSoftwareMuted;
+
+    const output = ready && !gated
+        ? frame
+        : new ArrayBuffer(frame.byteLength);
+
+    if (diagnosticActive) {
+
+        rawFrames.push(frame.slice(0));
+        sentFrames.push(output.slice(0));
+
+        if (rawFrames.length >= 1875)
+            finishDiagnostic();
+    }
+
+    // GATE_AWARE_AUDIO_V1
+
+    if (ready) {
+
+        const pcm = new Uint8Array(output);
+
+        const packet = new Uint8Array(
+            5 + pcm.byteLength
+        );
+
+        // GLD1 protocol signature
+
+        packet.set(
+            [71, 76, 68, 49],
+            0
+        );
+
+        // Microphone gate metadata
+
+        packet[4] = gated ? 1 : 0;
+
+        // Original PCM payload
+
+        packet.set(pcm, 5);
+
+        ws.send(packet.buffer);
+    }
+};
+
+                const mute = inputCtx.createGain();
+                mute.gain.value = 0;
+
+                source.connect(recorder);
+                recorder.connect(mute);
+                mute.connect(inputCtx.destination);
+
+                status.textContent = "Seni dinliyorum...";
+                return;
+            }
+
+            if (data.error) {
+                log.textContent += "\nHata: " + data.error;
+                return;
+            }
+
+            const content = data.serverContent || {};
+
+            if (content.interrupted)
+                clearAudio();
+
+            if (content.inputTranscription?.text)
+                log.textContent +=
+                    "\nÖğrenci: " +
+                    content.inputTranscription.text;
+
+            if (content.outputTranscription?.text)
+                log.textContent +=
+                    "\nGüldia: " +
+                    content.outputTranscription.text;
+
+            for (const part of content.modelTurn?.parts || []) {
+
+                if (part.inlineData?.mimeType?.startsWith("audio/"))
+                    collectVoice(part.inlineData.data);
+            }
+
+            
+    // GULDIA_GENERATION_COMPLETE_V1
+
+    if (content.generationComplete && !content.interrupted) {
+
+        traceVC("GENERATION_COMPLETE");
+
+        flushVoice();
+    }
+
+    if (content.turnComplete) {
+
+        traceVC("TURN_COMPLETE");
+
+        flushVoice();
+        greetingTurnEnded = true;
+        enableMicrophone();
+    }
+
+    if (content.turnComplete)
+                status.textContent = "Seni dinliyorum...";
+        };
+
+        ws.onclose = () => {
+            shutdown();
+        };
+
+    } catch (error) {
+
+        log.textContent += "\nHata: " + error.message;
+        await shutdown();
+    }
+};
+
+stop.onclick = shutdown;
+</script>
+
+</body>
+</html>
