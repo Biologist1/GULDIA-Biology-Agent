@@ -212,3 +212,30 @@ entegrasyon testleri henüz tamamlanmadı.
 
 **Sonraki adım:** Temel sürümün etiketlenmesi
 ve NLP uygulamasının işlevsel doğrulanması.
+
+## LOG-011 — 2026-12-14
+
+**Konu:** NLP temel sürümünün etiketlenmesi.
+
+**Gerçekleşen:** Mevcut kaynak kod sürümümü
+v0.1.0-nlp-baseline etiketiyle sabitledim.
+
+Etiketi yeniden oluşturma girişiminde
+already exists mesajıyla karşılaştım.
+
+**Doğrulama:** Yerel ve uzak sürüm etiketlerinin
+aynı commit kimliğini gösterdiğini doğruladım.
+
+**Karar:** Mevcut etiketi değiştirmeden koruyacağım.
+Sonraki algoritmik geliştirmelerimi bu temel
+sürümle karşılaştıracağım.
+
+**Sınırlılık:** Temel sürüm henüz bağımsız
+kurulum ve uçtan uca işlevsel testlerden
+geçirilmedi.
+
+**Durum:** GitHub sürüm kontrolü hazırlıkları
+tamamlandı.
+
+**Sonraki adım:** NLP uygulamasının mevcut
+işlevlerinin canlı ortamda doğrulanması.
