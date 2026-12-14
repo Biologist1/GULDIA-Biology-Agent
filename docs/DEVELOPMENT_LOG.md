@@ -239,3 +239,39 @@ tamamlandı.
 
 **Sonraki adım:** NLP uygulamasının mevcut
 işlevlerinin canlı ortamda doğrulanması.
+
+## LOG-012 — 2026-12-14
+
+**Konu:** Temel NLP sürümünün canlı ortamda
+işlevsel ön doğrulaması.
+
+**Gerçekleşen:** GÜLDİA uygulamamı start_biology.sh
+üzerinden başlattım. Web arayüzü, WebSocket bağlantısı,
+ses dönüştürme ve ASR denetimini gözlemledim.
+
+**Deney sonuçları:**
+
+- İncelenen konuşma turu: 3.
+- ASR işlem süreleri: 2.512, 0.373, 0.497 saniye.
+- Ortalama ASR işlem süresi: 1.127 saniye.
+- Medyan ASR işlem süresi: 0.497 saniye.
+- ASR çıktı uyumu: 0/3.
+- Ortalama aktif ses oranı: %24.02.
+- Referans transkript doğrulaması: 0/3.
+- Ses dönüştürme HTTP istekleri: 200 OK.
+
+**Teknik tespit:** ASR füzyonu ve bilimsel Shadow
+Mode için canlı çalışma kanıtı elde edilmedi.
+Başlatma betiğinde ilgili ortam değişkenleri
+varsayılan olarak etkinleştirilmiyor.
+
+**Sınırlılık:** Üç turluk pilot deney, ASR
+doğruluğunu veya pedagojik başarıyı kanıtlamaz.
+Python ortamları henüz ortak altyapıyı kullanıyor.
+
+**Karar:** Mevcut kaynak kodunu değiştirmeden
+algoritmaların etkin olduğu kontrollü deney
+yapacağım.
+
+**Durum:** Temel canlı iletişim doğrulandı.
+Algoritmik entegrasyon doğrulaması devam ediyor.
