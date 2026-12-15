@@ -584,3 +584,33 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Tüm kaynaklar için otomatik sayfa düzeyinde metin çıkarımı ve kalite denetimi; kaynak manifesti ve sonrasında token tabanlı chunking.
 
 **Durum:** Hedeflenen 10 kitaplık yerel dosya envanteri tamamlandı.
+
+## LOG-031 — 2026-12-16
+
+**Aşama:** NLP-08.9.4.1
+
+**Konu:** On kitaplık corpusun otomatik sayfa düzeyinde metin çıkarımı kalite taraması.
+
+**Yöntem:** PyMuPDF 2.2 ile tüm PDF sayfalarında get_text("text", sort=True).strip() çalıştırıldı. En az 100 karakter içeren sayfalar TEXT, 1–99 karakter içerenler LOW_TEXT, 0 karakter içerenler EMPTY olarak sınıflandırıldı. Hatalar ayrıca sayıldı. Bu eşik içerik kalitesi için geçici bir tarama ölçütüdür.
+
+| Kaynak | Sayfa | TEXT | LOW_TEXT | EMPTY | Karakter |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Biochemistry Free For All | 3648 | 3647 | 0 | 1 | 6800353 |
+| Environmental Biology | 342 | 312 | 28 | 2 | 714363 |
+| Introduction to Genetics | 413 | 386 | 25 | 2 | 614380 |
+| MEB Biyoloji 10 | 192 | 190 | 0 | 2 | 656008 |
+| MEB Biyoloji 11 | 239 | 237 | 2 | 0 | 774095 |
+| MEB Biyoloji 12 | 213 | 210 | 1 | 2 | 767785 |
+| MEB Biyoloji 9 | 224 | 222 | 2 | 0 | 740592 |
+| Anatomy and Physiology 2e | 1347 | 1328 | 17 | 2 | 4267786 |
+| Biology 2e | 1578 | 1575 | 2 | 1 | 4620928 |
+| Microbiology | 1314 | 1311 | 1 | 2 | 3841132 |
+| Toplam | 9510 | 9418 | 78 | 14 | 23797422 |
+
+**Ölçümler:** TEXT kapsamı %99.03; sayfa işleme hatası 0; süre 69.64 s. CORPUS QUALITY AUDIT: COMPLETE.
+
+**Sınırlılık:** Karakter sayısı bilimsel doğruluğu, metin sırasını, tablo/şekil içeriğini veya OCR gereksinimini tek başına belirlemez. 92 az metinli/boş sayfa ayrıca incelenmelidir. Tarama yalnızca istatistik üretti; metinler kalıcı ara çıktı olarak kaydedilmedi. Kaynak lisansları ve üretim kullanım izinleri henüz doğrulanmadı.
+
+**Sonraki adım:** Kaynak SHA-256 kimlikleri, PDF sayfa numaraları ve kalite etiketleriyle yerel sayfa kayıtları ve kaynak manifesti oluşturmak; sonrasında kaynak uygunluğu ve chunking doğrulaması.
+
+**Durum:** Corpus metin çıkarımı kalite taraması tamamlandı.
