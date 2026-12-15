@@ -886,3 +886,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Test edilmiş corpus_embeddings.py kaynak kodunu GitHub'a aktarmak; ardından ChromaDB kalıcı araştırma indeksini kaynak ve sayfa izlenebilirliğiyle oluşturmak.
 
 **Durum:** Embedding bütünlük ve örnek yeniden üretilebilirlik testi tamamlandı.
+
+## LOG-046 — 2026-12-16
+
+**Konu:** Ses optimizasyonu deneylerinin bağımsız araştırma Notebook'u olarak hazırlanması.
+
+**Gerçekleşen:** v0.1.0-nlp-baseline etiketindeki speech_endpoint_detector.py, audio_provenance.py, asr_audit_service.py ve voice_v1_service.py incelendi. Endpoint ve PCM provenance algoritmalarının kompakt, aynı davranışı hedefleyen uyarlamaları sentetik PCM16 testleriyle bağımsız İngilizce Jupyter Notebook'unda birleştirildi: GULDIA_Real_Time_Speech_Optimization.ipynb. Önceki NLP-08.8.7.13.3–5 ve NLP-08.8.7.14.2–5 canlı deney ölçümleri tarihsel sonuçlar olarak ayrı bölüme alındı.
+
+**Doğrulama:** Notebook hazırlama ortamında tüm kod hücreleri sırasıyla çalıştırıldı; endpoint 8/8, ledger 8/8, toplam 16/16 sentetik test başarılı. nbformat doğrulaması başarılı. Notebook boyutu 16889 bayt. Ham ses veya öğrenci verisi içermiyor.
+
+**Sınırlılık:** Notebook özgün dosyaların birebir kopyası değil, kompakt uyarlamasıdır. Tam canlı ASR, ses dönüştürme, ağ gecikmesi, WER/CER veya TTFA bu Notebook'ta yeniden ölçülmedi. Kaggle üzerinde çalıştırma ve yayımlama henüz gerçekleştirilmedi. LOG-045 embedding doğrulama çıktısının tekrar paylaşılması yeni embedding deneyi olarak kaydedilmedi.
+
+**Sonraki adım:** Notebook'u Kaggle ortamına aktarmak ve orada testleri yeniden çalıştırmak; RAG geliştirmesinde corpus_embeddings.py kaynak kodu aktarımı ve kalıcı ChromaDB pilot indeksine devam etmek.
+
+**Durum:** Ses araştırma Notebook'u hazır; Kaggle aktarımı bekliyor.
