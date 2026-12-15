@@ -868,3 +868,21 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Kalıcı vektör dosyalarının bağımsız bütünlük doğrulaması; kaynak kodunun GitHub'a aktarılması; ChromaDB araştırma pilotu indekslemesi.
 
 **Durum:** Toplu embedding üretimi tamamlandı.
+
+## LOG-045 — 2026-12-16
+
+**Aşama:** NLP-08.9.7.3
+
+**Konu:** Kalıcı embedding verilerinin bağımsız bütünlük ve yeniden üretilebilirlik doğrulaması.
+
+**Yöntem:** embeddings.npy ve chunk_ids.json dosyalarının SHA-256 değerleri summary.json ile karşılaştırıldı. NumPy mmap ile vektör matrisi yeniden okundu; şekil, dtype, sonlu değer, birim norm toleransı ve benzersiz chunk kimliği sırası doğrulandı. Kaynak manifesti ve seçim filtreleri üzerinden kayıt sırası yeniden oluşturuldu. Sabit BGE-M3 revizyonu, CUDA FP16 ve batch 16 ile random.Random(42) tarafından seçilen 32 kayıt yeniden encode edildi; eski ve yeni vektörler kosinüs benzerliğiyle karşılaştırıldı.
+
+**Ölçümler:** (6793, 1024) float32; vektör dosyası 26.54 MiB; minimum norm 0.9997560381889343; maksimum norm 1.0004876852035522. Yeniden encoding örneklemi 32; minimum kosinüs 0.9999880790710449; ortalama kosinüs 0.9999986290931702. Önceden tanımlanan minimum kosinüs eşiği 0.999 aşıldı.
+
+**Doğrulama:** FILE HASHES: PASS; CHUNK ID ORDER: PASS; VECTOR NORMALIZATION: PASS; RE-ENCODING: PASS; EMBEDDING INTEGRITY: PASS. Yerel depo a83b4cc commit'ine fast-forward ile eşitlendi.
+
+**Sınırlılık:** Yeniden encoding testi tüm vektörler yerine 32 örnekle sınırlı. Kosinüs tutarlılığı bilimsel retrieval doğruluğu değildir. 6793 vektör üç kaynaklı yerel araştırma pilotuna aittir; üretim onayı, ChromaDB corpus indekslemesi, canlı RAG ve Kaggle aktarımı henüz gerçekleştirilmedi. corpus_embeddings.py uzak depoya henüz aktarılmadı.
+
+**Sonraki adım:** Test edilmiş corpus_embeddings.py kaynak kodunu GitHub'a aktarmak; ardından ChromaDB kalıcı araştırma indeksini kaynak ve sayfa izlenebilirliğiyle oluşturmak.
+
+**Durum:** Embedding bütünlük ve örnek yeniden üretilebilirlik testi tamamlandı.
