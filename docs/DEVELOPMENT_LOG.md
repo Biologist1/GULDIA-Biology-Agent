@@ -841,3 +841,30 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Yerel araştırma embedding modülünün oluşturulması; kaynak manifesti filtresi, sabit model revizyonu, batch 16, float32 vektörler, chunk kimliği sırası, kalıcı çıktı ve bağımsız doğrulama. Doğrulanmış deneylerin Kaggle Notebook portföyünde yeniden üretilebilir biçimde paylaşılması.
 
 **Durum:** GPU embedding pilotu tamamlandı.
+
+## LOG-044 — 2026-12-16
+
+**Aşama:** NLP-08.9.7.2
+
+**Konu:** Kalıcı toplu bilimsel embedding üretimi.
+
+**Yöntem:** corpus_embeddings.py yerel ortamda oluşturuldu ve py_compile kontrolünden geçirildi. BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181; RTX 5050 Laptop GPU; FP16 model, batch 16, blok 256, max_seq_length 512, normalize edilmiş float32 çıktı. pilot_candidate durumunda, en az 100 token ve PDF sayfası >=21 koşullarını sağlayan 6793 chunk seçildi. Vektörler NumPy memmap ile geçici dizinde üretildi; her blokta boyut, sonlu değer ve birim norm kontrolleri uygulandı. Çıktılar embeddings_pilot_v1 dizinine taşındı.
+
+| Kaynak | Embedding |
+| --- | ---: |
+| Environmental Biology | 493 |
+| Biology 2e | 3481 |
+| Microbiology | 2819 |
+| Toplam | 6793 |
+
+**Ölçümler:** 6793 x 1024 float32 vektör matrisi; 97.829 s; 69.44 chunk/s; peak allocated 1230.66 MiB. Önceki pilot throughput 70.86 chunk/s değerine göre yaklaşık %2.00 düşüş. CORPUS EMBEDDING: PASS. Yerel depo b3a4507 commit'ine fast-forward ile eşitlendi.
+
+**Çıktı SHA-256:**
+- embeddings.npy: 03ca6977002045a821a66dadbf8d3e1a94067955b674a3f19a67626b04072dc8
+- chunk_ids.json: 445d832b70aae23b5c203dca25a71d7242bf50777ddd03fe23b0f9d4ac5d5e3b
+
+**Sınırlılık:** Yerel araştırma pilotu 6793/18891 chunk ile sınırlı. Geçici sayfa/token filtreleri semantik içerik uygunluğunu garanti etmez. Vektör dosyalarının bağımsız yeniden okuma, hash, sıra eşleştirme ve örnek yeniden encoding testi bekliyor. ChromaDB corpus indekslemesi, retrieval validasyonu, canlı RAG entegrasyonu ve Kaggle aktarımı yapılmadı. corpus_embeddings.py henüz uzak depoya aktarılmadı.
+
+**Sonraki adım:** Kalıcı vektör dosyalarının bağımsız bütünlük doğrulaması; kaynak kodunun GitHub'a aktarılması; ChromaDB araştırma pilotu indekslemesi.
+
+**Durum:** Toplu embedding üretimi tamamlandı.
