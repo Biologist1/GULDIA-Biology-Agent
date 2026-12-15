@@ -540,3 +540,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Güncel corpus envanterini yeniden ölçmek ve eksik uluslararası kaynakları tamamlamak.
 
 **Durum:** MEB indirmeleri başarılı; içerik doğrulaması bekliyor.
+
+## LOG-028 — 2026-12-16
+
+**Aşama:** NLP-08.9.3.3 — Yerel corpus kaynak aktarımı.
+
+**Gerçekleşen:** Environmental Biology PDF dosyası Windows İndirilenler klasöründen data/corpus/pdfs/environmental_biology.pdf yoluna kopyalandı. Yerel dizin listesinde 9 PDF ve yaklaşık 705 MiB toplam boyut görüldü.
+
+**Hata:** Anatomy and Physiology 2e dosyasının beklenen Windows Downloads yolunda bulunamaması nedeniyle cp: cannot stat / No such file or directory hatası oluştu.
+
+**Sınırlılık:** Yeni PDF dosyalarının sayfa sayıları, hash değerleri ve metin çıkarım kalitesi henüz ölçülmedi. Anatomi kitabının yerel konumu belirlenmedi.
+
+**Sonraki adım:** Windows kullanıcı dizininde anatomi PDF dosyasını aramak ve bulunan nüshayı doğrulayarak corpus dizinine aktarmak.
+
+**Durum:** Environmental Biology aktarımı başarılı; anatomi aktarımı bekliyor.
