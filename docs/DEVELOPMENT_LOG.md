@@ -662,3 +662,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** BGE-M3 tokenizer ile kaynak ve sayfa izlenebilirliğini koruyan örtüşmeli token tabanlı chunking algoritması geliştirmek.
 
 **Durum:** Kaynak kod aktarımı tamamlandı.
+
+## LOG-035 — 2026-12-16
+
+**Aşama:** NLP-08.9.5.1
+
+**Konu:** Token tabanlı chunking modülü oluşturma girişimi.
+
+**Hata:** Bash noclobber (set -C) etkin olduğundan mevcut corpus_chunking.py dosyasının üzerine yazma girişimi engellendi: cannot overwrite existing file.
+
+**Doğrulama:** Git pull çıktısı Already up to date. Yeni dosya yazımı ve ardından planlanan syntax/çalışma zamanı testleri tamamlanmadı.
+
+**Sonraki adım:** Mevcut modülün içeriğini, Git durumunu ve chunks_v1 çıktı dizinini salt okunur biçimde incelemek. Mevcut dosyayı koruyarak uygun sürüm ve test stratejisini belirlemek.
+
+**Durum:** İlk oluşturma girişimi durdu; mevcut modülün işlevi henüz doğrulanmadı.
