@@ -494,3 +494,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Eksik yerel kaynakların tamamlanması ve tüm PDF'ler için kaynak manifesti ile sayfa düzeyinde metin çıkarımı kalite kontrolü.
 
 **Durum:** Yerel corpus envanteri tamamlandı.
+
+## LOG-025 — 2026-12-16
+
+**Aşama:** NLP-08.9.3.2 — MEB corpus kapsamının genişletilmesi.
+
+**Kaynak seçimi:** Yerel envanterde yalnızca 9. sınıf MEB biyoloji kitabı bulunduğundan 10, 11 ve 12. sınıf ders kitapları da hedef corpus kapsamına alındı. 2026–2027 eğitim öğretim yılında 9–11. sınıflarda Türkiye Yüzyılı Maarif Modeli, 12. sınıfta önceki program uygulanmaktadır (OGM duyurusu: https://ogm.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-turkiye-yuzyili-maarif-modeli-taslak-cerceve-planlar-yayimlandi/icerik/2633/tr).
+
+- 10. sınıf: https://tymm.meb.gov.tr/kitap/71/biyoloji-dersi-10sinif-ders-kitabi (13.10.2026 güncellemesi).
+- 11. sınıf: https://tymm.meb.gov.tr/kitap/400/biyoloji-dersi-11sinif-ders-kitabi (04.10.2026 güncellemesi).
+- 12. sınıf: https://ogm-large-cdn.eba.gov.tr/materyal/Etkilesimlikitap/79cbecfa-b783-4472-9ba2-3933ffeb9b72/pdf.pdf (MEB/EBA sunucusuna işaret eden kaynak bağlantısı).
+
+**Sınırlılık:** PDF dosyaları henüz yerel ortamda indirilip açılmadı. Baskı, sayfa sayısı, SHA-256 ve yeniden kullanım izinleri doğrulanacak. Ücretsiz erişim açık lisans anlamına gelmez.
+
+**Durum:** Kaynak bağlantıları belirlendi; indirme ve envanter doğrulaması bekliyor.
