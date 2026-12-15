@@ -275,3 +275,38 @@ yapacağım.
 
 **Durum:** Temel canlı iletişim doğrulandı.
 Algoritmik entegrasyon doğrulaması devam ediyor.
+
+## LOG-013 — 2026-12-16
+
+**Aşama:** NLP-08.9.1 ve NLP-08.9.2
+
+**Konu:** Bilimsel corpus, mevcut bilgi tabanı
+ve donanım altyapısının doğrulanması.
+
+**Doğrulanan bulgular:**
+
+- Yerel PDF sayısı: 5.
+- Corpus boyutu: yaklaşık 486 MiB.
+- JSON bilgi tabanı dosyası: 4.
+- Processed ve indexes dizinleri boş.
+- Bilgi erişim algoritmaları mevcut.
+- Git çalışma dizini temiz.
+- Sistem Python sürümü: 3.14.4.
+- GPU: NVIDIA RTX 5050.
+- GPU belleği: 8151 MiB.
+- WSL RAM: 7.6 GiB.
+- Kullanılabilir disk: 923 GB.
+- NVIDIA sürücüsünün CUDA desteği: 13.3.
+
+**Teknik karar:** Mevcut sesli iletişim altyapısını
+koruyarak bağımsız bir RAG ortamı oluşturacağım.
+PDF işleme CPU üzerinde, embedding işlemleri
+uygunluk doğrulamasından sonra GPU üzerinde
+gerçekleştirilecek.
+
+**Sınırlılık:** ChromaDB, embedding ve PDF
+işleme altyapısı henüz kurulmadı.
+Canlı algoritmik doğrulama tamamlanmadı.
+
+**Sonraki adım:** Python sanal ortamlarının
+ve kütüphane uyumluluğunun incelenmesi.
