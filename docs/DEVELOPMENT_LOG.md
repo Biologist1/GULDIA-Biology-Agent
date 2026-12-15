@@ -756,3 +756,29 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Yerel PDF kaynaklarının lisans, baskı ve kullanım kapsamı metadata incelemesi; ardından uygun kaynaklarla GPU embedding pilotu.
 
 **Durum:** Chunking kaynak kodu aktarımı tamamlandı.
+
+## LOG-040 — 2026-12-16
+
+**Aşama:** NLP-08.9.6.1
+
+**Konu:** Yerel bilimsel kaynakların lisans metadata ön taraması.
+
+**Yöntem:** pages_v1/pages.jsonl dosyasındaki her kitabın ilk 20 PDF sayfası telif ve lisans anahtar kelimeleriyle tarandı. Yerel depo 9189f9d commit'ine fast-forward ile eşitlendi.
+
+| Yerel kaynak | PDF sayfası | Tespit edilen lisans ifadesi |
+| --- | ---: | --- |
+| Biology 2e | 3, 12 | CC BY 4.0 (2018 nüshası) |
+| Microbiology | 4, 11 | CC BY 4.0 (2017 nüshası) |
+| Environmental Biology | 4, 9 | CC BY 4.0; aksi belirtilen içerikler hariç |
+| Introduction to Genetics | 4 | CC BY-NC-SA 4.0; aksi belirtilen içerikler hariç |
+| Anatomy and Physiology 2e | 4, 17 | CC BY-NC-SA 4.0 (2026 nüshası) |
+| Biochemistry Free For All | 7 | CC BY NC ve All rights reserved ifadeleri birlikte; kapsam belirsiz |
+| MEB Biyoloji 9–12 | — | Ön taramada lisans ifadesi bulunmadı; manuel inceleme gerekli |
+
+**Doğrulama:** LICENSE METADATA SCAN: COMPLETE. Yerel Biology 2e ve Microbiology nüshalarının lisans metinleri, daha yeni nüshalardan farklı olabilir. Lisans kaydı dosyanın SHA-256 kimliğine bağlanmalıdır.
+
+**Sınırlılık:** Anahtar kelime taraması hukuki izin doğrulaması değildir. Üçüncü taraf içerik istisnaları, atıf yükümlülükleri, ticari olmayan kullanım ve aynı lisansla paylaşım koşulları değerlendirilmelidir. Biochemistry ve MEB kaynaklarının kullanım izni kesinleştirilmedi. Hiçbir kaynak için koşulsuz üretim onayı verilmedi.
+
+**Sonraki adım:** Belirsiz lisans metinlerini bağlamıyla incelemek, kaynak bazında kullanım kapsamını ve SHA-256 bağlantısını yerel manifestte tanımlamak; uygun araştırma metinleriyle GPU batch pilotu.
+
+**Durum:** Lisans metadata ön taraması tamamlandı; kullanım kapsamı değerlendirmesi devam ediyor.
