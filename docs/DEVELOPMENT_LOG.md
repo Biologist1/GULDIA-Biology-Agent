@@ -630,3 +630,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Sayfa kayıtlarını yeniden okuyarak benzersiz kimlikleri, kaynak bağlantılarını, kesintisiz sayfa numaralarını ve istatistikleri doğrulamak; ardından yalnızca modül kaynak kodunu sürüm kontrolüne almak.
 
 **Durum:** Kalıcı metin çıkarımı tamamlandı; bağımsız veri bütünlüğü testi bekliyor.
+
+## LOG-033 — 2026-12-16
+
+**Aşama:** NLP-08.9.4.3
+
+**Konu:** Kalıcı bilimsel sayfa kayıtlarının bağımsız bütünlük doğrulaması.
+
+**Yöntem:** pages.jsonl ve sources.json yeniden okundu. Kaynak kimlikleri, benzersiz page_id değerleri, kaynak dosya adları, sayfa aralıkları, kesintisiz sayfa dizileri, metin uzunlukları, kalite etiketleri ve manifest istatistikleri karşılaştırıldı.
+
+**Doğrulama:** 9510 benzersiz sayfa kimliği, 10 geçerli kaynak, 23797422 karakter. SOURCE LINKAGE: PASS; PAGE SEQUENCE: PASS; METADATA: PASS; STATISTICS REGRESSION: PASS; CORPUS INTEGRITY: PASS. pages.jsonl boyutu 25.74 MiB.
+
+**Sınırlılık:** Veri bütünlüğü testi bilimsel içerik doğruluğunu, metin okuma sırasını, lisans uygunluğunu veya şekil/tablo kapsamını kanıtlamaz. Token tabanlı chunking ve üretim indeksleme henüz yapılmadı. corpus_extract_pages.py yerel ortamda oluşturulup test edildi; uzak depoya kaynak kod aktarımı henüz doğrulanmadı.
+
+**Sonraki adım:** Test edilmiş corpus_extract_pages.py dosyasını yerel Git üzerinden sürüm kontrolüne almak. Kaynak kullanım izinlerini ve sürüm metadata bilgilerini değerlendirmek; token tabanlı chunking geliştirmek.
+
+**Durum:** Bağımsız corpus bütünlük testi tamamlandı.
