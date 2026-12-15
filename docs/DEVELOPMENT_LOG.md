@@ -800,3 +800,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** SHA-256 doğrulamalı kaynak kapsam manifesti ve yerel araştırma pilotu seçim kuralları; ardından GPU batch performans deneyi.
 
 **Durum:** Ayrıntılı ön sayfa incelemesi tamamlandı. Kaynak bazında üretim onayı verilmedi.
+
+## LOG-042 — 2026-12-16
+
+**Aşama:** NLP-08.9.6.3
+
+**Konu:** SHA-256 bağlantılı kaynak kullanım manifesti.
+
+**Gerçekleşen:** Yerel PDF dosyalarının SHA-256 değerleri sayfa manifestindeki kaynak kimlikleriyle karşılaştırıldı. data/corpus/processed/source_permissions_v1.json oluşturuldu. Kaynak düzeyinde lisans bildirimi, ilgili PDF sayfası, inceleme durumu ve kullanım kapsamı kaydedildi.
+
+**Doğrulama:** 10 kaynak; pilot_candidate: 3; noncommercial_review: 2; scope_review: 1; permission_pending: 4. SHA256 VERIFICATION: PASS; PRODUCTION APPROVED: 0; SOURCE MANIFEST: PASS. Yerel depo 1f2c66c commit'ine eşitlendi.
+
+**Sınırlılık:** Manifest hukuki izin belgesi değildir. Üretim onayı verilmedi. Mevcut PDF ve chunk kayıtları korunuyor.
+
+**Sonraki adım:** CC BY bildirimi bulunan pilot adaylarından biyoloji içeriği örneklemek; sabit BGE-M3 sürümüyle CUDA FP16 embedding batch 4/8/16/32 karşılaştırması; throughput, süre, VRAM ve vektör bütünlüğü ölçümü. Üretim indekslemesi henüz yapılmayacak.
+
+**Durum:** Kaynak manifesti tamamlandı; GPU embedding benchmark aşamasına geçildi.
