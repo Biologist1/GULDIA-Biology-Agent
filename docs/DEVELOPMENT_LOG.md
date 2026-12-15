@@ -413,3 +413,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** ChromaDB bağımlılık ön kontrolü.
 
 **Durum:** Pilot tamamlandı.
+
+## LOG-021 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.8
+
+**Konu:** ChromaDB bağımlılık ön kontrolü.
+
+**Gerçekleşen:** Python 3.12.16 tabanlı .venv-rag ortamında uv pip install --dry-run çalıştırıldı. Sentence Transformers 6.3.0, Transformers 5.27.1, PyTorch 2.15.0+cu132 ve PyMuPDF 2.2 sürümleri sabit tutuldu.
+
+**Doğrulama:** ChromaDB 1.5.9; 127 paket 2.37 saniyede çözümlendi; 53 yeni paket kurulacak, 38 paket indirilecek. Mevcut paketlerin kaldırılması veya değiştirilmesi bildirilmedi. Bağımlılık çözümleme başarılı.
+
+**Sınırlılık:** Dry-run kurulumu veya çalışma zamanı uyumluluğunu kanıtlamaz. Kalıcı vektör veritabanı henüz oluşturulmadı.
+
+**Sonraki adım:** Bağımlılık envanteri yedeği, ChromaDB 1.5.9 kurulumu, paket uyumluluk kontrolü ve kalıcı depolama testi.
+
+**Durum:** Ön kontrol tamamlandı.
