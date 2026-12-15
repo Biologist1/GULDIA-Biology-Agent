@@ -690,3 +690,35 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Mevcut chunking çıktısını yeniden okuyarak kaynak bağlantıları, karakter aralıkları, token sayıları, benzersiz kimlikler ve özet istatistiklerini bağımsız doğrulamak.
 
 **Durum:** Sözdizimi başarılı; çalışma çıktısı bütünlük doğrulaması bekliyor.
+
+## LOG-037 — 2026-12-16
+
+**Aşama:** NLP-08.9.5.3
+
+**Konu:** Token tabanlı chunking çıktısının bağımsız veri bütünlüğü doğrulaması.
+
+**Yapılandırma:** BAAI/bge-m3, revision 5617a9f61b028005a4858fdac845db406aefb181; pencere 384 token, örtüşme 64 token, stride 320; girdi sınırı 512 token.
+
+**Ölçümler:** 9510 sayfa, 9496 işlenen sayfa, 14 boş sayfa, 5005265 kaynak tokenı, 18891 benzersiz chunk, 5645704 toplam chunk tokenı, kayıtlı maksimum uzunluk 388 token. Chunking summary işlem süresi 19.32 s.
+
+| Kaynak | Chunk |
+| --- | ---: |
+| Biochemistry Free For All | 5905 |
+| Environmental Biology | 599 |
+| Introduction to Genetics | 614 |
+| MEB Biyoloji 10 | 356 |
+| MEB Biyoloji 11 | 451 |
+| MEB Biyoloji 12 | 456 |
+| MEB Biyoloji 9 | 396 |
+| Anatomy and Physiology 2e | 3312 |
+| Biology 2e | 3756 |
+| Microbiology | 3046 |
+| Toplam | 18891 |
+
+**Doğrulama:** JSONL kayıtları yeniden okundu. Her chunk'ın kaynak ve sayfa bağlantısı, karakter aralığı, orijinal metne birebir eşitliği, SHA-256 chunk kimliği, benzersizlik ve kayıtlı token sınırları denetlendi. Özet ile chunk sayısı, sayfa kapsamı ve maksimum kayıtlı token uzunluğu eşleşti. SOURCE LINKAGE: PASS; TEXT PROVENANCE: PASS; CHUNK IDENTITY: PASS; CHUNK INTEGRITY: PASS. Yerel Git deposu eadc698 commit'ine eşitlendi.
+
+**Sınırlılık:** Kayıtlı token uzunlukları henüz tokenizer ile bağımsız yeniden hesaplanmadı; pencere/örtüşme ve tüm token dizisinin kapsanması ayrıca sınanmalı. 384/64 deneysel parametrelerdir, optimize edilmiş oldukları gösterilmedi. Kaynak izinleri, üretim embedding ve indeksleme henüz doğrulanmadı. corpus_chunking.py kaynak kodunun uzak depoya aktarımı bekliyor.
+
+**Sonraki adım:** Sabitlenmiş yerel BGE-M3 tokenizer ile token sayıları, pencere sınırları, karakter offsetleri, örtüşme ve sayfa kapsamının bağımsız doğrulanması.
+
+**Durum:** Chunk çıktı bütünlüğü doğrulandı.
