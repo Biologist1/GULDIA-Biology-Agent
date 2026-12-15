@@ -568,3 +568,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Dosya henüz corpus dizinine kopyalanmadı; okunabilirliği, sayfa sayısı ve SHA-256 kimliği doğrulanmadı.
 
 **Durum:** Dosya konumu tespit edildi. Aktarım ve güncel corpus envanteri bekliyor.
+
+## LOG-030 — 2026-12-16
+
+**Aşama:** NLP-08.9.3.5
+
+**Konu:** On kitaplık yerel bilimsel corpus envanterinin tamamlanması.
+
+**Gerçekleşen:** Anatomy and Physiology 2e kaynağının yerel corpus dizinine aktarılması için hazırlanan komutun ardından nihai PDF envanteri doğrulandı. Koleksiyon Biology 2e, Microbiology, Anatomy and Physiology 2e, Biochemistry Free For All, Introduction to Genetics, Environmental Biology ve MEB Biyoloji 9–12 kaynaklarını kapsıyor.
+
+**Doğrulama:** 10 PDF, 10 benzersiz SHA-256, 0 birebir mükerrer dosya, 9510 PDF sayfası, 1158.27 MiB toplam boyut. CORPUS INVENTORY: PASS.
+
+**Sınırlılık:** Paylaşılan özet toplamları doğrular; son eklenen dosyaların ayrı ayrı hash ve sayfa değerleri paylaşılmadı. Tüm sayfalarda metin çıkarımı, kaynak lisansları, chunking, embedding ve üretim koleksiyonu indeksleme henüz doğrulanmadı.
+
+**Sonraki adım:** Tüm kaynaklar için otomatik sayfa düzeyinde metin çıkarımı ve kalite denetimi; kaynak manifesti ve sonrasında token tabanlı chunking.
+
+**Durum:** Hedeflenen 10 kitaplık yerel dosya envanteri tamamlandı.
