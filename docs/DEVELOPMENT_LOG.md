@@ -520,3 +520,23 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** İndirme isteklerinin HTTP durumları ve hata satırları paylaşılmadığından eksik dosyaların kesin nedeni belirlenemedi. Yeni kaynakların başarıyla indirildiğine ilişkin kanıt yoktur.
 
 **Durum:** Corpus genişletme tamamlanmadı; eksik kaynaklar için indirme ve PDF doğrulaması bekliyor.
+
+## LOG-027 — 2026-12-16
+
+**Aşama:** NLP-08.9.3.2 — MEB corpus genişletme.
+
+**Gerçekleşen:** MEB biyoloji 10, 11 ve 12. sınıf PDF dosyaları indirildi. İndirme betiği üç dosya için SUCCESS çıktısı verdi ve PDF başlangıç imzası kontrolünden sonra dosyaları hedef dizine taşıdı.
+
+| Dosya | İndirme çıktısındaki boyut |
+| --- | ---: |
+| meb_biyoloji_10.pdf | 39.92 M |
+| meb_biyoloji_11.pdf | 25.38 M |
+| meb_biyoloji_12.pdf | 114.4 M |
+
+**Doğrulama:** ls çıktısında MEB 9–12. sınıfların dört PDF dosyası mevcut. LOG-026'da kaydedilen beş dosyalık envanterin ardından paylaşılan bu ek terminal çıktısı MEB kaynaklarının indirildiğini doğruluyor. Önceki beş kaynakla birlikte beklenen yerel PDF sayısı 8.
+
+**Sınırlılık:** Yeni PDF'lerin PyMuPDF ile açılması, sayfa sayıları, SHA-256 kimlikleri, metin çıkarım kalitesi ve yeniden kullanım izinleri henüz doğrulanmadı. Anatomy and Physiology 2e ve Environmental Biology için başarılı yerel indirme kanıtı bulunmuyor.
+
+**Sonraki adım:** Güncel corpus envanterini yeniden ölçmek ve eksik uluslararası kaynakları tamamlamak.
+
+**Durum:** MEB indirmeleri başarılı; içerik doğrulaması bekliyor.
