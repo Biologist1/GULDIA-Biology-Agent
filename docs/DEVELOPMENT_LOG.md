@@ -508,3 +508,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** PDF dosyaları henüz yerel ortamda indirilip açılmadı. Baskı, sayfa sayısı, SHA-256 ve yeniden kullanım izinleri doğrulanacak. Ücretsiz erişim açık lisans anlamına gelmez.
 
 **Durum:** Kaynak bağlantıları belirlendi; indirme ve envanter doğrulaması bekliyor.
+
+## LOG-026 — 2026-12-16
+
+**Aşama:** NLP-08.9.3.2
+
+**Konu:** Corpus indirme sonrası dosya envanteri kontrolü.
+
+**Gözlem:** download_biology_corpus.sh betiğinin paylaşılan son liste çıktısında beş PDF ve yaklaşık 486 MiB toplam boyut görülmektedir. Anatomy and Physiology 2e, Environmental Biology ve MEB 10–12. sınıf PDF'leri listede bulunmamaktadır. Önceki beş kaynak korunmuştur.
+
+**Sınırlılık:** İndirme isteklerinin HTTP durumları ve hata satırları paylaşılmadığından eksik dosyaların kesin nedeni belirlenemedi. Yeni kaynakların başarıyla indirildiğine ilişkin kanıt yoktur.
+
+**Durum:** Corpus genişletme tamamlanmadı; eksik kaynaklar için indirme ve PDF doğrulaması bekliyor.
