@@ -445,3 +445,28 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** İzole bir test dizininde BGE-M3 vektörleri ve kaynak metadata bilgileriyle kalıcı ChromaDB koleksiyonu oluşturmak; ayrı Python sürecinde yeniden açarak Top-1 retrieval ve veri kalıcılığını doğrulamak.
 
 **Durum:** Kurulum ve regresyon testleri tamamlandı.
+
+## LOG-023 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.10
+
+**Konu:** BGE-M3 ve ChromaDB kalıcı depolama entegrasyonu.
+
+**Gerçekleşen:** Yerel depo dd2f324 commit'ine fast-forward ile eşitlendi. Ayrı test dizininde (data/corpus/indexes/chroma_test_loZ4fI) ChromaDB PersistentClient ile biology_pilot koleksiyonu oluşturuldu. BGE-M3 revision 5617a9f61b028005a4858fdac845db406aefb181, FP16, CUDA, 512 token sınırı, normalize edilmiş embedding ve float32 vektörlerle çalıştırıldı. Model yerel önbellekten HF_HUB_OFFLINE=1 ve local_files_only=True ile yüklendi. Dört sentetik metin, kimlikleri ve kaynak metadata bilgileriyle yazıldı. Ayrı Python sürecinde koleksiyon tekrar açıldı; dört Türkçe sorguyla cosine distance tabanlı Top-1 retrieval gerçekleştirildi.
+
+| Kavram | Cosine distance | Sonuç |
+| --- | ---: | --- |
+| Mitokondri | 0.41100966930389404 | PASS |
+| Ribozom | 0.3731210231781006 | PASS |
+| Fotosentez | 0.37434548139572144 | PASS |
+| DNA | 0.4434189200401306 | PASS |
+
+**Ölçümler:** 4 kayıt; 1024 embedding boyutu; Top-1 accuracy 1.0 (4/4); sorgu grubunun embedding ve retrieval dahil ölçülen süresi 0.476 s (model yüklemesi hariç, sonuç işleme dahil).
+
+**Doğrulama:** DATABASE WRITE: PASS; PERSISTENCE: PASS; METADATA: PASS; CHROMADB RETRIEVAL: PASS; PERSISTENT RAG DATABASE: PASS.
+
+**Sınırlılık:** Dört sentetik örnekle yapılan test büyük corpus performansını, bilimsel yanıt doğruluğunu veya canlı ses entegrasyonunu kanıtlamaz. Üretim koleksiyonu oluşturulmadı; kitaplar henüz indekslenmedi.
+
+**Sonraki adım:** Yerel PDF corpus envanteri; sayfa sayısı, SHA-256 kimliği, kaynak/sürüm/lisans metadata ve toplu işleme altyapısının geliştirilmesi.
+
+**Durum:** Kalıcı vektör veritabanı pilotu tamamlandı.
