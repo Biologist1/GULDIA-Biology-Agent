@@ -740,3 +740,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Test edilmiş chunking modülünün GitHub'a aktarılması; kaynak manifesti ve kullanım izinlerinin değerlendirilmesi; GPU embedding pilotu.
 
 **Durum:** Chunking token ve örtüşme doğrulaması tamamlandı.
+
+## LOG-039 — 2026-12-16
+
+**Aşama:** NLP-08.9.5.5
+
+**Konu:** Doğrulanmış token tabanlı chunking modülünün sürüm kontrolüne alınması.
+
+**Gerçekleşen:** corpus_chunking.py yeniden py_compile ve Git diff kontrolünden geçirildi. 192 satırlık kaynak kodu 835934d commit'i ile main dalına aktarıldı. Git push başarılı; terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+
+**Doğrulama:** Uzak main dalındaki corpus_chunking.py dosyası yeniden okundu. LOG-037 ve LOG-038 kapsamında 18891 benzersiz chunk, 9496 metinli sayfa, 5005265 kaynak tokenı, 5645704 chunk tokenı ve 9395 örtüşme kontrolü doğrulandı.
+
+**Sınırlılık:** Kaynak kullanım izinleri ve üretim embedding/indexleme henüz doğrulanmadı. Chunking parametreleri deneysel olup retrieval performansı açısından optimize edilmedi.
+
+**Sonraki adım:** Yerel PDF kaynaklarının lisans, baskı ve kullanım kapsamı metadata incelemesi; ardından uygun kaynaklarla GPU embedding pilotu.
+
+**Durum:** Chunking kaynak kodu aktarımı tamamlandı.
