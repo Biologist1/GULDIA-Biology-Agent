@@ -646,3 +646,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Test edilmiş corpus_extract_pages.py dosyasını yerel Git üzerinden sürüm kontrolüne almak. Kaynak kullanım izinlerini ve sürüm metadata bilgilerini değerlendirmek; token tabanlı chunking geliştirmek.
 
 **Durum:** Bağımsız corpus bütünlük testi tamamlandı.
+
+## LOG-034 — 2026-12-16
+
+**Aşama:** NLP-08.9.4.4
+
+**Konu:** Test edilmiş PDF metin çıkarımı modülünün sürüm kontrolüne alınması.
+
+**Gerçekleşen:** corpus_extract_pages.py yeniden py_compile kontrolünden geçirildi. Git staging ve diff kontrolünden sonra 133 satırlık kaynak kodu 71a8056 commit'i ile main dalına aktarıldı. Git push başarılı; terminalde HEAD ve origin/main aynı commit üzerinde göründü.
+
+**Doğrulama:** Uzak main dalında corpus_extract_pages.py dosyası yeniden okundu. Önceki LOG-032 ve LOG-033 testleri 10 kaynak, 9510 sayfa ve 23797422 karakterlik ara veri katmanını doğruladı.
+
+**Sınırlılık:** Sayfa kayıtları bilimsel metin doğruluğu ve kullanım izni açısından henüz tam doğrulanmadı. Üretim indeksleme ve canlı entegrasyon yapılmadı.
+
+**Sonraki adım:** BGE-M3 tokenizer ile kaynak ve sayfa izlenebilirliğini koruyan örtüşmeli token tabanlı chunking algoritması geliştirmek.
+
+**Durum:** Kaynak kod aktarımı tamamlandı.
