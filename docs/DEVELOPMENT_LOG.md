@@ -470,3 +470,27 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Yerel PDF corpus envanteri; sayfa sayısı, SHA-256 kimliği, kaynak/sürüm/lisans metadata ve toplu işleme altyapısının geliştirilmesi.
 
 **Durum:** Kalıcı vektör veritabanı pilotu tamamlandı.
+
+## LOG-024 — 2026-12-16
+
+**Aşama:** NLP-08.9.3.1
+
+**Konu:** Bilimsel PDF corpus envanteri ve SHA-256 kimlik doğrulaması.
+
+**Gerçekleşen:** Yerel depo 97afabc commit'ine fast-forward ile eşitlendi. data/corpus/pdfs dizini özyinelemeli tarandı. Her PDF için SHA-256, PDF metadata başlığı, sayfa sayısı ve dosya boyutu ölçüldü. Birebir aynı dosyalar hash üzerinden kontrol edildi.
+
+| PDF | Sayfa | MiB | SHA-256 |
+| --- | ---: | ---: | --- |
+| biochemistry_free_for_all.pdf | 3648 | 118.18 | 8b4640c2768e51c9036f548568020ce5ff4fb7909c77f716eb9e5899fe43bd36 |
+| introduction_to_genetics.pdf | 413 | 28.29 | 62e266a313c3fdec976c750cdd69fbcd4dcc56bb4350af45cfd1dfd9a3e9ae99 |
+| meb_biyoloji_9.pdf | 224 | 62.55 | d94451a6c43f3e4bec634aa5487ca98625f51e1a2016ef0a87fa60f7ca9c8676 |
+| openstax_biology_2e.pdf | 1578 | 216.70 | 4d8a1900da800f4ff5793d1985aff9bbcc8093a90cac83a1fd3b592967e12354 |
+| openstax_microbiology.pdf | 1314 | 60.16 | 730e45485b8fa6557bb21e6369cfbb797d96211b980721543c980a31320a0f17 |
+
+**Doğrulama:** 5 PDF, 5 benzersiz SHA-256, 0 birebir mükerrer dosya, 7177 PDF sayfası, 485.87 MiB toplam boyut, 0 açma/envanter hatası. MEB PDF metadata başlığı boş.
+
+**Sınırlılık:** Dosya açma başarısı tüm sayfaların metin çıkarımı başarısını kanıtlamaz. SHA-256 dosya eşitliğini belirler; farklı baskılar arasındaki içerik tekrarını belirlemez. Kaynak lisansı ve baskı bilgileri ayrıca doğrulanmalıdır. Environmental Biology ve Anatomy and Physiology 2e bu yerel envanterde bulunmamaktadır. Kitaplar henüz indekslenmedi.
+
+**Sonraki adım:** Eksik yerel kaynakların tamamlanması ve tüm PDF'ler için kaynak manifesti ile sayfa düzeyinde metin çıkarımı kalite kontrolü.
+
+**Durum:** Yerel corpus envanteri tamamlandı.
