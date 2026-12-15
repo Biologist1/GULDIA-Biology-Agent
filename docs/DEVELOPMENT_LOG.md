@@ -614,3 +614,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Kaynak SHA-256 kimlikleri, PDF sayfa numaraları ve kalite etiketleriyle yerel sayfa kayıtları ve kaynak manifesti oluşturmak; sonrasında kaynak uygunluğu ve chunking doğrulaması.
 
 **Durum:** Corpus metin çıkarımı kalite taraması tamamlandı.
+
+## LOG-032 — 2026-12-16
+
+**Aşama:** NLP-08.9.4.2
+
+**Konu:** Kalıcı sayfa düzeyinde bilimsel metin çıkarım modülü.
+
+**Gerçekleşen:** corpus_extract_pages.py yerel ortamda oluşturuldu. SHA-256 tabanlı kaynak kimliği, sayfa numarası, benzersiz page_id, metin uzunluğu ve kalite etiketi içeren JSONL kayıtları üretildi. Kaynak envanteri ve istatistikler sources.json dosyasına yazıldı. Geçici dizinde hazırlanan çıktılar data/corpus/processed/pages_v1 dizinine taşındı. Kaynakların lisans durumu pending_review olarak bırakıldı.
+
+**Doğrulama:** Python py_compile başarılı; 10 kaynak, 9510 sayfa, 9418 TEXT, 78 LOW_TEXT, 14 EMPTY, 23797422 karakter. LOG-031 kalite taramasındaki tüm sayısal sonuçlar birebir yeniden elde edildi. PAGE EXTRACTION: PASS.
+
+**Sınırlılık:** Kalıcı JSONL ve manifest dosyalarının bağımsız yeniden okuma/bütünlük testi henüz yapılmadı. Kaynak lisansları, metin sırası, şekil ve tablo içeriği, az metinli sayfalar, chunking ve üretim indeksleme doğrulanmadı. Yerel modül henüz GitHub'a aktarılmadı; kitap metinleri ve PDF dosyaları aktarılmayacak.
+
+**Sonraki adım:** Sayfa kayıtlarını yeniden okuyarak benzersiz kimlikleri, kaynak bağlantılarını, kesintisiz sayfa numaralarını ve istatistikleri doğrulamak; ardından yalnızca modül kaynak kodunu sürüm kontrolüne almak.
+
+**Durum:** Kalıcı metin çıkarımı tamamlandı; bağımsız veri bütünlüğü testi bekliyor.
