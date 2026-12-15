@@ -310,3 +310,108 @@ Canlı algoritmik doğrulama tamamlanmadı.
 
 **Sonraki adım:** Python sanal ortamlarının
 ve kütüphane uyumluluğunun incelenmesi.
+
+## LOG-014 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.1–2.2
+
+**Konu:** Bağımsız RAG Python ortamı.
+
+**Gerçekleşen:** Sistem Python 3.14.4 ve mevcut sanal ortamlar incelendi. uv 0.13.7 ile çevrimdışı Python 3.12.16 tabanlı .venv-rag oluşturuldu.
+
+**Doğrulama:** Python 3.12.16; include-system-site-packages=false; .venv-rag Git dışında; çalışma dizini temiz.
+
+**Karar:** Sesli iletişim ortamları korunacak. RAG bağımlılıkları ayrı yönetilecek.
+
+**Durum:** Tamamlandı.
+
+## LOG-015 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.1
+
+**Konu:** PDF işleme motoru kurulumu.
+
+**Gerçekleşen:** PyMuPDF 2.2 ve bağımlılıkları bağımsız RAG ortamına kuruldu.
+
+**Doğrulama:** Yerel openstax_biology_2e.pdf: 1578 PDF sayfası; 30. PDF sayfasından 4474 karakter çıkarıldı. PDF ENGINE: PASS.
+
+**Sınırlılık:** Tek sayfa testi tüm corpusun işlendiğini göstermez. Sohbete yüklenen Biology 2e nüshasının 1475 sayfa olduğu önceki envanterde bildirildi. Dosya sürümleri SHA-256 ile karşılaştırılmalı; toplam yerel sayfa sayısı henüz ölçülmedi.
+
+**Durum:** Ön test tamamlandı.
+
+## LOG-016 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.2
+
+**Konu:** PyTorch ve Blackwell uyumluluğu.
+
+**Hata:** İlk .venv sorgusunda ModuleNotFoundError: No module named 'torch'.
+
+**Çözüm:** Mevcut ortamlar değiştirilmeden tarandı. .venv-vc: PyTorch 2.7.1+cu128; .venv-tts: PyTorch 2.15.0+cu132. İkisinde de RTX 5050 Laptop GPU, SM 120, CUDA erişimi ve [2.0, 4.0, 6.0] hesaplama testi doğrulandı. Diğer sorgulanan ortamlarda PyTorch bulunmadı.
+
+**Karar:** Python 3.12.16 ile doğrulanmış PyTorch 2.15.0+cu132 yapılandırması RAG ortamı için seçildi.
+
+**Durum:** Teşhis tamamlandı.
+
+## LOG-017 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.3–3.4
+
+**Konu:** RAG GPU kurulumu ve regresyon.
+
+**Gerçekleşen:** CUDA 13.2 paket deposunda dry-run 29 paket çözümledi; 28 yeni paket belirlendi ve kuruldu.
+
+**Doğrulama:** PyTorch 2.15.0+cu132; uv pip check 40 paket uyumlu; RTX 5050 Laptop GPU, compute capability (12, 0), CUDA available=True. GPU sonucu [2.0, 4.0, 6.0]. CUDA EXECUTION: PASS. PDF 1578 sayfa, test sayfası 4474 karakter. PDF REGRESSION: PASS. RAG ENVIRONMENT: PASS.
+
+**Durum:** Kurulum ve regresyon tamamlandı.
+
+## LOG-018 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.5–3.6
+
+**Konu:** Embedding kütüphanelerinin kurulumu.
+
+**Gerçekleşen:** Dry-run 34 yeni paket belirledi. Kurulum komutunda önce bağımlılık envanteri yedeklenerek mevcut PyTorch ve PyMuPDF sürümleri sabitlendi.
+
+**Doğrulama:** Sentence Transformers 6.3.0, Transformers 5.27.1, Hugging Face Hub 2.7.0, PyTorch 2.15.0+cu132, PyMuPDF 2.2. uv pip check: 74 paket uyumlu. CUDA REGRESSION: PASS; PDF REGRESSION: PASS; EMBEDDING ENGINE: PASS.
+
+**Durum:** Kütüphane entegrasyonu tamamlandı.
+
+## LOG-019 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.7–3.7.1
+
+**Konu:** BGE-M3 ilk yükleme hatası ve çözümü.
+
+**Model:** BAAI/bge-m3; revision 5617a9f61b028005a4858fdac845db406aefb181.
+
+**Hata:** use_safetensors=True ile ilk yükleme OSError verdi; yükleyici model.safetensors veya ilgili indeks dosyasını bulamadı.
+
+**Çözüm:** Aynı revision, FP16, device=cuda, trust_remote_code=False, use_safetensors=False, weights_only=True ve TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 ile yeniden denendi. pytorch_model.bin (2.27 GB) indirildi; 391/391 ağırlık yüklemesi başarılı.
+
+**Gözlem:** Yükleme sırasında ayrıca model.safetensors (2.27 GB) indirildi. Bu ek indirmenin nedeni henüz doğrulanmadı. Kimlik doğrulamasız HF Hub uyarısı çalışmayı engellemedi. get_sentence_embedding_dimension için FutureWarning görüldü; yeni kodlarda get_embedding_dimension kullanılacak.
+
+**Durum:** Model yükleme sorunu giderildi. Ek dosya indirme davranışı açık inceleme konusu.
+
+## LOG-020 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.7.1 — BGE-M3 pilotu
+
+**Deney:** Dört Türkçe sorgu ve dört İngilizce biyoloji cümlesi. FP16 model, CUDA, max_seq_length=512, batch_size=4, normalize_embeddings=True. Vektörler float32'ye çevrilerek benzerlik matrisi hesaplandı.
+
+| Sorgu | Doğru eşleşme | Cosine similarity |
+| --- | --- | ---: |
+| Mitokondrinin görevi nedir? | ATP üretimi | 0.5891 |
+| Protein sentezi nerede gerçekleşir? | Ribozom | 0.6269 |
+| Fotosentez hangi organelde gerçekleşir? | Kloroplast | 0.6256 |
+| Kalıtsal bilgiyi hangi molekül taşır? | DNA | 0.5566 |
+
+**Ölçümler:** Model yükleme (indirme dahil) 154.539 s; toplam kodlama ve pilot değerlendirme 0.873 s; tepe PyTorch GPU bellek tahsisi 1084.97 MiB; embedding boyutu 1024; 4/4 doğru Top-1 eşleşme (1.0); BGE-M3 PILOT: PASS.
+
+**Sınırlılık:** Küçük sentetik pilot gerçek kitap corpusunun retrieval başarısını veya canlı ses modülleriyle eş zamanlı çalışma performansını kanıtlamaz. Benzerlik değeri doğruluk olasılığı değildir. ChromaDB, toplu PDF işleme, indeksleme ve canlı RAG entegrasyonu henüz tamamlanmadı.
+
+**Sonraki adım:** ChromaDB bağımlılık ön kontrolü.
+
+**Kayıt politikası:** Her doğrulanmış geliştirme adımı ve başarısız deney, sonraki aşamaya geçmeden önce mühendislik günlüğünde metin olarak sürüm kontrolüne alınacak. Kodlar hazır ve güvenli olduğunda ayrıca eklenecek. Bilimsel PDF'ler, model ağırlıkları, ham sesler, kişisel veriler, gizli bilgiler ve yayımlanmamış makaleler depoya aktarılmayacak.
+
+**Durum:** Pilot tamamlandı.
