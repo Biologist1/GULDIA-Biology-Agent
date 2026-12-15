@@ -554,3 +554,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Windows kullanıcı dizininde anatomi PDF dosyasını aramak ve bulunan nüshayı doğrulayarak corpus dizinine aktarmak.
 
 **Durum:** Environmental Biology aktarımı başarılı; anatomi aktarımı bekliyor.
+
+## LOG-029 — 2026-12-16
+
+**Aşama:** NLP-08.9.3.4
+
+**Konu:** Eksik anatomi kaynağının yerel dosya tespiti.
+
+**Gerçekleşen:** Windows kullanıcı dizininde anatomi PDF dosyaları arandı. Üç eşleşme arasından anatomy-and-physiology-2e_-_WEB.pdf adlı hedef ders kitabı üniversite OneDrive dizininde tespit edildi. Yerel Git deposu 5759160 commit'ine fast-forward ile eşitlendi.
+
+**Doğrulama:** Hedef dosyanın yol bilgisi terminal çıktısında görüldü.
+
+**Sınırlılık:** Dosya henüz corpus dizinine kopyalanmadı; okunabilirliği, sayfa sayısı ve SHA-256 kimliği doğrulanmadı.
+
+**Durum:** Dosya konumu tespit edildi. Aktarım ve güncel corpus envanteri bekliyor.
