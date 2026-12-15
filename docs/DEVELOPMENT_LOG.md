@@ -412,6 +412,4 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Sonraki adım:** ChromaDB bağımlılık ön kontrolü.
 
-**Kayıt politikası:** Her doğrulanmış geliştirme adımı ve başarısız deney, sonraki aşamaya geçmeden önce mühendislik günlüğünde metin olarak sürüm kontrolüne alınacak. Kodlar hazır ve güvenli olduğunda ayrıca eklenecek. Bilimsel PDF'ler, model ağırlıkları, ham sesler, kişisel veriler, gizli bilgiler ve yayımlanmamış makaleler depoya aktarılmayacak.
-
 **Durum:** Pilot tamamlandı.
