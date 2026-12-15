@@ -429,3 +429,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Bağımlılık envanteri yedeği, ChromaDB 1.5.9 kurulumu, paket uyumluluk kontrolü ve kalıcı depolama testi.
 
 **Durum:** Ön kontrol tamamlandı.
+
+## LOG-022 — 2026-12-16
+
+**Aşama:** NLP-08.9.2.3.9
+
+**Konu:** ChromaDB kurulumu ve RAG ortamı regresyon testi.
+
+**Gerçekleşen:** Yerel Git deposu fc4cb13 commit'ine fast-forward ile eşitlendi. Bağımlılık envanteri yedeklendi. Python 3.12.16 tabanlı .venv-rag ortamına ChromaDB 1.5.9 kuruldu. 127 paket 18 ms'de çözümlendi, 38 paket 4.86 saniyede hazırlandı, 53 yeni paket 51 ms'de kuruldu.
+
+**Doğrulama:** uv pip check: 127 paket uyumlu. ChromaDB 1.5.9 import başarılı. CUDA REGRESSION: PASS; PDF REGRESSION: PASS; CHROMADB IMPORT: PASS. PyTorch GPU hesaplaması ve Biology 2e PDF ön testinin sayfa sayısı ve metin uzunluğu değişmedi.
+
+**Sınırlılık:** Henüz ChromaDB kalıcı koleksiyon oluşturma, süreçler arası yeniden açma, BGE-M3 vektörleriyle sorgulama veya corpus indeksleme testleri yapılmadı.
+
+**Sonraki adım:** İzole bir test dizininde BGE-M3 vektörleri ve kaynak metadata bilgileriyle kalıcı ChromaDB koleksiyonu oluşturmak; ayrı Python sürecinde yeniden açarak Top-1 retrieval ve veri kalıcılığını doğrulamak.
+
+**Durum:** Kurulum ve regresyon testleri tamamlandı.
