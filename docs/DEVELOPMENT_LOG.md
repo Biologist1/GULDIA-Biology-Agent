@@ -676,3 +676,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Mevcut modülün içeriğini, Git durumunu ve chunks_v1 çıktı dizinini salt okunur biçimde incelemek. Mevcut dosyayı koruyarak uygun sürüm ve test stratejisini belirlemek.
 
 **Durum:** İlk oluşturma girişimi durdu; mevcut modülün işlevi henüz doğrulanmadı.
+
+## LOG-036 — 2026-12-16
+
+**Aşama:** NLP-08.9.5.2
+
+**Konu:** Mevcut chunking modülünün ve ara çıktı dizininin kontrolü.
+
+**Doğrulama:** corpus_chunking.py yerel Git durumunda izlenmeyen dosya (??) olarak görüldü. Python py_compile sonucu SYNTAX: PASS. data/corpus/processed altında pages_v1 ve chunks_v1 dizinleri mevcut. Paylaşılan kodun son satırlarında CHUNKING: PASS mesajını yazdıran ifade bulunuyor; bu ifade tek başına çalıştırma sonucu değildir.
+
+**Sınırlılık:** Tam kaynak kodu, chunks.jsonl ve summary.json içerikleri ve gerçek chunking çalışma sonucu henüz doğrulanmadı. Mevcut dosyalar değiştirilmedi.
+
+**Sonraki adım:** Mevcut chunking çıktısını yeniden okuyarak kaynak bağlantıları, karakter aralıkları, token sayıları, benzersiz kimlikler ve özet istatistiklerini bağımsız doğrulamak.
+
+**Durum:** Sözdizimi başarılı; çalışma çıktısı bütünlük doğrulaması bekliyor.
