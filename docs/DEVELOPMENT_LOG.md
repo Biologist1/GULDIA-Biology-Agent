@@ -782,3 +782,21 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Belirsiz lisans metinlerini bağlamıyla incelemek, kaynak bazında kullanım kapsamını ve SHA-256 bağlantısını yerel manifestte tanımlamak; uygun araştırma metinleriyle GPU batch pilotu.
 
 **Durum:** Lisans metadata ön taraması tamamlandı; kullanım kapsamı değerlendirmesi devam ediyor.
+
+## LOG-041 — 2026-12-16
+
+**Aşama:** NLP-08.9.6.2
+
+**Konu:** Belirsiz kaynak lisanslarının yerel PDF ön sayfalarından ayrıntılı incelemesi.
+
+**Yöntem:** PyMuPDF ile Biochemistry Free For All PDF sayfa 7 ve dört MEB Biyoloji kitabının ilk beş PDF sayfası okundu. Yerel depo 833bb30 commit'ine fast-forward ile eşitlendi.
+
+**Bulgular:** Biochemistry Free For All v1.3 (2018 revizyonu) PDF sayfa 7'de CC BY-NC, atıf ve ticari olmayan kullanım ifadeleri ile All rights reserved birlikte yer alıyor. Görsel lisanslarının kitabın sonundaki eklerde belirtildiği anlaşılıyor; lisans sürümü ve kapsamı kesinleştirilmedi. MEB 10 (ISBN 978-975-11-8917-2) ve MEB 11 (ISBN 978-975-11-9921-8) PDF sayfa 2, MEB 12 (ISBN 978-975-11-6767-6) PDF sayfa 3 yayın haklarının MEB'e ait olduğunu ve metin/soru/şekillerin yeniden yayımlanmasına ilişkin kısıtlamayı belirtiyor. MEB 9'un incelenen ilk beş sayfasında lisans bildirimi bulunmadı.
+
+**Ek veri kalitesi bulguları:** MEB 10–12 ön sayfalarında özel kullanım alanı Unicode karakterleri ve yinelenmiş başlıklar görüldü. Biyoloji dışı ön sayfalar ham corpus içinde mevcut. İlk tarama düzenli ifadesi 'Her hakkı saklıdır' varyantını yakalamamıştı.
+
+**Doğrulama:** DETAILED LICENSE REVIEW: COMPLETE. Hukuki kullanım yetkisi kesinleştirilmiş değildir. MEB kaynakları ve kapsamı belirsiz biyokimya kaynağı üretim indeksinden beklemeye alınacak; mevcut ham dosyalar korunacak. NC-SA kaynakları ticari üretim için onaylanmış sayılmayacak. CC BY nüshaları yerel araştırma pilotu için adaydır; atıf ve üçüncü taraf istisnaları ayrıca değerlendirilecek.
+
+**Sonraki adım:** SHA-256 doğrulamalı kaynak kapsam manifesti ve yerel araştırma pilotu seçim kuralları; ardından GPU batch performans deneyi.
+
+**Durum:** Ayrıntılı ön sayfa incelemesi tamamlandı. Kaynak bazında üretim onayı verilmedi.
