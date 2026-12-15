@@ -816,3 +816,28 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** CC BY bildirimi bulunan pilot adaylarından biyoloji içeriği örneklemek; sabit BGE-M3 sürümüyle CUDA FP16 embedding batch 4/8/16/32 karşılaştırması; throughput, süre, VRAM ve vektör bütünlüğü ölçümü. Üretim indekslemesi henüz yapılmayacak.
 
 **Durum:** Kaynak manifesti tamamlandı; GPU embedding benchmark aşamasına geçildi.
+
+## LOG-043 — 2026-12-16
+
+**Aşama:** NLP-08.9.7.1
+
+**Konu:** RTX 5050 üzerinde BGE-M3 embedding batch performans pilotu.
+
+**Yöntem:** pilot_candidate durumundaki kaynaklardan PDF sayfası >20 ve kayıtlı token sayısı >=100 olan chunk'lar arasından random.Random(42) ile 128 örnek seçildi. BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181; CUDA FP16; max_seq_length=512; normalize_embeddings=True; çıktı float32. Model yerel önbellekten çevrimdışı yüklendi. Dört örnekle warm-up sonrası aynı 128 metin batch 4/8/16/32 ile işlendi; CUDA senkronizasyonu uygulandı. Model yükleme süresi 3.98 s.
+
+| Batch | Süre (s) | Chunk/s | Peak allocated (MiB) | Peak reserved (MiB) | Min cosine vs batch 4 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 2.420 | 52.89 | 1119.93 | 1158.00 | 1.000000 |
+| 8 | 2.135 | 59.96 | 1157.41 | 1210.00 | 0.999990 |
+| 16 | 1.806 | 70.86 | 1230.66 | 1326.00 | 0.999991 |
+| 32 | 1.962 | 65.25 | 1378.29 | 1542.00 | 0.999988 |
+
+**Doğrulama:** Tüm yapılandırmalarda (128,1024) boyut, sonlu değer ve birim norm toleransı (atol=0.005) kontrolleri başarılı; CUDA OOM gözlenmedi. GPU EMBEDDING BENCHMARK: COMPLETE. Yerel depo 614e898 commit'ine eşitlendi.
+
+**Karar:** Batch 16, ölçülen dört yapılandırma arasında en yüksek throughput değerini verdi; toplu yerel araştırma embedding üretimi için başlangıç yapılandırması olarak seçildi.
+
+**Sınırlılık:** Her batch bir kez ölçüldü; örneklem 128 chunk ve üç pilot aday kaynağıyla sınırlı. Ölçülen GPU belleği PyTorch allocated/reserved değerleridir, toplam sistem GPU tüketimi değildir. Kosinüs tutarlılığı retrieval doğruluğu değildir. Tüm corpus embedding üretimi, kalıcı indeksleme ve öğrenciye yönelik kullanım henüz yapılmadı. Kaggle deney aktarımı henüz gerçekleştirilmedi.
+
+**Sonraki adım:** Yerel araştırma embedding modülünün oluşturulması; kaynak manifesti filtresi, sabit model revizyonu, batch 16, float32 vektörler, chunk kimliği sırası, kalıcı çıktı ve bağımsız doğrulama. Doğrulanmış deneylerin Kaggle Notebook portföyünde yeniden üretilebilir biçimde paylaşılması.
+
+**Durum:** GPU embedding pilotu tamamlandı.
