@@ -722,3 +722,21 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Sabitlenmiş yerel BGE-M3 tokenizer ile token sayıları, pencere sınırları, karakter offsetleri, örtüşme ve sayfa kapsamının bağımsız doğrulanması.
 
 **Durum:** Chunk çıktı bütünlüğü doğrulandı.
+
+## LOG-038 — 2026-12-16
+
+**Aşama:** NLP-08.9.5.4
+
+**Konu:** Token tabanlı chunking algoritmasının bağımsız yeniden tokenizasyon ve örtüşme doğrulaması.
+
+**Yöntem:** BAAI/bge-m3 tokenizer, revision 5617a9f61b028005a4858fdac845db406aefb181, yerel önbellekten çevrimdışı yüklendi. Kaynak sayfalar yeniden tokenlaştırıldı; chunk pencere sınırları (384), stride (320), örtüşme (64), karakter offsetleri, kaynak metin eşitliği, başlangıç/bitiş token kapsamı ve özel tokenlar dahil yeniden tokenizasyon uzunluğu denetlendi. Boş sayfalarda chunk bulunmadığı kontrol edildi.
+
+**Ölçümler:** 9496 sayfa, 18891 chunk, 5005265 kaynak tokenı, 5645704 chunk tokenı, 9395 komşu parça örtüşme kontrolü, maksimum 388 token, 21.25 s doğrulama süresi. Yerel depo 4579cb5 commit'ine fast-forward ile eşitlendi.
+
+**Doğrulama:** TOKEN COUNTS: PASS; TOKEN COVERAGE: PASS; OVERLAP: PASS; OFFSET MAPPING: PASS; CHUNK VALIDATION: PASS. Önceki özet değerleri yeniden elde edildi; tüm kontrol edilen girdiler 512 token sınırının altında.
+
+**Sınırlılık:** Yapısal doğrulama semantik parçalama kalitesini, bilimsel doğruluğu veya retrieval başarısını göstermez. 384/64 parametreleri deneysel olup optimize edilmemiştir. Kaynak kullanım izinleri ve üretim indeksleme henüz doğrulanmadı. corpus_chunking.py kodunun uzak depoya aktarımı bekliyor.
+
+**Sonraki adım:** Test edilmiş chunking modülünün GitHub'a aktarılması; kaynak manifesti ve kullanım izinlerinin değerlendirilmesi; GPU embedding pilotu.
+
+**Durum:** Chunking token ve örtüşme doğrulaması tamamlandı.
