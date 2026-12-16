@@ -1147,3 +1147,21 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Bağımsız süreçte 18891 kaydın tam metin, vektör, kaynak statüsü ve metadata eşleşmelerini doğrulamak; başarılı olursa doğrulama raporu oluşturmak ve INDEX_INCOMPLETE işaretçisini kaldırmak. Ardından indeksleme kaynak kodunu sürüm kontrolüne almak.
 
 **Durum:** Tam corpus veritabanı yazımı tamamlandı; bağımsız kalıcılık doğrulaması bekliyor.
+
+## LOG-058 — 2026-12-16
+
+**Aşama:** NLP-08.9.11.2
+
+**Konu:** Tam ChromaDB bilimsel araştırma veritabanının bağımsız kalıcılık ve bütünlük doğrulaması.
+
+**Yöntem:** Ayrı Python sürecinde biology_full_research_v1 koleksiyonu yeniden açıldı. İki embedding arşivinin SHA-256 değerleri ve corpus manifesti kontrol edildi. 256 kayıtlık bloklarla 18891 kaydın özgün metin, kaynak/sayfa kimlikleri, karakter/token offsetleri, kalite, kaynak statüsü, lisans, embedding arşivi ve vektör eşleşmeleri doğrulandı. Vektör karşılaştırmasında atol=1e-6, rtol=0 kullanıldı. Yerel depo 8163e9e commit'ine fast-forward ile eşitlendi.
+
+**Sonuçlar:** DATABASE REOPEN: PASS; RECORD COUNT: PASS; MANIFEST HASHES: PASS. Pilot 6793/6793, remaining 12098/12098; toplam 18891/18891 kayıt ve 10 kitap doğrulandı. Eksik ID=0, mükerrer ID=0. Metadata, document ve vector match=true. Maksimum mutlak vektör hatası 2.9802322387695312e-08; doğrulama süresi 10.262 s. FULL DATABASE INTEGRITY: PASS. validation_summary.json oluşturuldu ve INDEX_INCOMPLETE kaldırıldı.
+
+**Kaynak kapsamı:** pilot_candidate 7401; scope_review 5905; noncommercial_review 3926; permission_pending 1659. Student access=false kontrolü başarılı; tüm kayıtların öğrenci kullanımına açıldığı anlamına gelmez.
+
+**Sınırlılık:** Bütünlük ve kalıcılık testi bilimsel cevap doğruluğu değildir. index_summary.json ilk yazım durumunu (independent_validation=pending) koruyor; bağımsız doğrulama sonucu validation_summary.json ve kaldırılan işaretçi ile temsil ediliyor. corpus_index_full.py uzak depoya henüz aktarılmadı. Canlı RAG entegrasyonu ve retrieval modülü bekliyor.
+
+**Sonraki adım:** Doğrulanmış corpus_index_full.py kaynak kodunu GitHub'a aktarmak. Ardından mevcut retrieval ve canlı uygulama kodunu inceleyerek kalıcı, kaynak statüsü kontrollü bilimsel bilgi erişim modülünü oluşturmak.
+
+**Durum:** Tam corpus veri hazırlama, embedding, ChromaDB indeksleme ve bağımsız bütünlük doğrulaması tamamlandı.
