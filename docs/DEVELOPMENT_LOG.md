@@ -1269,3 +1269,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Paylaşılan çıktı hangi bağımlılığın eksik olduğunu veya diğer ortamların bulunmadığını kesinleştirmiyor. ASR başlatılmadı; eşzamanlı bellek ölçümü bekliyor.
 
 **Durum:** Ortam keşfi sürüyor.
+
+## LOG-066 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.6
+
+**Konu:** Mevcut ses çalışma ortamlarının ve başlatma yapılandırmasının tespiti.
+
+**Gerçekleşen:** Yerel depo b39c31a commit'ine eşitlendi. Ortam taramasında zahoor-microscopy-ai altında .venv, .venv-vc ve .venv-tts; guldia_nlp altında .venv-rag; EMDS-6 projesinde ayrı .venv bulundu. guldia_nlp içinde start_biology.sh ve start_nlp.sh mevcut. Uzak depodaki iki başlatma betiği doğrudan incelendi: ASR için zahoor-microscopy-ai/.venv/bin/python, CUDA kütüphane yolları için .venv-vc/lib, ses dönüşümü için .venv-tts/bin/python ve ana uygulama için .venv/bin/python kullanılıyor. start_biology.sh mevcut biyoloji uygulamasını başlatıyor.
+
+**Karar:** Mevcut ASR başlatma yapılandırması yeniden kullanılacak. RAG açıkken yalnızca ASR servisi başlatılarak kaynak kullanımı ölçülecek; yeni bağımlılık kurulmayacak, mevcut başlatma betikleri değiştirilmeyecek.
+
+**Sınırlılık:** Ortam yolları ve uzak başlatma kodu doğrulandı; eşzamanlı model yükleme ve inference henüz test edilmedi.
+
+**Durum:** Ortam keşfi tamamlandı.
