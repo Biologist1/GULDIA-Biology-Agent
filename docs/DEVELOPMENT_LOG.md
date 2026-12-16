@@ -1127,3 +1127,23 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Tam corpus indekslemesi, bağımsız kalıcılık kontrolü ve canlı RAG entegrasyonu henüz tamamlanmadı.
 
 **Durum:** Ek embedding üretim kaynak kodu aktarımı tamamlandı.
+
+## LOG-057 — 2026-12-16
+
+**Aşama:** NLP-08.9.11.1
+
+**Konu:** Tam bilimsel corpus için kalıcı ChromaDB araştırma indeksinin oluşturulması.
+
+**Yöntem:** corpus_index_full.py ile doğrulanmış embeddings_pilot_v1 (6793) ve embeddings_remaining_v1 (12098) arşivleri yeniden encoding yapılmadan kullanıldı. SHA-256 ve benzersiz ID kapsamı kontrol edildi. Ayrı data/corpus/indexes/chroma_biology_full_v1 dizininde biology_full_research_v1 koleksiyonu, cosine HNSW ve 256 kayıtlık bloklarla oluşturuldu. Kaynak, sayfa, karakter/token offsetleri, kalite, kaynak statüsü, lisans ve embedding arşivi metadata olarak korundu. Tüm kayıtlarda student_access=false. Mevcut pilot korunarak yerel depo 7076e0f commit'ine eşitlendi.
+
+**Ölçümler:** INPUT INTEGRITY: PASS; TOTAL UNIQUE RECORDS: 18891; 10 kaynak; boyut 1024; indeksleme 39.761 s; throughput 475.11 kayıt/s; veritabanı boyutu yazım sırasında 312.06 MiB. FULL DATABASE WRITE: PASS. Pilot yazımında 325.79 kayıt/s ölçülmüştü; iki tekil deneyin throughput farkı yaklaşık %45.8, kontrollü performans genellemesi değildir.
+
+**Kaynak dağılımı:** Environmental Biology 599; Biology 2e 3756; Microbiology 3046; Biochemistry Free For All 5905; Introduction to Genetics 614; MEB 10 356; MEB 11 451; MEB 12 456; MEB 9 396; Anatomy and Physiology 2e 3312. Kaynak statüleri: pilot_candidate 7401; scope_review 5905; noncommercial_review 3926; permission_pending 1659.
+
+**Manifest SHA-256:** 4b2f4f206c1e6ea1b0fdf4987c58393d03964faf063838690ca836fee419f420. chunks.jsonl SHA-256: b4ac8c8a8fae26ddcc50f234fdd051be8e33f5376d79f512f9a2961f8ed2258c.
+
+**Sınırlılık:** INDEPENDENT VALIDATION: PENDING; INDEX_INCOMPLETE işaretçisi korunuyor. Koleksiyon yerel araştırma arşividir, production_approved=false; öğrenci erişimi açılmadı. corpus_index_full.py GitHub aktarımı bekliyor. Canlı RAG henüz entegre edilmedi.
+
+**Sonraki adım:** Bağımsız süreçte 18891 kaydın tam metin, vektör, kaynak statüsü ve metadata eşleşmelerini doğrulamak; başarılı olursa doğrulama raporu oluşturmak ve INDEX_INCOMPLETE işaretçisini kaldırmak. Ardından indeksleme kaynak kodunu sürüm kontrolüne almak.
+
+**Durum:** Tam corpus veritabanı yazımı tamamlandı; bağımsız kalıcılık doğrulaması bekliyor.
