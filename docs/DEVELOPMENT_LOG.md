@@ -1341,3 +1341,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Tek eşzamanlı smoke test; transkript doğruluğu, ses kalitesi, bilimsel doğruluk ve uçtan uca öğrenci etkileşimi ölçülmedi.
 
 **Durum:** Üç servisin eşzamanlı istek testi başarılı.
+
+## LOG-071 — 2026-12-16
+
+**Aşama:** NLP-08.9.13.1
+
+**Konu:** Mevcut BiologyAgent bilgi erişim aracına kontrollü yerel RAG shadow bağlantısı.
+
+**Gerçekleşen:** guldia_biology.py'nin BiologyAgent.execute() kullandığı ve mevcut retrieve_knowledge aracının JSON tabanlı olduğu uzak kaynak kodundan doğrulandı. rag_shadow.py 519386aacb991cc7d9c2962e241b01cb6ae29d99f5f3cfef3027cf1234ceab95 commit'i ile eklendi. biology_agent.py yalnızca retrieve_knowledge dalında dca09a6bbd92aee6bbc335ce762fd73379c7d3339fa24dda59dd71da158cd4a8 commit'i ile güncellendi. Önceki kaynak Git geçmişinde korunuyor. rag_shadow_check.py cbb48b1c1c14e86f8eda3583df4077e3e76776c868778746ba564ce91745f817 commit'i ile eklendi. Üç uzak dosya içeriği doğrulandı.
+
+**Tasarım:** GULDIA_RAG_SHADOW=1 ile isteğe bağlı yerel 7867 bağlantısı; varsayılan kapalı. En fazla bir daemon worker, meşgulken atlama, 5 s HTTP timeout, localhost proxy bypass. Yerel çıktı yalnızca kaynak adı, sayfa, chunk ID, skor, süre ve oturum/turn metadata; araştırma metinleri mevcut tool yanıtına eklenmiyor. Baseline retrieve_knowledge yanıtı değiştirilmedi. Test: kapalı flag, gerçek yerel RAG çağrısı, legacy yanıt eşitliği ve simüle timeout izolasyonu.
+
+**Sınırlılık:** Kaynak aktarımı doğrulandı; yerel syntax/regression ve canlı sesli etkileşim testi bekliyor. Shadow sonuçları bilimsel doğrulama veya öğrenciye RAG cevabı değildir. Mevcut generatif servis bağımlılığı değişmedi.
+
+**Durum:** Kontrollü shadow bağlantı kodu hazır; yerel doğrulama bekliyor.
