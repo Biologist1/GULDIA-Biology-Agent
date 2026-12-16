@@ -1111,3 +1111,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Doğrulanan corpus_embeddings_remaining.py kaynak kodunu GitHub'a aktarmak; ardından mevcut pilot korunarak kaynak statülerine duyarlı yerel araştırma indeksini genişletmek.
 
 **Durum:** 18891 chunk için embedding üretimi ve bağımsız arşiv bütünlük doğrulaması tamamlandı.
+
+## LOG-056 — 2026-12-16
+
+**Aşama:** NLP-08.9.10.3
+
+**Konu:** Tam corpus embedding üretim modülünün sürüm kontrolüne alınması.
+
+**Gerçekleşen:** Yerel depo 42bc055 commit'ine fast-forward ile eşitlendi. corpus_embeddings_remaining.py sözdizimi ve Git diff kontrollerinin ardından c1625b5 commit'i ile main dalına push edildi.
+
+**Doğrulama:** Uzak main dalındaki corpus_embeddings_remaining.py yeniden okundu; 187 satır. LOG-054 ve LOG-055 kapsamındaki 12098 ek embedding ve toplam 18891 kayıtlık arşiv doğrulaması korunuyor.
+
+**Sonraki adım:** İki mevcut embedding arşivinden, kaynak statülerini koruyarak ayrı bir tam corpus yerel araştırma indeksi oluşturmak. Mevcut 6793 kayıtlık ChromaDB pilotunu değiştirmemek; öğrenci erişimini otomatik açmamak.
+
+**Sınırlılık:** Tam corpus indekslemesi, bağımsız kalıcılık kontrolü ve canlı RAG entegrasyonu henüz tamamlanmadı.
+
+**Durum:** Ek embedding üretim kaynak kodu aktarımı tamamlandı.
