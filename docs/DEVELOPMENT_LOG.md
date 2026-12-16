@@ -1227,3 +1227,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Boşta sistem ölçümü; eşzamanlı model kapasitesi ve canlı entegrasyon henüz doğrulanmadı.
 
 **Durum:** Donanım başlangıç ölçümü tamamlandı.
+
+## LOG-063 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.3
+
+**Konu:** Sürekli RAG servisinin ilk erişim kontrolü.
+
+**Ölçüm:** 23:44:11 yerel saat. /health sorgusu boş çıktı verdi. GPU 0/8151 MiB, utilization %0, 52 C, 9 W/24 W; GPU süreci görünmedi. WSL RAM 7.6 GiB toplam, 1.2 GiB kullanılan, 6.3 GiB available; swap 0 B.
+
+**Sınırlılık:** Başlatma terminalinin çıktısı paylaşılmadı. curl -s bağlantı hata mesajlarını gizlediği için servis erişiminin sağlanamamasının nedeni belirlenmedi. Önceki başarılı bağımsız self-test sonucu geçerliliğini koruyor; sürekli servis modu henüz doğrulanmadı.
+
+**Sonraki adım:** 7867 portu, rag_service.py süreç durumu ve hata mesajlarını gösteren health isteği ile tanı yapmak; gerekirse başlangıç terminalindeki hata çıktısını incelemek. Mevcut kod ve veri arşivleri değiştirilmeyecek.
+
+**Durum:** İlk erişim kontrolü sonuçsuz; tanı bekliyor.
