@@ -1058,3 +1058,35 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Altı geliştirme sorgusu, elle çeviri, tek ölçüm, bağımsız relevance etiketleri yok. Canlı RAG, genişletilmiş embedding arşivi ve kaynak uygunluğu onayları henüz tamamlanmadı.
 
 **Durum:** Çift dilli retrieval pilotu tamamlandı; canlı sistem için yeni yöntem seçilmedi.
+
+## LOG-054 — 2026-12-16
+
+**Aşama:** NLP-08.9.10.1
+
+**Konu:** Kalan 12098 bilimsel chunk için yerel embedding arşivinin oluşturulması.
+
+**Yöntem:** corpus_embeddings_remaining.py ayrı çıktı dizininde çalıştırıldı. Önceki 6793 kayıt kimliği dışlanarak 18891 benzersiz chunk'ın kalan 12098 kaydı seçildi. Aynı BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181, CUDA FP16, batch 16, block 256, max_seq_length 512, normalize float32 kullanıldı. Önceki embeddingler ve ChromaDB değiştirilmedi. Yerel depo b43cdcd commit'ine fast-forward ile eşitlendi.
+
+| Kaynak | Yeni embedding | Toplam embedding |
+| --- | ---: | ---: |
+| Biochemistry Free For All | 5905 | 5905 |
+| Environmental Biology | 106 | 599 |
+| Introduction to Genetics | 614 | 614 |
+| MEB Biyoloji 10 | 356 | 356 |
+| MEB Biyoloji 11 | 451 | 451 |
+| MEB Biyoloji 12 | 456 | 456 |
+| MEB Biyoloji 9 | 396 | 396 |
+| Anatomy and Physiology 2e | 3312 | 3312 |
+| Biology 2e | 275 | 3756 |
+| Microbiology | 227 | 3046 |
+| Toplam | 12098 | 18891 |
+
+**Ölçümler:** 359.91 s, 33.61 chunk/s, peak allocated 1231.05 MiB. INPUT VALIDATION: PASS; DUPLICATE EMBEDDINGS: 0; TOTAL EMBEDDINGS: 18891; REMAINING EMBEDDINGS: PASS. Önceki pilot 69.44 chunk/s değerine göre throughput düşüşü gözlendi; nedeni ölçülmedi.
+
+**Çıktı SHA-256:** embeddings.npy: 431750ea3fe506d1a7466c767e730a59e7517af598d64b684a165d1b6fff6d1b; chunk_ids.json: a5c4a5446be373d2e2453904bcb7df027f315ee112cc54ed05df0da1b3f1800f. Kaynak manifesti SHA-256: 4b2f4f206c1e6ea1b0fdf4987c58393d03964faf063838690ca836fee419f420; chunks.jsonl: b4ac8c8a8fae26ddcc50f234fdd051be8e33f5376d79f512f9a2961f8ed2258c. Önceki ID hash: 445d832b70aae23b5c203dca25a71d7242bf50777ddd03fe23b0f9d4ac5d5e3b.
+
+**Kapsam:** Yeni arşiv local_archive_preprocessing, production_approved=false. Kaynak durumları: scope_review 5905, pilot_candidate 608, noncommercial_review 3926, permission_pending 1659. Öğrenci erişimine açılmadı. Bilimsel ChromaDB koleksiyonu halen 6793 araştırma pilotu kaydı içeriyor.
+
+**Sonraki adım:** İki embedding arşivinin hash, şekil, norm, ID sırası ve bütün corpus kapsamını bağımsız doğrulamak; her kaynaktan örnek yeniden encoding yapmak. Ardından corpus_embeddings_remaining.py kaynak kodunun GitHub aktarımı ve kaynak kapsamı kontrollü indeks genişletmesi.
+
+**Durum:** Tüm corpus embedding üretimi tamamlandı; yeni arşivin bağımsız doğrulaması ve indeks genişletmesi bekliyor.
