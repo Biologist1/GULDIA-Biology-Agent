@@ -1283,3 +1283,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Ortam yolları ve uzak başlatma kodu doğrulandı; eşzamanlı model yükleme ve inference henüz test edilmedi.
 
 **Durum:** Ortam keşfi tamamlandı.
+
+## LOG-067 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.7
+
+**Konu:** RAG ve Faster-Whisper ASR servislerinin eşzamanlı model yükleme doğrulaması.
+
+**Ölçüm:** 23:50:06 yerel saat. RAG 127.0.0.1:7867 PID 3234 ve ASR 127.0.0.1:7866 PID 3812 LISTEN durumunda. GPU 1913/8151 MiB (%23.47), kalan 6238 MiB, utilization %0, 51 C, 6 W/24 W. LOG-064 RAG-only ölçümüne göre toplam GPU bellek artışı 659 MiB; bu fark doğrudan süreç başına bellek ölçümü değildir. WSL RAM 7.6 GiB toplam, 3.1 GiB kullanılan, 4.5 GiB available; swap 0 B.
+
+**Karar:** Mevcut ChatterboxVC servisi doğrulanmış .venv-tts başlatma yapılandırmasıyla devreye alınacak. Model veya bağımlılık değişikliği yapılmayacak.
+
+**Sınırlılık:** İki servisin aynı anda bellekte bulunması ve port dinlemesi doğrulandı. Eşzamanlı inference, ASR transkripsiyon isteği, TTS ve canlı RAG entegrasyonu henüz test edilmedi.
+
+**Durum:** RAG ve ASR eşzamanlı başlatma başarılı.
