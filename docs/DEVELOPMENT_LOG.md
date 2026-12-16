@@ -1311,3 +1311,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Üç modelin bellekte birlikte bulunması, portlar ve ses servisi sağlık yanıtı doğrulandı. Eşzamanlı inference ve canlı bilimsel RAG bağlantısı henüz doğrulanmadı. Öğrenci erişimi kapalı.
 
 **Durum:** Üç modelin eşzamanlı başlatılması başarılı.
+
+## LOG-069 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.9
+
+**Konu:** Üç model için eşzamanlı yerel istek testi hazırlanması.
+
+**Gerçekleşen:** ASR /transcribe WAV ve VC /convert PCM16 HTTP arayüzleri mevcut kaynak kodundan doğrulandı. rag_concurrency_check.py (133 satır) 2ad490ca557efb1631b4c56428f4651d5fbf9bbb2951b1566fa3fa189c0dc962 commit'i ile depoya eklendi; uzak içerik birebir doğrulandı.
+
+**Tasarım:** Mevcut gemini_live_test.wav dosyasının en fazla iki saniyelik mono PCM16 24 kHz bölümüyle ASR ve VC istekleri, aynı anda fotosentez RAG isteği. Üç HTTP isteği barrier ile eşzamanlı başlatılacak. İstek süreleri, ASR RTF ve transkript uzunluğu, VC PCM uzunluk eşitliği, RAG beş aday ve kapsam bayrakları kontrol edilecek. nvidia-smi ve /proc/meminfo örnekleriyle gözlenen en yüksek GPU/swap ve en düşük kullanılabilir RAM raporlanacak. Yeni bağımlılık veya ses kaydı gerekmiyor; veri yerelde kalıyor.
+
+**Sınırlılık:** Kod uzak depoda doğrulandı, yerel syntax ve eşzamanlı istek testi henüz yapılmadı. Örneklenen maksimumlar mutlak donanım tepesi değildir; tek smoke test bilimsel doğruluk veya uzun süreli stabilite kanıtı değildir.
+
+**Durum:** Test modülü hazır; yerel çalıştırma bekliyor.
