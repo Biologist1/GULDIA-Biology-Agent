@@ -1325,3 +1325,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Kod uzak depoda doğrulandı, yerel syntax ve eşzamanlı istek testi henüz yapılmadı. Örneklenen maksimumlar mutlak donanım tepesi değildir; tek smoke test bilimsel doğruluk veya uzun süreli stabilite kanıtı değildir.
 
 **Durum:** Test modülü hazır; yerel çalıştırma bekliyor.
+
+## LOG-070 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.9 — Eşzamanlı inference doğrulaması.
+
+**Gerçekleşen:** Yerel depo 12e1232 commit'ine fast-forward ile eşitlendi; rag_concurrency_check.py indirildi, py_compile ve yerel smoke test tamamlandı. Üç servis eşzamanlı HTTP isteklerine başarıyla yanıt verdi.
+
+**Ölçümler:** Başlangıç GPU 3594 MiB, RAM available 2379.97 MiB, swap 0.11 MiB. ASR HTTP 2706.73 ms, ses 2.0 s, işlem 2.7 s, RTF 1.35, transkript 31 karakter. VC HTTP 1575.37 ms, input/output 96000/96000 bayt. RAG HTTP 545.82 ms, servis içi retrieval 538.51 ms, 5 aday. 11 kaynak örneği, monitor errors boş; sampled max GPU 3734/8151 MiB (%45.81), kalan 4417 MiB; sampled min available RAM 1879.29 MiB, max swap 0.11 MiB. CONCURRENT SERVICE SMOKE TEST: PASS.
+
+**Analiz:** LOG-061 üç tekil sorgu ortalaması 47.58 ms ile karşılaştırıldığında eşzamanlı RAG retrieval yaklaşık 11.32 kat daha uzun. Aynı fotosentez sorgusunun 45.95 ms değerine göre yaklaşık 11.72 kat. Tek ölçüm, ilk ASR isteği ve eşzamanlı farklı iş yükü nedeniyle neden ayrıştırılamıyor. Bellekte üç model için kapasite bulundu; uzun süreli stabilite veya kesin tepe tüketimi doğrulanmadı.
+
+**Karar:** Modeller korunacak. Mevcut pedagojik tool akışı incelenerek yerel, varsayılan kapalı, araştırma shadow retrieval bağlantısı tasarlanacak. Bilimsel adaylar öğrenciye veya harici generatif modele otomatik aktarılmayacak; mevcut sesli baseline korunacak.
+
+**Sınırlılık:** Tek eşzamanlı smoke test; transkript doğruluğu, ses kalitesi, bilimsel doğruluk ve uçtan uca öğrenci etkileşimi ölçülmedi.
+
+**Durum:** Üç servisin eşzamanlı istek testi başarılı.
