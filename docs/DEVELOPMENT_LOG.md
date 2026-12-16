@@ -1213,3 +1213,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Mevcut canlı sesli süreçlerle kaynak çakışması ve servis sürekliliği için yerel ortamın durumunu denetlemek; ardından kontrollü yerel shadow retrieval bağlantısını test etmek. Öğrenci erişimi false kalacak.
 
 **Durum:** Bağımsız RAG servis smoke testi tamamlandı.
+
+## LOG-062 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.2
+
+**Konu:** Eşzamanlı model çalıştırma öncesi donanım ve servis durumunun ölçülmesi.
+
+**Ölçüm:** 23:42:20 yerel saat. NVIDIA RTX 5050, 8151 MiB toplam GPU belleği, 0 MiB kullanım, GPU utilization %0, sıcaklık 51 C, güç 8 W / 24 W; NVIDIA-SMI 610.51, KMD 610.71, CUDA UMD 13.3. WSL RAM 7.6 GiB toplam, 568 MiB kullanılan, 7.0 GiB available; swap 2.0 GiB toplam, 0 B kullanım. 7863/7865/7866/7867 portlarında dinleyen servis görülmedi. git status --short boş.
+
+**Karar:** Mevcut ses ve RAG süreçlerinin kaynak ihtiyacı kademeli ölçülecek; önce RAG servisi sürekli modda başlatılıp sağlık ve GPU/RAM ölçümleri alınacak. Mevcut uygulama veya embeddingler değiştirilmeyecek.
+
+**Sınırlılık:** Boşta sistem ölçümü; eşzamanlı model kapasitesi ve canlı entegrasyon henüz doğrulanmadı.
+
+**Durum:** Donanım başlangıç ölçümü tamamlandı.
