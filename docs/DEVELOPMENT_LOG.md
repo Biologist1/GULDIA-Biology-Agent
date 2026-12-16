@@ -977,3 +977,30 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Retrieval optimizasyonu, diğer kaynakların embedding üretimi ve canlı RAG entegrasyonu henüz tamamlanmadı.
 
 **Durum:** İndeksleme kaynak kodu aktarımı tamamlandı.
+
+## LOG-051 — 2026-12-16
+
+**Aşama:** NLP-08.9.9.1
+
+**Konu:** Exact cosine ve ChromaDB HNSW retrieval karşılaştırması.
+
+**Yöntem:** 6793 x 1024 kayıtlı float32 embedding matrisi yeniden normalize edildi; sabit BGE-M3 CUDA FP16 ile altı Türkçe sorgu batch olarak encode edildi. NumPy tam kosinüs sıralaması ve ChromaDB top-10 araması karşılaştırıldı. OPENBLAS_NUM_THREADS=4. Yerel depo 848d090 commit'ine eşitlendi.
+
+| Sorgu | HNSW Recall@10 (exact referans) | Top1 eşleşme | Exact (ms) | HNSW (ms) |
+| --- | ---: | --- | ---: | ---: |
+| Mitokondri | 0.9 | True | 1.664 | 3.876 |
+| DNA replikasyonu | 1.0 | True | 1.253 | 3.165 |
+| Fotosentez | 1.0 | True | 1.321 | 3.540 |
+| Bakteri | 1.0 | True | 1.213 | 3.255 |
+| Ekosistem | 1.0 | True | 1.804 | 2.941 |
+| Mayoz | 1.0 | True | 1.231 | 3.202 |
+
+**Ölçümler:** Ortalama HNSW Recall@10=0.9833 (59/60), Top1 eşleşme 6/6. Exact ortalama 1.4143 ms; HNSW ortalama 3.3298 ms. Sorgu embedding süresi hariç; tek ölçüm ve farklı arama çağrılarının overhead'i dahil. RETRIEVAL DIAGNOSTICS: COMPLETE.
+
+**Tam metin incelemesi:** Mitokondri ilk sonucu Biology 2e PDF 644 (0.5978) evrimsel bağlamla birlikte ATP üretimi ve diğer metabolik işlevleri de içeriyor; ikinci sonuç PDF 129 (0.5909) temel işlevi daha doğrudan açıklıyor. DNA replikasyonu ilk sonucu Microbiology PDF 465 (0.6388) bağlantı/sorular yanında rolling-circle mekanizmasını içeriyor; ikinci sonuç Biology 2e PDF 414 (0.6325) mekanizmayı, sekizinci sonuç aynı PDF sayfası (0.6007) genel tanımı açıklıyor. LOG-049 önizleme değerlendirmesi tam metinle güncellendi. Bu iki sorgudaki Top1 sıralama farkının nedeni HNSW yaklaşımı değildir.
+
+**Karar:** Mevcut küçük corpus için exact cosine temel deney referansı olarak kullanılacak; ChromaDB kalıcı indeks korunacak. Sorgu amacı ve kanıt uygunluğu için düşük maliyetli ikinci aşama sıralama deneyi tasarlanacak. Önceki iki sorgu geliştirme örneği olarak ayrılacak; bağımsız test verisi olmadan genelleme iddiası yapılmayacak.
+
+**Sınırlılık:** Altı sorgu, tek ölçüm, formal uzman relevance etiketleri yok. HNSW Recall@10 bilimsel retrieval recall değildir. Gecikme farkı daha büyük corpus veya tekrarlı ölçümlerde doğrulanmadı. Canlı RAG ve diğer kaynaklar bekliyor.
+
+**Durum:** Retrieval tanı deneyi tamamlandı.
