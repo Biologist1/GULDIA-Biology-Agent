@@ -900,3 +900,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Notebook'u Kaggle ortamına aktarmak ve orada testleri yeniden çalıştırmak; RAG geliştirmesinde corpus_embeddings.py kaynak kodu aktarımı ve kalıcı ChromaDB pilot indeksine devam etmek.
 
 **Durum:** Ses araştırma Notebook'u hazır; Kaggle aktarımı bekliyor.
+
+## LOG-047 — 2026-12-16
+
+**Aşama:** NLP-08.9.7.4
+
+**Konu:** Doğrulanmış corpus embedding kaynak kodunun GitHub aktarımı.
+
+**Gerçekleşen:** Yerel depo 07c6ac3 commit'ine fast-forward ile eşitlendi. corpus_embeddings.py sözdizimi ve Git diff kontrolleri sonrasında tek dosyalık commit e29f428 ile main dalına aktarıldı. Push çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+
+**Doğrulama:** Uzak main dalındaki corpus_embeddings.py yeniden okundu; 179 satır. LOG-044 ve LOG-045'teki 6793 vektörlük deneyin üretim ve bütünlük sonuçları korunuyor.
+
+**Sonraki adım:** Mevcut embedding matrisini yeniden hesaplamadan ChromaDB kalıcı araştırma koleksiyonuna kaynak, PDF sayfa, chunk kimliği ve metin offsetleriyle kaydetmek; ardından bağımsız süreçte kalıcılık ve retrieval doğrulaması.
+
+**Sınırlılık:** Gerçek corpus ChromaDB indekslemesi ve canlı RAG entegrasyonu henüz gerçekleştirilmedi.
+
+**Durum:** Embedding kaynak kodu aktarımı tamamlandı.
