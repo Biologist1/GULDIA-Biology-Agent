@@ -1241,3 +1241,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** 7867 portu, rag_service.py süreç durumu ve hata mesajlarını gösteren health isteği ile tanı yapmak; gerekirse başlangıç terminalindeki hata çıktısını incelemek. Mevcut kod ve veri arşivleri değiştirilmeyecek.
 
 **Durum:** İlk erişim kontrolü sonuçsuz; tanı bekliyor.
+
+## LOG-064 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.4
+
+**Konu:** Sürekli RAG servisinin sağlık ve donanım doğrulaması.
+
+**Sonuç:** /health yanıtı status=ready, database_records=18891, searchable_records=6793, student_access=false. 23:45:12 yerel saat ölçümünde GPU 1254/8151 MiB (%15.38), kalan 6897 MiB, utilization %0, sıcaklık 48 C, güç 6 W/24 W; GPU Python PID 3234. WSL RAM toplam 7.6 GiB, kullanılan 2.9 GiB, available 4.7 GiB; swap 0 B. LOG-063'teki ilk boş sağlık yanıtı sonrasında servis erişimi doğrulandı; önceki boş yanıtın nedeni kesinleştirilmedi.
+
+**Karar:** Mevcut RAG servisi açık tutularak ses tanıma servisinin mevcut başlatma yapılandırması ve ortamı doğrulanacak; eşzamanlı GPU/RAM tüketimi ölçülecek. Model küçültme kararı gerçek kaynak ölçümüne bağlı.
+
+**Sınırlılık:** Tek anlık boşta servis ölçümü; eşzamanlı inference, TTS ve canlı bağlantı henüz doğrulanmadı. Öğrenci erişimi kapalı.
+
+**Durum:** Sürekli RAG servisi sağlık kontrolü başarılı.
