@@ -961,3 +961,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Doğrulanmış indeksleme kodunu GitHub'a aktarmak. İki zayıf sorgu için tam metin adayları ve exact cosine sıralamasıyla retrieval tanısı yapmak; ardından düşük maliyetli sıralama iyileştirmesini ölçmek ve uygun kaynak kapsamını genişletmek.
 
 **Durum:** Kalıcı bilimsel veritabanı doğrulaması ve Türkçe retrieval smoke test tamamlandı. SEMANTIC RETRIEVAL SMOKE TEST: COMPLETE.
+
+## LOG-050 — 2026-12-16
+
+**Aşama:** NLP-08.9.8.3
+
+**Konu:** Doğrulanmış ChromaDB indeksleme modülünün sürüm kontrolüne alınması.
+
+**Gerçekleşen:** Yerel depo d63f4b2 commit'ine fast-forward ile eşitlendi. corpus_index.py sözdizimi ve Git diff kontrollerinin ardından cb9bb28 commit'i ile main dalına aktarıldı. Terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+
+**Doğrulama:** Uzak main dalında corpus_index.py yeniden okundu; 141 satır. LOG-048 ve LOG-049 kapsamındaki 6793 kayıtlık indeksleme ve bağımsız kalıcılık/bütünlük deneyleri korunuyor.
+
+**Sonraki adım:** Mevcut embedding matrisiyle exact cosine aramasını ChromaDB HNSW sonuçlarıyla karşılaştırmak; mitokondri ve DNA replikasyonu sorgularının tam metin adaylarını inceleyerek sıralama hatasının nedenini ayırmak.
+
+**Sınırlılık:** Retrieval optimizasyonu, diğer kaynakların embedding üretimi ve canlı RAG entegrasyonu henüz tamamlanmadı.
+
+**Durum:** İndeksleme kaynak kodu aktarımı tamamlandı.
