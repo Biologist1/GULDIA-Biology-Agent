@@ -1031,3 +1031,30 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Altı geliştirme sorgusu, tek ölçüm, formal uzman etiketleri yok; ağırlıklar optimize edilmedi. Passage offsetleri korunmadığı ve cümleler kesilebildiği için kanıt üretiminde kullanıma uygun değil. Yeni model, ücretli API veya corpus yeniden embedding işlemi yapılmadı.
 
 **Durum:** Reranking pilotu tamamlandı; mevcut yöntem canlı kullanım için seçilmedi.
+
+## LOG-053 — 2026-12-16
+
+**Aşama:** NLP-08.9.9.3
+
+**Konu:** Türkçe, İngilizce ve çift dilli exact cosine retrieval karşılaştırması.
+
+**Yöntem:** Altı geliştirme sorgusunun İngilizce eşdeğerleri elle hazırlandı. Sabit yerel BGE-M3 CUDA FP16 ile Türkçe ve İngilizce sorgular birlikte encode edildi; 6793 kayıtlı vektör üzerinde tek dil ve 0.5/0.5 cosine birleşimi karşılaştırıldı. Warm-up sonrası top-3 sonuç ve metadata okuması dahil süreler ölçüldü. Yerel depo 6497ebc commit'ine eşitlendi.
+
+| Sorgu | TR Top1 PDF sayfası | EN Top1 PDF sayfası | Birleşik Top1 PDF sayfası | Süre (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Mitokondri | 644 | 129 | 644 | 50.55 |
+| DNA replikasyonu | 465 | 465 | 465 | 29.13 |
+| Fotosentez | 241 | 241 | 241 | 39.63 |
+| Bakteri | 405 | 370 | 370 | 33.88 |
+| Ekosistem | 101 | 101 | 101 | 36.23 |
+| Mayoz | 334 | 328 | 334 | 37.42 |
+
+**Ölçümler:** Ortalama 37.81 ms, medyan 36.82 ms. BILINGUAL RETRIEVAL TEST: COMPLETE. LOG-052 passage reranking ortalaması 2476 ms ile süre oranı yaklaşık 65.5; farklı işlem kapsamları ve doğruluk seviyeleri nedeniyle eşdeğer kalite hızlanması değildir.
+
+**Nitel değerlendirme:** İngilizce mitokondri sorgusu Biology 2e PDF 129'u birinci sıraya getirdi; eşit ağırlıklı birleşim PDF 644'ü korudu. DNA replikasyonunda üç yöntem de Microbiology PDF 465'i ilk sırada tuttu. Bakteride birleşim PDF 370'i öne çıkardı. Mayozda İngilizce yöntem evrim odaklı PDF 328'i öne çıkardı; Türkçe ve birleşik yöntem PDF 334'ü korudu. Çift dilli birleşim genel bilimsel doğruluk artışı olarak doğrulanmadı.
+
+**Karar:** Yeni model veya çevrimiçi çeviri eklenmeyecek; mevcut Türkçe retrieval baseline korunacak. Kütüphane kapsamı genişletilecek. Mevcut 6793 embedding ve doğrulanmış ChromaDB değiştirilmeden, diğer chunk'ların yerel arşiv amaçlı embedding işlemi ayrı çıktı olarak yürütülecek. Kaynak manifesti durumları değiştirilmeyecek; bekleyen kaynaklar otomatik olarak öğrenci erişimine açılmayacak.
+
+**Sınırlılık:** Altı geliştirme sorgusu, elle çeviri, tek ölçüm, bağımsız relevance etiketleri yok. Canlı RAG, genişletilmiş embedding arşivi ve kaynak uygunluğu onayları henüz tamamlanmadı.
+
+**Durum:** Çift dilli retrieval pilotu tamamlandı; canlı sistem için yeni yöntem seçilmedi.
