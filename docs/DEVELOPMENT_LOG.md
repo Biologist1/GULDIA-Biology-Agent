@@ -1004,3 +1004,30 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Altı sorgu, tek ölçüm, formal uzman relevance etiketleri yok. HNSW Recall@10 bilimsel retrieval recall değildir. Gecikme farkı daha büyük corpus veya tekrarlı ölçümlerde doğrulanmadı. Canlı RAG ve diğer kaynaklar bekliyor.
 
 **Durum:** Retrieval tanı deneyi tamamlandı.
+
+## LOG-052 — 2026-12-16
+
+**Aşama:** NLP-08.9.9.2
+
+**Konu:** Passage-level semantik reranking pilotu.
+
+**Yöntem:** Sabit BGE-M3 CUDA FP16 model ve mevcut 6793 vektörle altı geliştirme sorgusu için exact cosine top-20 chunk seçildi. Regex ile bir/iki cümlelik, en az 12 kelimeli alt metin adayları üretildi; batch 16 ile yeniden encode edildi. Sıralama skoru = 0.5 * chunk cosine + 0.5 * maksimum passage cosine. Yerel depo 91d631a commit'ine eşitlendi.
+
+| Sorgu | Passage sayısı | Yeni Top1'in eski sırası | Search+rerank (ms) |
+| --- | ---: | ---: | ---: |
+| Mitokondri | 388 | 2 | 1590.61 |
+| DNA replikasyonu | 377 | 2 | 3229.42 |
+| Fotosentez | 381 | 1 | 2780.18 |
+| Bakteri | 358 | 1 | 2540.66 |
+| Ekosistem | 439 | 1 | 2417.53 |
+| Mayoz | 354 | 3 | 2297.60 |
+
+**Ölçümler:** Ortalama 2476.0 ms, medyan 2479.09 ms. Sorgu embeddingleri önceden hesaplandığı için süreler bunları ve model yüklemesini dışlıyor. PASSAGE RERANKING TEST: COMPLETE.
+
+**Nitel değerlendirme:** Mitokondri için Biology 2e PDF 129 birinci sıraya çıktı ancak seçilen alt metin yapı odaklı ve kesik cümle içeriyor; ATP işlevi üçüncü sıradaki pasajda. DNA için Biology 2e PDF 414 mekanizma açıklaması birinci sıraya çıktı, fakat PDF 479 üçüncü sıra kanıtı DNA eşlenmesini mitozla yanlış ilişkilendiren ifade içeriyor. Fotosentezde seçilen ilk pasaj gerçekleşme mekanizmasından çok konuma odaklanıyor. Bakteri ve ekosistem ilk kanıtları ilgili; mayoz ilk kanıtı genetik çeşitlilik açıklıyor. Tam metin ve bilimsel kanıt uygunluğu ayrı değerlendirilmelidir.
+
+**Karar:** Bu online passage reranking yapılandırması canlı sesli sisteme alınmayacak. 354–439 adayın yeniden embedding maliyeti yüksek; max cosine ile 0.5/0.5 birleşimi güvenilir kanıt doğrulaması sağlamıyor. Sonuçlar negatif/karışık pilot olarak korunacak. Mevcut chunk embeddingleri ve ChromaDB değiştirilmeyecek. Sonraki düşük maliyetli deney, Türkçe sorgu ve elle hazırlanmış İngilizce eşdeğer sorguların mevcut vektörlerle karşılaştırılmasıdır; otomatik çeviri veya bağımsız test başarısı olarak sunulmayacak.
+
+**Sınırlılık:** Altı geliştirme sorgusu, tek ölçüm, formal uzman etiketleri yok; ağırlıklar optimize edilmedi. Passage offsetleri korunmadığı ve cümleler kesilebildiği için kanıt üretiminde kullanıma uygun değil. Yeni model, ücretli API veya corpus yeniden embedding işlemi yapılmadı.
+
+**Durum:** Reranking pilotu tamamlandı; mevcut yöntem canlı kullanım için seçilmedi.
