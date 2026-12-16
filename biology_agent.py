@@ -175,6 +175,14 @@ class BiologyAgent:
             if not isinstance(query, str):
                 return {"status": "invalid_query"}
 
+            # RAG_SHADOW_V1: local research only, legacy response unchanged.
+            if os.getenv("GULDIA_RAG_SHADOW") == "1":
+                try:
+                    from rag_shadow import submit_shadow
+                    submit_shadow(query[:1000], self.session_id, self.turn + 1)
+                except Exception as exc:
+                    print("[RAG SHADOW ERROR]", type(exc).__name__, flush=True)
+
             return {
                 "status": "ok",
                 **retrieve_knowledge(query[:1000])
