@@ -1355,3 +1355,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Kaynak aktarımı doğrulandı; yerel syntax/regression ve canlı sesli etkileşim testi bekliyor. Shadow sonuçları bilimsel doğrulama veya öğrenciye RAG cevabı değildir. Mevcut generatif servis bağımlılığı değişmedi.
 
 **Durum:** Kontrollü shadow bağlantı kodu hazır; yerel doğrulama bekliyor.
+
+## LOG-072 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.1 — Shadow entegrasyon doğrulaması.
+
+**Gerçekleşen:** Yerel depo 5a9c0f4 commit'ine fast-forward ile eşitlendi. biology_agent.py, rag_shadow.py ve rag_shadow_check.py syntax kontrolü ardından mevcut ses Python ortamında entegrasyon testi çalıştırıldı. DISABLED FLAG, LEGACY RESPONSE UNCHANGED, SHADOW FAILURE ISOLATION ve BIOLOGY RAG SHADOW INTEGRATION kontrolleri PASS.
+
+**Ölçümler:** Fotosentez sorgusu için gerçek yerel shadow HTTP 848.62 ms, retrieval 824.58 ms. Beş aday sırasıyla OpenStax Biology 2e PDF 241 (0.744926), Environmental Biology PDF 62 (0.715638), Biology 2e PDF 240 (0.711516), Biology 2e PDF 253 (0.707971), Environmental Biology PDF 63 (0.698788). Sıralama ve skorlar LOG-061 fotosentez sorgusuyla aynı. evidence_verified=false. Servis metinleri legacy tool cevabına eklenmedi; simüle TimeoutError sırasında legacy yanıt eşitliği korundu.
+
+**Sınırlılık:** Tek yerel BiologyAgent tool entegrasyon testi; gerçek WebSocket sesli konuşma henüz test edilmedi. Gecikme farkının nedeni ayrıştırılmadı. Kaynak sıralamasının tutarlılığı bilimsel kanıt doğruluğu değildir. Öğrenci erişimi kapalı; mevcut generatif servis bağımlılığı sürüyor.
+
+**Sonraki adım:** Mevcut üç servis açıkken ana uygulamayı GULDIA_RAG_SHADOW=1 ile kontrollü araştırma modunda başlatmak; canlı araştırmacı sorgularında gerçek retrieve_knowledge çağrısı ve shadow metadata çıktısını doğrulamak.
+
+**Durum:** Yerel BiologyAgent RAG shadow entegrasyon ve regression testi başarılı.
