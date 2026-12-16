@@ -932,3 +932,32 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Bağımsız süreçte 6793 kaydın kalıcılık, kaynak/metin/vektör eşleşme doğrulaması ve Türkçe biyoloji sorgularıyla retrieval ön testi; ardından doğrulanmış indeksleme kodunun GitHub aktarımı.
 
 **Durum:** ChromaDB corpus yazımı tamamlandı.
+
+## LOG-049 — 2026-12-16
+
+**Aşama:** NLP-08.9.8.2
+
+**Konu:** ChromaDB kalıcılık ve gerçek bilimsel corpus üzerinde Türkçe semantik retrieval ön testi.
+
+**Yöntem:** Bağımsız Python sürecinde biology_research_v1 koleksiyonu yeniden açıldı. 6793 kayıt, özgün chunk metinleri, source_id, page_id, PDF sayfa numarası, karakter offsetleri ve kayıtlı embedding matrisiyle karşılaştırıldı (vektör atol=1e-6, rtol=0). Sabit yerel BGE-M3 CUDA FP16 modeliyle altı Türkçe biyoloji sorgusu için top-3 retrieval yapıldı.
+
+**Doğrulama:** DATABASE REOPEN: PASS; RECORD COUNT: PASS; VERIFIED RECORDS: 6793; METADATA: PASS; DOCUMENT MATCH: PASS; VECTOR MATCH: PASS; DATABASE INTEGRITY: PASS. Tüm kayıtların kontrol süresi 1.733 s. Yerel depo c48694a commit'ine fast-forward ile eşitlendi.
+
+| Sorgu | İlk sıra kaynak / PDF sayfası | Cosine similarity | Sorgu süresi (ms) |
+| --- | --- | ---: | ---: |
+| Mitokondri görevi | Biology 2e / 644 | 0.5978 | 3059.63 |
+| Fotosentez | Biology 2e / 241 | 0.7449 | 65.97 |
+| DNA replikasyonu | Microbiology / 465 | 0.6388 | 63.43 |
+| Bakteri çoğalması | Microbiology / 405 | 0.6921 | 82.11 |
+| Ekosistem enerji akışı | Environmental Biology / 101 | 0.6955 | 60.28 |
+| Mayozun önemi | Biology 2e / 334 | 0.5858 | 41.21 |
+
+**Ölçüm:** İlk sorgu 3059.63 ms; sonraki beş sorgunun medyanı 63.43 ms. Süreler embedding ve retrieval aşamalarını kapsıyor, model yüklemesi ve sesli yanıt üretimini kapsamıyor. İlk sorgunun yüksek gecikmesinin nedeni ayrı ölçülmedi.
+
+**Nitel ön değerlendirme:** İlk 400 karakterlik önizlemelerde mitokondri sorgusunun ilk sonucu evrimsel kökene odaklanıyor; DNA replikasyonunda ilk sonuç animasyon bağlantısı/öğrenme soruları içeriyor, ikinci sonuç bilimsel mekanizmaya daha doğrudan temas ediyor. Diğer dört sorgunun ilk sonuçları konu ile ilgili. Bu gözlem tam metin uzman etiketlemesi ya da formal retrieval doğruluk ölçümü değildir.
+
+**Sınırlılık:** Altı sorguluk smoke test; etiketli değerlendirme veri seti yok. Recall@k, MRR, bilimsel yanıt doğruluğu, HNSW-exact arama uyumu ve canlı RAG performansı henüz ölçülmedi. Araştırma pilotu üç kitapla sınırlı. corpus_index.py GitHub aktarımı bekliyor.
+
+**Sonraki adım:** Doğrulanmış indeksleme kodunu GitHub'a aktarmak. İki zayıf sorgu için tam metin adayları ve exact cosine sıralamasıyla retrieval tanısı yapmak; ardından düşük maliyetli sıralama iyileştirmesini ölçmek ve uygun kaynak kapsamını genişletmek.
+
+**Durum:** Kalıcı bilimsel veritabanı doğrulaması ve Türkçe retrieval smoke test tamamlandı. SEMANTIC RETRIEVAL SMOKE TEST: COMPLETE.
