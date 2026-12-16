@@ -1165,3 +1165,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Doğrulanmış corpus_index_full.py kaynak kodunu GitHub'a aktarmak. Ardından mevcut retrieval ve canlı uygulama kodunu inceleyerek kalıcı, kaynak statüsü kontrollü bilimsel bilgi erişim modülünü oluşturmak.
 
 **Durum:** Tam corpus veri hazırlama, embedding, ChromaDB indeksleme ve bağımsız bütünlük doğrulaması tamamlandı.
+
+## LOG-059 — 2026-12-16
+
+**Aşama:** NLP-08.9.11.3
+
+**Konu:** Tam bilimsel corpus indeksleme modülünün GitHub aktarımı.
+
+**Gerçekleşen:** Yerel depo 0f8a1a7 commit'ine fast-forward ile eşitlendi. corpus_index_full.py sözdizimi ve Git diff kontrollerinin ardından 0a80427 commit'i ile main dalına aktarıldı. Terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+
+**Doğrulama:** Uzak main dalındaki corpus_index_full.py yeniden okundu; 208 satır. LOG-057 ve LOG-058 kapsamındaki 18891 kayıtlık tam indeksleme ve bağımsız bütünlük doğrulaması korunuyor.
+
+**Sonraki adım:** Mevcut bilgi erişim ve canlı uygulama modüllerini incelemek; ayrı .venv-rag sürecinde kalıcı model yükleme, kaynak statüsü kontrollü retrieval ve izlenebilir kanıt dönüşü sağlamak. Canlı sesli baseline değiştirilmeden önce bağımsız servis testi yapılacak.
+
+**Sınırlılık:** Tam veri arşivi hazır; retrieval servisi, öğrenci erişim onayı, bilimsel cevap doğrulaması ve canlı RAG entegrasyonu henüz tamamlanmadı.
+
+**Durum:** Tam indeksleme kaynak kodu aktarımı tamamlandı.
