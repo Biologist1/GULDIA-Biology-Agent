@@ -1090,3 +1090,24 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** İki embedding arşivinin hash, şekil, norm, ID sırası ve bütün corpus kapsamını bağımsız doğrulamak; her kaynaktan örnek yeniden encoding yapmak. Ardından corpus_embeddings_remaining.py kaynak kodunun GitHub aktarımı ve kaynak kapsamı kontrollü indeks genişletmesi.
 
 **Durum:** Tüm corpus embedding üretimi tamamlandı; yeni arşivin bağımsız doğrulaması ve indeks genişletmesi bekliyor.
+
+## LOG-055 — 2026-12-16
+
+**Aşama:** NLP-08.9.10.2
+
+**Konu:** Tam bilimsel corpus embedding arşivinin bağımsız bütünlük ve örnek yeniden üretilebilirlik doğrulaması.
+
+**Yöntem:** embeddings_pilot_v1 ve embeddings_remaining_v1 arşivleri bağımsız Python sürecinde yeniden okundu. SHA-256, float32 matris şekilleri, sonlu değerler, L2 normları, benzersiz ID kapsamı, model/revision eşleşmesi ve kaynak manifesti/chunks.jsonl hash değerleri kontrol edildi. Her kitaptan sabit random.Random(42) ile dört chunk seçildi; 40 örnek aynı yerel BGE-M3 CUDA FP16 modelinde batch 16 ile yeniden encode edildi. Yerel depo 93fe86d commit'ine fast-forward ile eşitlendi.
+
+| Arşiv | Şekil | Min norm | Max norm |
+| --- | --- | ---: | ---: |
+| Pilot | 6793 x 1024 | 0.9997560381889343 | 1.0004876852035522 |
+| Remaining | 12098 x 1024 | 0.9997559785842896 | 1.0004987716674805 |
+
+**Sonuçlar:** HASHES: PASS (iki arşiv); ARCHIVE INTEGRITY: PASS (iki arşiv); CORPUS COVERAGE: 18891 / 18891; DUPLICATE IDS: 0; MISSING IDS: 0; MANIFEST INTEGRITY: PASS. 10 kitap, 40 yeniden encode edilmiş örnek; minimum cosine 0.9999973773956299, ortalama cosine 0.9999996423721313 (eşik 0.999). Vektör dosyalarının toplam boyutu 73.79 MiB. RE-ENCODING: PASS; FULL CORPUS EMBEDDING INTEGRITY: PASS.
+
+**Sınırlılık:** Yeniden encoding tüm kayıtlar değil, 40 örnek üzerinde gerçekleştirildi. Bu sonuç bilimsel cevap doğruluğu ya da tüm arşivin öğrenci erişimine uygunluğu anlamına gelmez. ChromaDB pilot koleksiyonu 6793 kayıt olarak korunuyor. corpus_embeddings_remaining.py kaynak kodu uzak depoya henüz aktarılmadı.
+
+**Sonraki adım:** Doğrulanan corpus_embeddings_remaining.py kaynak kodunu GitHub'a aktarmak; ardından mevcut pilot korunarak kaynak statülerine duyarlı yerel araştırma indeksini genişletmek.
+
+**Durum:** 18891 chunk için embedding üretimi ve bağımsız arşiv bütünlük doğrulaması tamamlandı.
