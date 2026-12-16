@@ -1297,3 +1297,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** İki servisin aynı anda bellekte bulunması ve port dinlemesi doğrulandı. Eşzamanlı inference, ASR transkripsiyon isteği, TTS ve canlı RAG entegrasyonu henüz test edilmedi.
 
 **Durum:** RAG ve ASR eşzamanlı başlatma başarılı.
+
+## LOG-068 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.8
+
+**Konu:** RAG, ASR ve ChatterboxVC eşzamanlı model yükleme doğrulaması.
+
+**Ölçüm:** 23:52:09 yerel saat. 7865 (PID 3948), 7866 (PID 3812), 7867 (PID 3234) localhost LISTEN; voice /health OK. GPU 3594/8151 MiB (%44.09), kalan 4557 MiB; utilization %0, 53 C, 6 W/24 W. Önceki RAG+ASR ölçümüne göre artış 1681 MiB. WSL RAM 7.6 GiB toplam, 5.2 GiB kullanılan, 91 MiB free, 2.3 GiB available; swap 116 KiB/2 GiB. Kademeli GPU farkları süreç başına doğrudan ölçüm değildir.
+
+**Karar:** Model küçültme yapılmadan üç servisin birlikte çalışırken gerçek istek yükü altındaki kaynak kullanımı ve yanıtları ölçülecek. RAM available ve swap özellikle izlenecek. Mevcut başlatma betikleri ve canlı uygulama korunacak.
+
+**Sınırlılık:** Üç modelin bellekte birlikte bulunması, portlar ve ses servisi sağlık yanıtı doğrulandı. Eşzamanlı inference ve canlı bilimsel RAG bağlantısı henüz doğrulanmadı. Öğrenci erişimi kapalı.
+
+**Durum:** Üç modelin eşzamanlı başlatılması başarılı.
