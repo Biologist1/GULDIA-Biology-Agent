@@ -1181,3 +1181,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Tam veri arşivi hazır; retrieval servisi, öğrenci erişim onayı, bilimsel cevap doğrulaması ve canlı RAG entegrasyonu henüz tamamlanmadı.
 
 **Durum:** Tam indeksleme kaynak kodu aktarımı tamamlandı.
+
+## LOG-060 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.1
+
+**Konu:** Bağımsız yerel bilimsel RAG servis prototipi.
+
+**Gerçekleşen:** Yerel durum kontrolünde 0c49462 commit'ine fast-forward gerçekleşti, git status --short çıktısı boş ve RAG SERVICE: NOT CREATED sonucu alındı. Mevcut knowledge_retrieval.py, scientific_retrieval.py, live_pedagogy.py, guldia_biology.py ve ASR servis arayüzü incelendi. rag_service.py (236 satır) doğrudan uzak depoya a7f14d1416ac6cf5ebe054a71dd01b6157597281e463854dc72ac9133f060287 commit'i ile prototip olarak eklendi; tekrar okunarak içerik eşleşmesi doğrulandı.
+
+**Tasarım:** Ayrı .venv-rag sürecinde bir defa BGE-M3 model yüklemesi; doğrulanmış tam ChromaDB'den yalnızca 6793 pilot ID için exact cosine top-5 retrieval. Manifest hash, arşiv hash, koleksiyon ve kaynak statüsü kontrolleri; kaynak/sayfa/chunk/karakter offsetleri; localhost 7867, HTTP health/retrieve, istek boyutu ve biçim sınırları. --self-test geçici portta üç sorgu ve üç geçersiz istek kontrolü yapacak. Öğrenci erişimi ve kanıt doğrulanmışlığı false; mevcut canlı kod değiştirilmedi.
+
+**Sınırlılık:** Uzak kaynak aktarımı doğrulandı; WSL syntax, CUDA, servis ve retrieval testleri henüz çalıştırılmadı. Bu prototip öğrenci kullanımı veya canlı RAG için onaylı değildir. Semantik eşleşme bilimsel kanıt doğrulaması değildir.
+
+**Sonraki adım:** git pull --ff-only, py_compile ve rag_service.py --self-test ile yerel doğrulama.
+
+**Durum:** Servis kaynak kodu oluşturuldu; yerel test bekliyor.
