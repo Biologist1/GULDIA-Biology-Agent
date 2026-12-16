@@ -1255,3 +1255,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Tek anlık boşta servis ölçümü; eşzamanlı inference, TTS ve canlı bağlantı henüz doğrulanmadı. Öğrenci erişimi kapalı.
 
 **Durum:** Sürekli RAG servisi sağlık kontrolü başarılı.
+
+## LOG-065 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.5
+
+**Konu:** ASR Python ortamı ön kontrolü.
+
+**Gerçekleşen:** Yerel depo 43e72cc commit'ine fast-forward ile eşitlendi. Paylaşılan ortam taraması yalnızca /home/user/guldia_nlp/.venv-rag/bin/python için ASR: False sonucu gösterdi. faster_whisper, av ve numpy bağımlılıklarının birlikte bulunması bu ortamda doğrulanmadı.
+
+**Karar:** RAG ortamına yeni ASR bağımlılıkları kurulmayacak. Daha önce kullanılan ses ortamları proje dizini dışında veya farklı adla bulunabileceğinden, mevcut sanal ortamlar ve ASR başlatma betikleri salt okunur taramayla belirlenecek.
+
+**Sınırlılık:** Paylaşılan çıktı hangi bağımlılığın eksik olduğunu veya diğer ortamların bulunmadığını kesinleştirmiyor. ASR başlatılmadı; eşzamanlı bellek ölçümü bekliyor.
+
+**Durum:** Ortam keşfi sürüyor.
