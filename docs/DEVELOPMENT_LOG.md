@@ -916,3 +916,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Gerçek corpus ChromaDB indekslemesi ve canlı RAG entegrasyonu henüz gerçekleştirilmedi.
 
 **Durum:** Embedding kaynak kodu aktarımı tamamlandı.
+
+## LOG-048 — 2026-12-16
+
+**Aşama:** NLP-08.9.8.1
+
+**Konu:** Gerçek bilimsel corpus embeddinglerinin kalıcı ChromaDB araştırma indeksine aktarılması.
+
+**Yöntem:** corpus_index.py ile mevcut embeddings_pilot_v1 matrisi yeniden encode edilmeden kullanıldı. biology_research_v1 koleksiyonu, harici embeddingler, cosine HNSW yapılandırması ve 256 kayıtlık bloklarla oluşturuldu. Kaynak, PDF sayfası, kaynak kimliği, chunk kimliği, karakter offsetleri ve lisans metadata bilgileri bilimsel metinlerle ilişkilendirildi.
+
+**Terminal ölçümleri:** 6793 kayıt; embedding boyutu 1024; indeksleme süresi 20.851 s; throughput 325.79 kayıt/s; veritabanı boyutu 115.2 MiB. DATABASE WRITE: PASS.
+
+**Sınırlılık:** Paylaşılan terminal özeti koleksiyon yazımını doğruluyor. Ayrı süreçte yeniden açma, tüm kayıtların metadata ve vektör eşleşmeleri, HNSW retrieval performansı henüz doğrulanmadı. Koleksiyon üç kitaplık yerel araştırma pilotudur; 12098 diğer chunk için embedding üretilmedi. Üretim kullanımı onaylanmadı. corpus_index.py uzak depoya henüz aktarılmadı.
+
+**Sonraki adım:** Bağımsız süreçte 6793 kaydın kalıcılık, kaynak/metin/vektör eşleşme doğrulaması ve Türkçe biyoloji sorgularıyla retrieval ön testi; ardından doğrulanmış indeksleme kodunun GitHub aktarımı.
+
+**Durum:** ChromaDB corpus yazımı tamamlandı.
