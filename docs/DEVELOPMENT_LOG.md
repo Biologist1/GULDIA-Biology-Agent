@@ -1197,3 +1197,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** git pull --ff-only, py_compile ve rag_service.py --self-test ile yerel doğrulama.
 
 **Durum:** Servis kaynak kodu oluşturuldu; yerel test bekliyor.
+
+## LOG-061 — 2026-12-16
+
+**Aşama:** NLP-08.9.12.1 — Yerel servis doğrulaması.
+
+**Gerçekleşen:** Yerel depo f73a964 commit'ine fast-forward ile eşitlendi; 236 satırlık rag_service.py indirildi. py_compile ve --self-test tamamlandı. BGE-M3 modeli 391/391 ağırlık yüklemesiyle aynı süreçte üç HTTP retrieval isteğine hizmet verdi.
+
+**Ölçümler:** Başlangıç 11093.77 ms. Mitokondri 48.29 ms (Top1 Biology 2e PDF 644, 0.597821); DNA replikasyonu 48.50 ms (Microbiology PDF 465, 0.638842); fotosentez 45.95 ms (Biology 2e PDF 241, 0.744926). Ortalama 47.58 ms; medyan 48.29 ms. Her sorgu beş aday döndürdü. Süreler servis içi retrieval ölçümleridir; HTTP taşıma, cevap üretimi ve seslendirme dahil değildir.
+
+**Doğrulama:** HEALTH CHECK: PASS; REQUEST VALIDATION: PASS; SOURCE SCOPE: PASS; PERSISTENT MODEL TEST: PASS; RAG SERVICE SELF-TEST: PASS. Tam arşiv 18891, arama kapsamı 6793 pilot kayıt. Servis öğrenci erişimi veya doğrulanmış bilimsel cevap sunmuyor. Test sonunda geçici HTTP sunucusu kapandı.
+
+**Sınırlılık:** Üç geliştirme sorgusu ve üç geçersiz istekle sınırlı test; eşzamanlı ASR/TTS GPU kullanımı, canlı uygulama bağlantısı, out-of-domain reddi ve bilimsel kanıt doğrulaması test edilmedi. Önceki Top1 sıralama sorunları sürüyor. Canlı koda değişiklik yapılmadı.
+
+**Sonraki adım:** Mevcut canlı sesli süreçlerle kaynak çakışması ve servis sürekliliği için yerel ortamın durumunu denetlemek; ardından kontrollü yerel shadow retrieval bağlantısını test etmek. Öğrenci erişimi false kalacak.
+
+**Durum:** Bağımsız RAG servis smoke testi tamamlandı.
