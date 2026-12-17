@@ -62,6 +62,7 @@ img[src*="EMDS"] {
 <script>
 let ws, mic, inputCtx, outputCtx, recorder;
 let nextTime = 0;
+let closing = false;
 let greetingComplete = false;
 let greetingTurnEnded = false;
 
@@ -624,11 +625,18 @@ function playAudio(b64, firstChunk = false) {
 
 async function shutdown() {
 
+    if (closing) return;
+    closing = true;
+    start.disabled = true;
     clearAudio();
 
     if (recorder) recorder.disconnect();
     if (mic) mic.getTracks().forEach(t => t.stop());
-    if (ws) ws.close();
+    if (ws) {
+        ws.onmessage = null;
+        ws.onclose = null;
+        ws.close();
+    }
 
     if (inputCtx && inputCtx.state !== "closed")
         await inputCtx.close();
@@ -637,6 +645,7 @@ async function shutdown() {
         await outputCtx.close();
 
     status.textContent = "Bağlantı kapalı";
+    closing = false;
     start.disabled = false;
 }
 
@@ -763,6 +772,7 @@ recorder.port.onmessage = (event) => {
             if (content.interrupted) {
                 traceVC("CLEAR", {reason: "remote_interrupted"});
                 clearAudio();
+                status.textContent = "Seni dinliyorum...";
             }
 
             if (content.inputTranscription?.text)
@@ -777,7 +787,7 @@ recorder.port.onmessage = (event) => {
 
             for (const part of content.modelTurn?.parts || []) {
 
-                if (part.inlineData?.mimeType?.startsWith("audio/"))
+                if (!content.interrupted && part.inlineData?.mimeType?.startsWith("audio/"))
                     collectVoice(part.inlineData.data);
             }
 
