@@ -86,6 +86,13 @@ const OVERLAP = 3840;
 const CONTEXT = 5760;
 const HOP = CORE - OVERLAP;
 
+// VOICE_BUFFER_EXPERIMENT_V1: opt-in; default playback is unchanged.
+const voiceParams = new URLSearchParams(location.search);
+const requestedBuffer = Number(voiceParams.get("voice_buffer_ms") || 0);
+const voiceBufferMs = Number.isFinite(requestedBuffer)
+    ? Math.max(0, Math.min(2000, requestedBuffer)) : 0;
+const voiceDebug = voiceParams.get("voice_debug") === "1";
+
 let vcTurn = null;
 let vcChain = Promise.resolve();
 let vcEpoch = 0;
@@ -200,6 +207,7 @@ function queueWindow(turn, start, end, final) {
 
     enqueueVoice(async epoch => {
 
+        const conversionStart = performance.now();
         const response = await fetch("/convert-voice", {
             method: "POST",
             headers: {
@@ -221,6 +229,14 @@ function queueWindow(turn, start, end, final) {
 
         if (converted.length !== input.length)
             throw new Error("Ses uzunluğu uyuşmuyor");
+
+        traceVC("CONVERT", {
+            index,
+            http_ms: Math.round(performance.now()-conversionStart),
+            input_ms: Math.round(input.length / VC_SR * 1000),
+            pending: vcPending,
+            final
+        });
 
         const segment = converted.slice(
             start-left, end-left + finalPadding
@@ -337,6 +353,12 @@ function traceVC(event, details = {}) {
 
     if (event === "UNDERRUN")
         console.warn("[VC UNDERRUN]", details);
+
+    if (voiceDebug && ["CONVERT", "QUEUE", "UNDERRUN", "CLEAR",
+        "GENERATION_COMPLETE", "TURN_COMPLETE"].includes(event)) {
+        console.info("[VOICE DEBUG] " + event, JSON.stringify(details));
+        log.textContent += "\n[VOICE DEBUG] " + event + " " + JSON.stringify(details);
+    }
 }
 
 // GULDIA_MIC_TEST_V1
@@ -555,6 +577,13 @@ function playAudio(b64, firstChunk = false) {
         nextTime = outputCtx.currentTime + 0.03;
     }
 
+    // Extra initial lead time absorbs short conversion/network stalls.
+    // Does not change PCM, window geometry, or model inference.
+    if (firstChunk && voiceBufferMs > 0) {
+        nextTime = Math.max(nextTime,
+            outputCtx.currentTime + (30 + voiceBufferMs) / 1000);
+    }
+
     
     const gap = previousEnd > 0
         ? Math.max(0, nextTime - previousEnd)
@@ -563,6 +592,7 @@ function playAudio(b64, firstChunk = false) {
     traceVC("QUEUE", {
         queue_ms: Math.round(queueBefore * 1000),
         gap_ms: Math.round(gap * 1000),
+        scheduled_lead_ms: Math.round((nextTime-outputCtx.currentTime)*1000),
         duration_ms: Math.round(buffer.duration * 1000),
         first_chunk: isFirst,
         audio_state: outputCtx.state
@@ -730,8 +760,10 @@ recorder.port.onmessage = (event) => {
 
             const content = data.serverContent || {};
 
-            if (content.interrupted)
+            if (content.interrupted) {
+                traceVC("CLEAR", {reason: "remote_interrupted"});
                 clearAudio();
+            }
 
             if (content.inputTranscription?.text)
                 log.textContent +=
