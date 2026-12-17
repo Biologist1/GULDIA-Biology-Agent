@@ -2,7 +2,7 @@ import asyncio
 import wave
 from io import BytesIO
 from biology_agent import (
-    BiologyAgent, LIVE_TOOLS, LIVE_RULES
+    BiologyAgent, LIVE_TOOLS, LIVE_RULES, RAG_RESEARCH_CONTEXT
 )
 import base64
 import json
@@ -988,7 +988,10 @@ async def live(browser: WebSocket):
                         for call in calls:
 
                             try:
-                                result = pedagogy.execute(call)
+                                if RAG_RESEARCH_CONTEXT and call.get("name") == "retrieve_knowledge":
+                                    result = await asyncio.to_thread(pedagogy.execute, call)
+                                else:
+                                    result = pedagogy.execute(call)
 
                             except Exception as e:
                                 result = {
