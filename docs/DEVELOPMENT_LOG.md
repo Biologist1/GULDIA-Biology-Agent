@@ -6,6 +6,20 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-093 — 2026-12-18
+
+**Aşama:** NLP-08.9.15 — Bilimsel kaynak sadakati deneyine hazırlık.
+
+**Gerçekleşen:** Yerel depomu LOG-092 sürümüne eşitledim. Port çakışması kontrolünde üç model servisi zaten aktifti; RAG (7867), ASR (7866) ve VC (7865). Ana uygulamayı modelleri yeniden yüklemeden kaynak bağlamı, transkript kaydı ve pedagojik V2 etkin olarak başlattım. Uygulama başlangıcı başarılı oldu.
+
+**Ölçüm:** Model servisleri açık ve ana uygulama henüz kapalıyken GPU belleği 3594/8151 MiB; kullanılabilir RAM 2.4 GiB. 
+
+**Gözlem:** Canlı kullanımda otomatik söz kesmenin konuşma dışı kısa mikrofon seslerinde de tetiklendiğini bildirdim. Bu, enerji tabanlı algılamanın yanlış pozitif davranışına ilişkin nitel gözlemdir; tarayıcı olaylarıyla neden ve oran henüz doğrulanmadı.
+
+**Kararım:** Kaynak sadakati deneylerini kesintisiz yürütmek için mevcut halfduplex=1 geri dönüş seçeneğini kullanacağım. Kalıcı çözüm için konuşma aktivitesi algılama ve kontrollü yanlış tetikleme deneyleri değerlendirilecek. Bu aşamada algılama eşikleri ve model kodu değişmedi.
+
+**Durum:** Bilimsel cevap ve halüsinasyon deneyleri henüz tamamlanmadı.
+
 ## LOG-092 — 2026-12-18
 
 **Aşama:** NLP-08.9 — Bilimsel kütüphane ve RAG araştırma raporu.
