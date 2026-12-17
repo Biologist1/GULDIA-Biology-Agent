@@ -1383,3 +1383,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** git pull --ff-only, bash -n start_rag_research.sh ve bash start_rag_research.sh; hazır mesajı ardından kontrollü canlı sorgular.
 
 **Durum:** Birleşik başlatıcı kaynak kodu hazır, yerel test bekliyor.
+
+## LOG-074 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.2 — Birleşik başlatıcı gecikme incelemesi.
+
+**Ölçüm:** Başlatma log dizini 23:37:13, ASR ilk başarılı sağlık isteği 23:38:04, donanım kontrolü 23:38:21. RAG ağırlıkları 391/391 yaklaşık 8 s, servis initialization 25334.1 ms; 7867 ve 7866 portları LISTEN (PID 572 ve 785). voice.log boş, 7865 ve 7863 portları henüz dinlemiyor. GPU 1913/8151 MiB, 51 C, utilization %0, RAM available 3.9 GiB, swap 112 KiB.
+
+**Analiz:** RAG initialization LOG-061 11093.77 ms ölçümüne göre yaklaşık 2.28 kat uzun. Başlatma dizini zamanından itibaren 68 s sonra iki servis hazır. ChatterboxVC başlangıç durumu ve toplam açılış süresi henüz kesinleşmedi. Tek anlık donanım ölçümü darboğazın nedenini kanıtlamıyor.
+
+**Sonraki adım:** Mevcut başlatmayı bozmadan VC süreci, log ve dört portun durumunu incelemek. Tam başlangıç sonucu alınmadan model veya başlatma sırası değiştirilmeyecek.
+
+**Durum:** RAG ve ASR hazır; birleşik başlangıç doğrulaması henüz tamamlanmadı.
