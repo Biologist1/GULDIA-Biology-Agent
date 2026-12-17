@@ -1561,3 +1561,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Talimatlar mutlak dil kilidi veya yerel anahtar sözcük algılayıcısı değildir. Açık mikrofon modunda yankı ve yanlış kesilme riski vardır. Canlı test, JavaScript syntax ve gerçek durdurma başarısı henüz doğrulanmadı. Kaynak bağlamı entegrasyonu korunuyor.
 
 **Durum:** Düzeltmeler hazır; kontrollü canlı test bekliyor.
+
+## LOG-088 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.4 — Yerel barge-in ve oynatma iptali.
+
+**Gözlemim:** Mikrofonun açık olduğu konuşma deneyinde de 'sus' komutumla GÜLDİA'yı durduramadım. Mevcut uygulamada uzak üretim tamamlandıktan sonra yerel VC ve oynatma kuyruğunun devam edebildiğini tespit ettim. Bu mekanizmanın gözlenen soruna ne ölçüde katkı verdiğini henüz ölçmedim.
+
+**Geliştirme:** guldia_live_v1.html dosyamı 65d0ca7ba22fb956be10b87ed0b3a854ac02ae7057ae2b8a5448cdc14dd36b87 commit'i ile güncelledim ve uzak içeriği doğruladım. halfduplex=0 deney modunda ham PCM16 mikrofon karelerinin RMS enerjisine göre yerel konuşma başlangıcı algılama ekledim: RMS eşiği 900, süre 128 ms (512 örnekli 16 kHz karelerle 4 ardışık kare), yeniden tetikleme aralığı 400 ms. Algılama sırasında clearAudio ile planlanmış sesleri durdurup vcEpoch üzerinden eski dönüşüm sonuçlarını geçersiz kılıyorum. Uzak üretim sürüyorsa kalan ses paketlerini generationComplete, turnComplete veya interrupted sınırına kadar oynatmıyorum. Oturumu kapatmadan yerel oynatmayı iptal eden Sözünü kes düğmesini de ekledim. BARGE_IN olayını voice_debug telemetrisine dahil ettim.
+
+**Sınırlılık:** Bu yöntem sözcük tanıma değil, enerji tabanlı konuşma başlangıcı algılamasıdır. Gürültü ve yankı yanlış tetiklemeye, düşük ses algılanmamaya neden olabilir; ilk deneyde kulaklık kullanacağım. 128 ms yapılandırma hedefidir, ölçülmüş uçtan uca kesme gecikmesi değildir. Bekleyen sunucu VC hesaplaması durdurulmuş sayılmaz; eski sonuçlar oynatılmaz. Yerel JavaScript ve canlı kesme testlerini henüz tamamlamadım. Model ve Python sunucu kodunu değiştirmedim.
+
+**Sonraki adım:** git pull --ff-only ile arayüzü alıp tarayıcıyı yenileyeceğim. Ana uygulamanın home endpoint'i HTML dosyasını her istekte okuduğundan model veya uygulama sürecini yeniden başlatmadan halfduplex=0 ve voice_debug=1 ile test edeceğim. BARGE_IN telemetrisi, Türkçe konuşma ve sonraki konuşma turunun devamını inceleyeceğim.
+
+**Durum:** Yerel söz kesme kaynak kodu hazır; gerçek sesli test bekliyor.
