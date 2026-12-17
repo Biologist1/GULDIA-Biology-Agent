@@ -1575,3 +1575,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** git pull --ff-only ile arayüzü alıp tarayıcıyı yenileyeceğim. Ana uygulamanın home endpoint'i HTML dosyasını her istekte okuduğundan model veya uygulama sürecini yeniden başlatmadan halfduplex=0 ve voice_debug=1 ile test edeceğim. BARGE_IN telemetrisi, Türkçe konuşma ve sonraki konuşma turunun devamını inceleyeceğim.
 
 **Durum:** Yerel söz kesme kaynak kodu hazır; gerçek sesli test bekliyor.
+
+## LOG-089 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.5 — Otomatik söz kesme ve mikrofon duyarlılığı.
+
+**Gözlemim:** GÜLDİA konuşurken araya girdiğimde otomatik olarak susmadığını gözlemledim. Manuel söz kesme düğmesi yerine tamamen sesle kontrol edilen doğal konuşmayı hedefliyorum. Önceki 900 RMS ve dört ardışık kare koşulunun kısa veya düşük enerjili konuşmaları kaçırabileceğini değerlendirdim; gerçek neden henüz telemetriyle doğrulanmadı.
+
+**Geliştirme:** guldia_live_v1.html dosyamda cdc27f5256daa328f77b56681f22f297c4f87faa60c47724547a8b688b80b662 commit'i ile manuel Sözünü kes düğmesini kaldırdım; otomatik barge-in varsayılan, halfduplex=1 geri dönüş seçeneği oldu. 4b814ccbe3238cd638c2c0b0cde455c24c40bbc4a4c14ccfe9dbfd907808fbbc commit'i ile RMS eşiğini deneysel olarak 400'e indirdim. 512 örnekli 16 kHz karelerden son beş karenin en az üçünde eşik aşımı arıyorum: 160 ms pencere içinde 96 ms aktif kare. Konuşma başlangıcında eski oynatma kuyruğunu iptal ediyorum. BARGE_MIC, BARGE_DETECTED ve BARGE_IN telemetrisi ile mikrofon enerjisini ve tetiklemeyi gözlemleyeceğim. Uzak dosyayı tekrar okuyarak değişiklikleri kontrol ettim.
+
+**Sınırlılık:** 400 RMS ve 3/5 kare deneysel seçimlerimdir; canlı konuşma duyarlılığını, yankıya karşı dayanıklılığı ve kesme gecikmesini henüz ölçmedim. Enerji tabanlı algılama konuşma ile çevresel sesleri kesin ayıramaz. JavaScript ve canlı regression testleri bekliyor. Mevcut model ve başlatıcıları değiştirmedim.
+
+**Sonraki adım:** Yalnızca git pull ve tarayıcı yenilemesiyle yeni arayüzü test edeceğim. Model ve ana uygulama süreçlerini yeniden başlatmayacağım. Kulaklıkla doğal bir müdahale sırasında BARGE_MIC ve BARGE_IN olaylarını inceleyeceğim.
+
+**Durum:** Otomatik söz kesme varsayılan hale getirildi; canlı doğrulama bekliyor.
