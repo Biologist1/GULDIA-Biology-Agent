@@ -1521,3 +1521,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Model servisleri açık kalırken yalnızca ana uygulamayı GULDIA_RAG_RESEARCH_CONTEXT=1 ile araştırmacı tarafından açıkça etkinleştirmek. Bu mod seçilen üç CC BY pilot kitap pasajlarını mevcut Gemini Live hizmetine iletir. Canlı kaynak adı/sayfa kullanımı ve pasaj desteği araştırmacı tarafından kontrol edilecek. Kaynakla sınırlandırılmış yanıt davranışı, üretim onayı ve bilimsel doğruluk henüz doğrulanmadı.
 
 **Durum:** Yerel kaynak bağlamı testi başarılı; canlı bağlamlı cevap testi bekliyor.
+
+## LOG-085 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.2 — Kaynaklı canlı cevap pilotu.
+
+**Araştırmacı gözlemi:** Kaynak temelli araştırma modunun başlatılması ve fotosentez sorgusu için verilen test talimatları sonrasında araştırmacı, sesli cevabın kaynak belirttiğini bildirdi.
+
+**Sınırlılık:** Bu gözlem henüz bağımsız log ve yanıt transkriptiyle doğrulanmadı. Kaynak adı, PDF sayfası, ilgili tool çağrısı, gerçek pasaj kullanımı, bilimsel iddia desteği ve ses tamponunun etkisi belirsiz. Kaynak belirtilmesi tek başına faithfulness kanıtı değildir.
+
+**Sonraki adım:** Güncel rag_app logundaki RAG CONTEXT, TOOL, REPLY METRICS ve hata kayıtlarıyla cevap transkriptini karşılaştırmak. Model servisleri açık kalacak; doğrulama öncesi kod değiştirilmeyecek.
+
+**Durum:** Kaynak belirtildiğine ilişkin ilk araştırmacı bildirimi alındı; teknik ve bilimsel doğrulama bekliyor.
