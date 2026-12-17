@@ -1495,3 +1495,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Öncelik değişikliği:** Araştırmacı sesli yanıtların yüklenen kitapları kullanmadığını ayrıca bildirdi. Mevcut BiologyAgent RAG shadow yalnızca yerel metadata kaydı üretiyor; eski cevap akışı devam ediyor. Öncelik kontrollü kaynak bağlamı entegrasyonuna verildi.
 
 **Durum:** Ses tampon deneyi hazır; test bekliyor. Bilimsel kaynak bağlamı entegrasyonu sırada.
+
+## LOG-083 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.1 — Kaynak bağlamlı araştırma modu.
+
+**Geliştirme:** rag_research_context.py (c62558606f729baffd492633c8fe1dde93d0d7fa83ddd29f04a8f340a2ef1917) eklendi. Mevcut yerel RAG endpoint'inden alınan en fazla beş pasaj; üç pilot kitap allowlist'i, manifest lisans/statü, pilot ID, sayfa ve karakter offset kontrolleriyle doğrulanır. Başarısız durumda boş belge ve unavailable yanıtı üretilir; eski JSON bilgi tabanına otomatik dönüş yapılmaz. Yerel log yalnızca kaynak metadata ve süre içerir. biology_agent.py (b74b312f0f89b7c47c90e0f5df7572074d195890e9c57f80967870f3e61b09fb) üzerinde GULDIA_RAG_RESEARCH_CONTEXT=1 ile bağlam dalı ve kaynakla sınırlı açıklama talimatları eklendi; varsayılan kapalı. guldia_biology.py (1f201b2866df4758db1c6275a50cdf6f20e6ce283da4b60ad005bf597ce83fa8) kaynak bağlamı çağrısını asyncio.to_thread ile event loop dışına alıyor. Uzak dosyalar doğrulandı.
+
+**Kapsam:** Yalnızca açıkça etkinleştirilen araştırma modunda seçili CC BY pilot kaynak pasajları mevcut Gemini Live tool yanıtına iletilir. Diğer yedi kitap kapsam dışı; üretim ve öğrenci erişimi onayı yok. Yerel test doğrudan RAG endpoint'ini kullanır, harici modele istek göndermez. Kaynak getirme ve izlenebilirlik bilimsel iddia doğrulaması değildir; generatif modelin talimatlara uyumu garanti edilmez.
+
+**Sonraki adım:** Yerel syntax kontrolü ve üç sorguyla bağlam doğrulaması; ardından araştırmacının açık etkinleştirmesiyle yalnızca uygulama sürecini yeniden başlatıp kaynaklı canlı cevapları ve kaynağa bağlılığı değerlendirmek. Modeller tekrar yüklenmeyecek.
+
+**Durum:** Kaynak bağlamı bağlantı kodu hazır; yerel test ve gerçek sesli kaynak kullanımı doğrulaması bekliyor.
