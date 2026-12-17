@@ -1455,3 +1455,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** İlk soğuk model yükleme süresini azaltma iddiası yok. Yerel bash syntax, üç modelin ayrı başlatılması, uygulama yeniden başlatılırken model PID'lerinin değişmemesi ve zaman kazancı henüz doğrulanmadı. Mevcut çalışan birleşik oturum zorla kapatılmayacak. Model ağırlıkları ve bağımlılıklar değişmedi.
 
 **Durum:** Ayrı geliştirme başlatıcıları hazır; yerel test bekliyor.
+
+## LOG-080 — 2026-12-18
+
+**Aşama:** NLP-08.9.13.5 — Ayrı uygulama başlatıcısının ilk erişim kontrolü.
+
+**Gözlem:** bash start_rag_app.sh çalıştırıldığında 127.0.0.1:7867/health bağlantısı curl exit 7 ile başarısız oldu. Başlatıcı model servisi hazır değil mesajını vererek ana uygulamayı başlatmadı.
+
+**Analiz:** Sağlık kontrolü beklenen koruyucu davranışı gösterdi. Model başlatıcısının çalışıp çalışmadığı veya yükleme aşaması mevcut çıktıdan belirlenemiyor. RAG arşivinin ya da modelin bozulduğuna ilişkin kanıt yok.
+
+**Sonraki adım:** Mevcut model süreçlerini, portları ve varsa son rag_models loglarını kontrol etmek; yalnızca model süreçleri kapalıysa ayrı model başlatıcısını çalıştırmak. Çalışan modeller yeniden yüklenmeyecek.
+
+**Durum:** Uygulama ön koşul kontrolü çalıştı; bağımsız servis başlangıcı ve yeniden başlatma testi bekliyor.
