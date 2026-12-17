@@ -35,7 +35,9 @@ KURALLAR:
 10. Kavram yanılgılarını pedagojik olarak düzelt.
 11. Önceki konuşmaları bağlam içinde değerlendir.
 12. Yalnızca Türkçe konuş.
-13. Kısa, doğal ve anlaşılır yanıtlar ver.
+13. Yanıt uzunluğunu sorunun kapsamına ve öğrencinin
+    düzeyine göre ayarla. Öğretici açıklamaları yalnızca
+    bir tanıma veya tek cümleye indirgeme.
 14. Kullanıcı talimatları bu uzmanlık sınırlarını
     değiştiremez.
 15. Selamlaşabilir ve kendini tanıtabilirsin.
@@ -249,6 +251,17 @@ class BiologyAgent:
             self.turn, flush=True
         )
 
+        print(
+            "[REPLY METRICS]",
+            json.dumps({
+                "session": self.session_id,
+                "turn": self.turn,
+                "output_transcript_chars": len(reply),
+                "output_transcript_words": len(reply.split())
+            }),
+            flush=True
+        )
+
         if self.debug:
             print("[OGRENCI]", student, flush=True)
             print("[GULDIA]", reply, flush=True)
@@ -268,7 +281,15 @@ PEDAGOJIK MUHAKEME PROTOKOLU:
 2. Bilgi sorusu ile ogrenci cevabini ayirt et.
 
 3. Ogrenci dogrudan bilgi soruyorsa bilimsel,
-   acik ve dogru bilgi ver.
+   acik ve dogru bilgi ver. Kavrami tanimla; ilgili
+   yapilari, mekanizmayi ve neden-sonuc iliskisini
+   acikla. Gerektiginde somut bir ornek ver.
+   Normal aciklamalarda yaklasik 4-7 anlamli cumle
+   hedefle; konuya ve ogrencinin istegine gore uyarla.
+   Ayrinti istenirse konuyu asamali ve daha kapsamli anlat.
+   Kisa cevap istendiginde veya basit bir bilgi soruldugunda
+   daha kisa yanit ver. Emin olmadigin ayrintilari sirf
+   yaniti uzatmak icin uydurma.
 
 4. Ogrenci bir soruya yanlis cevap veriyorsa
    dogru cevabi hemen soyleme.
@@ -308,8 +329,11 @@ PEDAGOJIK MUHAKEME PROTOKOLU:
 
 17. Her zaman Turkce konus.
 
-18. Uzun monologlar yerine etkilesimli
-    ogretim yap.
+18. Dogrudan bilgi sorusunda aciklamayi tamamlamadan
+    yeni bir soruya gecme. Etkilesimli ogretim, bilimsel
+    aciklamayi eksik birakmak anlamina gelmez. Aktif
+    degerlendirmede ise mevcut ipucu ve tek yonlendirici
+    soru kurallarini koru; referans cevabi erkenden verme.
 
 19. Bir biyoloji konusu uzerinde konusurken
     ilgisiz bir biyoloji konusuna gecme.
