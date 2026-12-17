@@ -1419,3 +1419,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Karar:** Açık servisler korunacak; bağımlılık, token veya model değişikliği yapılmadan canlı araştırmacı sorguları test edilecek. Sonraki kontrollü restart deneyinde yerel önbellek ve çevrimdışı yükleme seçeneği değerlendirilebilir.
 
 **Durum:** Dört servis aktif; canlı sesli RAG shadow testi bekliyor.
+
+## LOG-077 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.3 — Canlı sesli RAG shadow doğrulaması.
+
+**Gerçekleşen:** Tarayıcı WebSocket /live kabul edildi, BIOLOGY AGENT HAZIR ve ses dönüşüm HTTP 200 yanıtları alındı. Oturumda üç tamamlanan TURN ve bir retrieve_knowledge tool çağrısı ile başarılı RAG SHADOW olayı gözlendi. RAG HTTP 343.39 ms, retrieval 324.37 ms; beş OpenStax Biology 2e adayı PDF 241 (0.526808), 243 (0.525591), 253 (0.522913), 257 (0.521038), 240 (0.519128). evidence_verified=false. Turn 1 öncesi Early boundary deferred kaydı mevcut.
+
+**Ses gözlemleri:** ASR turn 1/2/3 süreleri 2.428/0.456/0.551 s; kayıt uzunlukları 4.864/15.488/17.344 s; aktif ses oranları %63.93/%8.13/%9.79; üçünde agreement=different, ground_truth_verified=false. Referans transkript olmadığından WER/CER veya ASR doğruluğu çıkarılamaz. MIC GATE açık/kapalı geçişleri ve başarılı ses dönüşümleri gözlendi.
+
+**Araştırmacı geribildirimi:** Yanıtların çok kısa olduğu bildirildi. biology_agent.py içerisindeki genel kısa yanıt talimatı ve uzun monologlardan kaçınma kuralı incelendi. Bunlar olası katkı nedenleri; ses kesintisi ve gerçek yanıt uzunluğu ayrıca ölçülmedi.
+
+**Sınırlılık:** Üç turda yalnızca bir gözlenen RAG çağrısı; kullanıcı soruları ve yanıt transkriptleri paylaşılmadı. Retrieval adaylarının bilimsel doğruluğu onaylanmadı ve öğrenciye aktarılmadı. Canlı shadow erişimi doğrulandı, kaynaklarla sınırlandırılmış cevap üretimi henüz doğrulanmadı.
+
+**Durum:** Canlı RAG bağlantısının ilk başarılı örneği doğrulandı; pedagojik açıklama derinliği iyileştirilecek.
