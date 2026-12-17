@@ -48,7 +48,6 @@ img[src*="EMDS"] {
 <h3 id="status">Bağlantı bekleniyor</h3>
 
 <button id="start">Konuşmaya başla</button>
-<button id="interrupt" disabled>Sözünü kes</button>
 <button id="stop">Durdur</button>
 
 
@@ -80,7 +79,6 @@ const status = document.getElementById("status");
 const log = document.getElementById("log");
 const start = document.getElementById("start");
 const stop = document.getElementById("stop");
-const interrupt = document.getElementById("interrupt");
 
 
 const VC_SR = 24000;
@@ -101,7 +99,7 @@ let vcChain = Promise.resolve();
 let vcEpoch = 0;
 let vcPending = 0;
 
-// LOCAL_BARGE_IN_V1: opt-in through halfduplex=0.
+// LOCAL_BARGE_IN_V2: automatic by default; halfduplex=1 is a fallback.
 let remoteVoiceActive = false;
 let suppressRemoteVoice = false;
 let speechOnsetMs = 0;
@@ -125,7 +123,7 @@ function interruptPlayback(reason) {
     traceVC("BARGE_IN", {reason, discard_remote_until_boundary: discard,
         sources: sources.size, pending: vcPending});
     clearAudio();
-    // For a manually interrupted greeting, permit microphone input now.
+    // Permit microphone input even when the greeting was interrupted.
     greetingComplete = true;
     micSoftwareMuted = false;
     clearTimeout(micReleaseTimer);
@@ -133,7 +131,7 @@ function interruptPlayback(reason) {
 }
 
 function detectLocalBargeIn(frame) {
-    if (halfDuplexTest || closing || !greetingComplete ||
+    if (halfDuplexTest || closing ||
         suppressRemoteVoice || performance.now() < bargeHoldUntil ||
         !voiceBusy()) {
         speechOnsetMs = 0;
@@ -147,6 +145,7 @@ function detectLocalBargeIn(frame) {
     if (rms >= BARGE_RMS) {
         speechOnsetMs += samples.length / 16;
         if (speechOnsetMs >= BARGE_ONSET_MS) {
+            traceVC("BARGE_DETECTED", {rms: Math.round(rms), onset_ms: speechOnsetMs});
             interruptPlayback("local_speech_onset");
         }
     } else {
@@ -411,7 +410,7 @@ function traceVC(event, details = {}) {
         console.warn("[VC UNDERRUN]", details);
 
     if (voiceDebug && ["CONVERT", "QUEUE", "UNDERRUN", "CLEAR",
-        "GENERATION_COMPLETE", "TURN_COMPLETE", "BARGE_IN"].includes(event)) {
+        "GENERATION_COMPLETE", "TURN_COMPLETE", "BARGE_IN", "BARGE_DETECTED"].includes(event)) {
         console.info("[VOICE DEBUG] " + event, JSON.stringify(details));
         log.textContent += "\n[VOICE DEBUG] " + event + " " + JSON.stringify(details);
     }
@@ -421,7 +420,7 @@ function traceVC(event, details = {}) {
 
 const halfDuplexTest =
     new URLSearchParams(location.search)
-    .get("halfduplex") !== "0";
+    .get("halfduplex") === "1";
 
 const testMutedTracks = new Set();
 
@@ -688,7 +687,6 @@ async function shutdown() {
     if (closing) return;
     closing = true;
     start.disabled = true;
-    interrupt.disabled = true;
     resetBargeIn();
     clearAudio();
 
@@ -754,7 +752,6 @@ start.onclick = async () => {
 
             if (data.ready) {
 
-                interrupt.disabled = false;
                 const source =
                     inputCtx.createMediaStreamSource(mic);
 
@@ -895,7 +892,6 @@ recorder.port.onmessage = (event) => {
     }
 };
 
-interrupt.onclick = () => interruptPlayback("manual_button");
 stop.onclick = shutdown;
 </script>
 
