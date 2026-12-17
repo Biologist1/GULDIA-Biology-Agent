@@ -1369,3 +1369,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Mevcut üç servis açıkken ana uygulamayı GULDIA_RAG_SHADOW=1 ile kontrollü araştırma modunda başlatmak; canlı araştırmacı sorgularında gerçek retrieve_knowledge çağrısı ve shadow metadata çıktısını doğrulamak.
 
 **Durum:** Yerel BiologyAgent RAG shadow entegrasyon ve regression testi başarılı.
+
+## LOG-073 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.2 — Birleşik araştırma başlatıcısı.
+
+**Gerçekleşen:** 15:18:09 yerel saat kontrolünde depo 9525844 commit'ine fast-forward ile eşitlendi. 7863/7865/7866/7867 portlarında servis görülmedi, GPU 0/8151 MiB, 49 C, utilization %1, /health bağlantısı curl exit 7 ile başarısız. Önceki başarılı testler geçerli; kapalı servislerin yeniden başlatılması gerekiyor.
+
+**Geliştirme:** Mevcut start_biology.sh okunarak ayrı start_rag_research.sh (124 satır) oluşturuldu; c7ade930c5cf3d34cb7bea347cff450735c1985939606e43d11d1a97dbd30466 commit'i ile eklendi ve uzak içerik birebir doğrulandı. Önce RAG 7867, ardından ASR 7866, VC 7865, ana uygulama 7863; sağlık kontrolleriyle kademeli başlatma, GULDIA_RAG_SHADOW=1, yerel log dizini, PID takibi ve çıkış temizliği. wait -n ile herhangi bir servis sonlanırsa başlatıcı çıkışa geçer. Mevcut başlatıcı ve bilimsel veri arşivleri değişmedi.
+
+**Sınırlılık:** Yeni betiğin yerel bash syntax, dört servis başlatma, cleanup ve canlı araştırmacı sesli sorgu testleri henüz yapılmadı. Shadow sonuçları öğrenci yanıtına aktarılmıyor; üretim onayı ve bilimsel kanıt doğrulaması yok.
+
+**Sonraki adım:** git pull --ff-only, bash -n start_rag_research.sh ve bash start_rag_research.sh; hazır mesajı ardından kontrollü canlı sorgular.
+
+**Durum:** Birleşik başlatıcı kaynak kodu hazır, yerel test bekliyor.
