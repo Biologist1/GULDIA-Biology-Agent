@@ -99,26 +99,31 @@ let vcChain = Promise.resolve();
 let vcEpoch = 0;
 let vcPending = 0;
 
-// LOCAL_BARGE_IN_V2: automatic by default; halfduplex=1 is a fallback.
+// LOCAL_BARGE_IN_V3: rolling speech-onset window; halfduplex=1 is a fallback.
 let remoteVoiceActive = false;
 let suppressRemoteVoice = false;
-let speechOnsetMs = 0;
+let bargeWindow = [];
 let bargeHoldUntil = 0;
-const BARGE_RMS = 900;
-const BARGE_ONSET_MS = 128;
+let bargeProbeAt = 0;
+let bargePeakRms = 0;
+const BARGE_RMS = 400;
+const BARGE_WINDOW_FRAMES = 5;
+const BARGE_REQUIRED_FRAMES = 3;
 
 function resetBargeIn() {
     remoteVoiceActive = false;
     suppressRemoteVoice = false;
-    speechOnsetMs = 0;
+    bargeWindow = [];
     bargeHoldUntil = 0;
+    bargeProbeAt = 0;
+    bargePeakRms = 0;
 }
 
 function interruptPlayback(reason) {
     if (!voiceBusy() && !remoteVoiceActive) return;
     const discard = remoteVoiceActive;
     suppressRemoteVoice = discard;
-    speechOnsetMs = 0;
+    bargeWindow = [];
     bargeHoldUntil = performance.now() + 400;
     traceVC("BARGE_IN", {reason, discard_remote_until_boundary: discard,
         sources: sources.size, pending: vcPending});
@@ -131,10 +136,12 @@ function interruptPlayback(reason) {
 }
 
 function detectLocalBargeIn(frame) {
+    const now = performance.now();
     if (halfDuplexTest || closing ||
-        suppressRemoteVoice || performance.now() < bargeHoldUntil ||
-        !voiceBusy()) {
-        speechOnsetMs = 0;
+        suppressRemoteVoice || now < bargeHoldUntil ||
+        (!voiceBusy() && !remoteVoiceActive)) {
+        bargeWindow = [];
+        bargePeakRms = 0;
         return;
     }
     const samples = new Int16Array(frame);
@@ -142,14 +149,21 @@ function detectLocalBargeIn(frame) {
     let energy = 0;
     for (const s of samples) energy += s * s;
     const rms = Math.sqrt(energy / samples.length);
-    if (rms >= BARGE_RMS) {
-        speechOnsetMs += samples.length / 16;
-        if (speechOnsetMs >= BARGE_ONSET_MS) {
-            traceVC("BARGE_DETECTED", {rms: Math.round(rms), onset_ms: speechOnsetMs});
-            interruptPlayback("local_speech_onset");
-        }
-    } else {
-        speechOnsetMs = 0;
+    bargeWindow.push(rms >= BARGE_RMS ? 1 : 0);
+    if (bargeWindow.length > BARGE_WINDOW_FRAMES) bargeWindow.shift();
+    const activeFrames = bargeWindow.reduce((sum, value) => sum + value, 0);
+    bargePeakRms = Math.max(bargePeakRms, rms);
+    if (voiceDebug && now >= bargeProbeAt) {
+        traceVC("BARGE_MIC", {rms: Math.round(rms), peak_rms: Math.round(bargePeakRms),
+            threshold: BARGE_RMS, active_frames: activeFrames,
+            sources: sources.size, pending: vcPending});
+        bargeProbeAt = now + 1000;
+        bargePeakRms = 0;
+    }
+    if (activeFrames >= BARGE_REQUIRED_FRAMES) {
+        traceVC("BARGE_DETECTED", {rms: Math.round(rms), active_frames: activeFrames,
+            window_frames: bargeWindow.length, frame_ms: samples.length / 16});
+        interruptPlayback("local_speech_onset");
     }
 }
 
@@ -410,7 +424,7 @@ function traceVC(event, details = {}) {
         console.warn("[VC UNDERRUN]", details);
 
     if (voiceDebug && ["CONVERT", "QUEUE", "UNDERRUN", "CLEAR",
-        "GENERATION_COMPLETE", "TURN_COMPLETE", "BARGE_IN", "BARGE_DETECTED"].includes(event)) {
+        "GENERATION_COMPLETE", "TURN_COMPLETE", "BARGE_IN", "BARGE_DETECTED", "BARGE_MIC"].includes(event)) {
         console.info("[VOICE DEBUG] " + event, JSON.stringify(details));
         log.textContent += "\n[VOICE DEBUG] " + event + " " + JSON.stringify(details);
     }
