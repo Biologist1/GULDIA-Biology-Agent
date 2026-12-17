@@ -1589,3 +1589,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Yalnızca git pull ve tarayıcı yenilemesiyle yeni arayüzü test edeceğim. Model ve ana uygulama süreçlerini yeniden başlatmayacağım. Kulaklıkla doğal bir müdahale sırasında BARGE_MIC ve BARGE_IN olaylarını inceleyeceğim.
 
 **Durum:** Otomatik söz kesme varsayılan hale getirildi; canlı doğrulama bekliyor.
+
+## LOG-090 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.5 — Otomatik söz kesme ilk canlı gözlemi.
+
+**Gözlemim:** Otomatik söz kesme duyarlılığına ilişkin LOG-089 güncellemesinin ardından GÜLDİA'nın ben konuşmaya başladığımda susmasını canlı kullanımda başarılı buldum. Manuel söz kesme düğmesine ihtiyaç duymadan doğal konuşmayı hedefleyen arayüzü koruyacağım.
+
+**Sınırlılık:** Bu sonuç ilk nitel kullanıcı deneyimime dayanıyor. Yeni sürümün BARGE_MIC, BARGE_DETECTED ve BARGE_IN olaylarını içeren tarayıcı telemetrisi, tekrarlı müdahale deneyi, yanlış tetikleme oranı ve uçtan uca kesme gecikmesi henüz kayda alınmadı. Önceki sunucu logları yeni algılayıcının başarı kanıtı değildir.
+
+**Kararım:** Mevcut 400 RMS ve 3/5 kare yapılandırmasını şimdilik koruyacağım. Yeni bir sorun gözlemlemeden eşikleri, modelleri veya başlatıcıları değiştirmeyeceğim.
+
+**Durum:** İlk canlı söz kesme gözlemim olumlu; nicel doğrulama bekliyor.
