@@ -1395,3 +1395,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Mevcut başlatmayı bozmadan VC süreci, log ve dört portun durumunu incelemek. Tam başlangıç sonucu alınmadan model veya başlatma sırası değiştirilmeyecek.
 
 **Durum:** RAG ve ASR hazır; birleşik başlangıç doğrulaması henüz tamamlanmadı.
+
+## LOG-075 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.2 — Birleşik başlatıcı doğrulaması.
+
+**Gerçekleşen:** Yerel depo 5acfbba commit'ine fast-forward ile eşitlendi. bash -n kontrolünü takiben start_rag_research.sh çalıştırıldı. RAG: HAZIR, ASR: HAZIR, VOICE CONVERSION: HAZIR ve GULDIA RAG RESEARCH - HAZIR mesajları alındı. Uvicorn PID 1008, 127.0.0.1:7863; application startup complete ve GET / HTTP 200 OK doğrulandı. LOG-074'teki kısmi başlangıç gözlemi sonrasında dört servis başarıyla başlatıldı.
+
+**Sınırlılık:** Nihai hazır mesajının zaman damgası paylaşılmadığı için toplam açılış süresi hesaplanmadı. Başlangıç gecikmesinin kesin nedeni, cleanup davranışı ve gerçek sesli WebSocket etkileşiminde RAG shadow çağrısı henüz doğrulanmadı.
+
+**Sonraki adım:** Araştırmacı tarafından üç kontrollü sesli biyoloji sorgusu; retrieve_knowledge tool çağrısı, RAG SHADOW metadata ve hata durumları incelenecek. Mevcut model ve başlatıcı korunacak.
+
+**Durum:** Tek komutla dört servis başlatma testi başarılı; canlı RAG shadow doğrulaması bekliyor.
