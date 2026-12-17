@@ -48,6 +48,7 @@ img[src*="EMDS"] {
 <h3 id="status">Bağlantı bekleniyor</h3>
 
 <button id="start">Konuşmaya başla</button>
+<button id="interrupt" disabled>Sözünü kes</button>
 <button id="stop">Durdur</button>
 
 
@@ -79,6 +80,7 @@ const status = document.getElementById("status");
 const log = document.getElementById("log");
 const start = document.getElementById("start");
 const stop = document.getElementById("stop");
+const interrupt = document.getElementById("interrupt");
 
 
 const VC_SR = 24000;
@@ -98,6 +100,59 @@ let vcTurn = null;
 let vcChain = Promise.resolve();
 let vcEpoch = 0;
 let vcPending = 0;
+
+// LOCAL_BARGE_IN_V1: opt-in through halfduplex=0.
+let remoteVoiceActive = false;
+let suppressRemoteVoice = false;
+let speechOnsetMs = 0;
+let bargeHoldUntil = 0;
+const BARGE_RMS = 900;
+const BARGE_ONSET_MS = 128;
+
+function resetBargeIn() {
+    remoteVoiceActive = false;
+    suppressRemoteVoice = false;
+    speechOnsetMs = 0;
+    bargeHoldUntil = 0;
+}
+
+function interruptPlayback(reason) {
+    if (!voiceBusy() && !remoteVoiceActive) return;
+    const discard = remoteVoiceActive;
+    suppressRemoteVoice = discard;
+    speechOnsetMs = 0;
+    bargeHoldUntil = performance.now() + 400;
+    traceVC("BARGE_IN", {reason, discard_remote_until_boundary: discard,
+        sources: sources.size, pending: vcPending});
+    clearAudio();
+    // For a manually interrupted greeting, permit microphone input now.
+    greetingComplete = true;
+    micSoftwareMuted = false;
+    clearTimeout(micReleaseTimer);
+    status.textContent = "Seni dinliyorum...";
+}
+
+function detectLocalBargeIn(frame) {
+    if (halfDuplexTest || closing || !greetingComplete ||
+        suppressRemoteVoice || performance.now() < bargeHoldUntil ||
+        !voiceBusy()) {
+        speechOnsetMs = 0;
+        return;
+    }
+    const samples = new Int16Array(frame);
+    if (!samples.length) return;
+    let energy = 0;
+    for (const s of samples) energy += s * s;
+    const rms = Math.sqrt(energy / samples.length);
+    if (rms >= BARGE_RMS) {
+        speechOnsetMs += samples.length / 16;
+        if (speechOnsetMs >= BARGE_ONSET_MS) {
+            interruptPlayback("local_speech_onset");
+        }
+    } else {
+        speechOnsetMs = 0;
+    }
+}
 
 function newVoiceTurn() {
     return {
@@ -356,7 +411,7 @@ function traceVC(event, details = {}) {
         console.warn("[VC UNDERRUN]", details);
 
     if (voiceDebug && ["CONVERT", "QUEUE", "UNDERRUN", "CLEAR",
-        "GENERATION_COMPLETE", "TURN_COMPLETE"].includes(event)) {
+        "GENERATION_COMPLETE", "TURN_COMPLETE", "BARGE_IN"].includes(event)) {
         console.info("[VOICE DEBUG] " + event, JSON.stringify(details));
         log.textContent += "\n[VOICE DEBUG] " + event + " " + JSON.stringify(details);
     }
@@ -495,6 +550,11 @@ function syncTestMicrophone() {
 
     clearTimeout(micReleaseTimer);
 
+    if (suppressRemoteVoice) {
+        micSoftwareMuted = false;
+        return;
+    }
+
     if (voiceBusy()) {
 
         micSoftwareMuted = true;
@@ -628,6 +688,8 @@ async function shutdown() {
     if (closing) return;
     closing = true;
     start.disabled = true;
+    interrupt.disabled = true;
+    resetBargeIn();
     clearAudio();
 
     if (recorder) recorder.disconnect();
@@ -654,6 +716,7 @@ start.onclick = async () => {
     start.disabled = true;
     greetingComplete = false;
     greetingTurnEnded = false;
+    resetBargeIn();
     status.textContent = "Bağlanıyor...";
 
     try {
@@ -691,6 +754,7 @@ start.onclick = async () => {
 
             if (data.ready) {
 
+                interrupt.disabled = false;
                 const source =
                     inputCtx.createMediaStreamSource(mic);
 
@@ -702,6 +766,7 @@ start.onclick = async () => {
 recorder.port.onmessage = (event) => {
 
     const frame = event.data;
+    detectLocalBargeIn(frame);
 
     const ready = greetingComplete &&
         ws.readyState === WebSocket.OPEN;
@@ -769,7 +834,10 @@ recorder.port.onmessage = (event) => {
 
             const content = data.serverContent || {};
 
+            const discardAudio = suppressRemoteVoice || !!content.interrupted;
             if (content.interrupted) {
+                remoteVoiceActive = false;
+                suppressRemoteVoice = false;
                 traceVC("CLEAR", {reason: "remote_interrupted"});
                 clearAudio();
                 status.textContent = "Seni dinliyorum...";
@@ -787,25 +855,27 @@ recorder.port.onmessage = (event) => {
 
             for (const part of content.modelTurn?.parts || []) {
 
-                if (!content.interrupted && part.inlineData?.mimeType?.startsWith("audio/"))
+                if (!discardAudio && part.inlineData?.mimeType?.startsWith("audio/")) {
+                    remoteVoiceActive = true;
                     collectVoice(part.inlineData.data);
+                }
             }
 
             
     // GULDIA_GENERATION_COMPLETE_V1
 
     if (content.generationComplete && !content.interrupted) {
-
+        remoteVoiceActive = false;
+        suppressRemoteVoice = false;
         traceVC("GENERATION_COMPLETE");
-
-        flushVoice();
+        if (!discardAudio) flushVoice();
     }
 
     if (content.turnComplete) {
-
+        remoteVoiceActive = false;
+        suppressRemoteVoice = false;
         traceVC("TURN_COMPLETE");
-
-        flushVoice();
+        if (!discardAudio) flushVoice();
         greetingTurnEnded = true;
         enableMicrophone();
     }
@@ -825,6 +895,7 @@ recorder.port.onmessage = (event) => {
     }
 };
 
+interrupt.onclick = () => interruptPlayback("manual_button");
 stop.onclick = shutdown;
 </script>
 
