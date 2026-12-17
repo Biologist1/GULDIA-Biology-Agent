@@ -1481,3 +1481,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Model servislerinin hazır olması doğrulandı. Ayrı uygulamanın başarılı başlangıcı, restart süresi ve model PID sürekliliği henüz doğrulanmadı.
 
 **Durum:** Bağımsız model başlatma başarılı; uygulama başlangıcı bekliyor.
+
+## LOG-082 — 2026-12-18
+
+**Aşama:** NLP-08.9.13.6 — Uzun yanıtlarda ses sürekliliği.
+
+**Gözlem:** Araştırmacı uzun cevaplarda kesintiler yaşandığını bildirdi. Kesinti türüne ilişkin tarayıcı telemetrisi henüz yok.
+
+**İnceleme ve geliştirme:** guldia_live_v1.html kaynak kodunda 24 kHz, CORE=38400, OVERLAP=3840, HOP=34560 (1.44 s) ve sıralı VC istekleri incelendi. VC dönüşümünün oynatma kuyruğundan yavaş olması underrun olasılığı yaratıyor. 301150907221e26d4ff9f1bb8903671ebd854fbc1868ec909853ade44599735b commit'i ile isteğe bağlı voice_buffer_ms (0–2000 ms) başlangıç tamponu ve voice_debug=1 ile dönüşüm, kuyruk, underrun, kesinti telemetrisi eklendi. Uzak kaynak doğrulandı. Varsayılan tampon 0; mevcut model ve PCM işleme korunuyor.
+
+**Sınırlılık:** Yerel JavaScript ve canlı ses A/B testi yapılmadı. Tampon, sürekli olarak gerçek zamandan yavaş inference sorununu tek başına çözmez; ilk ses gecikmesini artırır. Kesinti nedeni henüz doğrulanmadı.
+
+**Öncelik değişikliği:** Araştırmacı sesli yanıtların yüklenen kitapları kullanmadığını ayrıca bildirdi. Mevcut BiologyAgent RAG shadow yalnızca yerel metadata kaydı üretiyor; eski cevap akışı devam ediyor. Öncelik kontrollü kaynak bağlamı entegrasyonuna verildi.
+
+**Durum:** Ses tampon deneyi hazır; test bekliyor. Bilimsel kaynak bağlamı entegrasyonu sırada.
