@@ -1433,3 +1433,13 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Üç turda yalnızca bir gözlenen RAG çağrısı; kullanıcı soruları ve yanıt transkriptleri paylaşılmadı. Retrieval adaylarının bilimsel doğruluğu onaylanmadı ve öğrenciye aktarılmadı. Canlı shadow erişimi doğrulandı, kaynaklarla sınırlandırılmış cevap üretimi henüz doğrulanmadı.
 
 **Durum:** Canlı RAG bağlantısının ilk başarılı örneği doğrulandı; pedagojik açıklama derinliği iyileştirilecek.
+
+## LOG-078 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.4 — Açıklama derinliği iyileştirmesi.
+
+**Geliştirme:** biology_agent.py, c7c4e8f57cfe777b0567d3d58b12173e135ad1858f9e1032811a69dc07815941 commit'i ile güncellendi; uzak içerik doğrulandı. Genel kısa yanıt kuralı yerine soru kapsamına ve öğrenci düzeyine uyarlama; doğrudan bilgi sorularında tanım, yapı, mekanizma, neden-sonuç ve gerektiğinde örnek, yaklaşık 4-7 anlamlı cümle hedefi; ayrıntı isteğinde kapsamlı anlatım; aktif değerlendirmede mevcut ipucu ve referans cevabı koruma kuralları. Tamamlanan kesintisiz turlara [REPLY METRICS] ile çıktı transkripti karakter ve sözcük sayısı eklendi; yeni metin kaydı yapılmıyor.
+
+**Sınırlılık:** Talimat değişikliği hedeflenen uzunluğu garanti etmez. Gerçek sesli açıklama uzunluğu ve bilimsel doğruluk yeniden test edilecek. RAG shadow yanıtları mevcut generatif cevaba aktarılmıyor. Model, ses servisleri ve pedagojik durum makinesi değiştirilmedi. Mevcut birleşik başlatıcı tüm süreçleri birlikte kapattığından güncellemenin uygulanması için kontrollü yeniden başlatma gerekecek.
+
+**Durum:** Kaynak kodu güncellendi; yerel syntax, regression ve canlı yanıt testi bekliyor.
