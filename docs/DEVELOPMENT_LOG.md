@@ -1467,3 +1467,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Mevcut model süreçlerini, portları ve varsa son rag_models loglarını kontrol etmek; yalnızca model süreçleri kapalıysa ayrı model başlatıcısını çalıştırmak. Çalışan modeller yeniden yüklenmeyecek.
 
 **Durum:** Uygulama ön koşul kontrolü çalıştı; bağımsız servis başlangıcı ve yeniden başlatma testi bekliyor.
+
+## LOG-081 — 2026-12-18
+
+**Aşama:** NLP-08.9.13.5 — Ayrı model başlatıcısının doğrulanması.
+
+**Gerçekleşen:** Yerel depo 7d8ef1e commit'ine fast-forward ile eşitlendi. start_rag_models.sh ve start_rag_app.sh indirildi. Ayrı model başlatıcısı 00:03:34 log dizininde RAG, ASR ve VC sağlık kontrollerini geçti; GULDIA MODEL SERVISLERI HAZIR mesajı alındı.
+
+**Ölçüm:** RAG kümülatif 37 s, ASR kümülatif 42 s, VC kümülatif 84 s. Kademeli başlangıç farkları sırasıyla 37, 5 ve 42 s. Önceki birleşik başlatıcıda üç modelin hazır kontrolüne kadar 85 s ölçülmüştü. Tekil başlangıçlar arasındaki 1 s fark optimizasyon kanıtı değildir.
+
+**Karar:** Model başlatıcı terminali açık kalacak. Ayrı uygulama başlatıcısı ile 7863 portu devreye alınacak ve model PID'lerinin korunması sonraki kontrollü uygulama restart testinde ölçülecek. Yeni pedagojik açıklama talimatlarının sesli testi yapılacak.
+
+**Sınırlılık:** Model servislerinin hazır olması doğrulandı. Ayrı uygulamanın başarılı başlangıcı, restart süresi ve model PID sürekliliği henüz doğrulanmadı.
+
+**Durum:** Bağımsız model başlatma başarılı; uygulama başlangıcı bekliyor.
