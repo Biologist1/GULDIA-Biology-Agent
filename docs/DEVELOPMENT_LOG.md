@@ -1407,3 +1407,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Araştırmacı tarafından üç kontrollü sesli biyoloji sorgusu; retrieve_knowledge tool çağrısı, RAG SHADOW metadata ve hata durumları incelenecek. Mevcut model ve başlatıcı korunacak.
 
 **Durum:** Tek komutla dört servis başlatma testi başarılı; canlı RAG shadow doğrulaması bekliyor.
+
+## LOG-076 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.2 — Başlangıç zamanlaması ve servis doğrulaması.
+
+**Ölçüm:** Başlatma log dizini 23:37:13; ASR ilk HTTP 200 sağlık isteği 23:38:04; VC ilk HTTP 200 /health isteği 23:38:38. Başlangıçtan ASR hazır kontrolüne 51 s, ASR kontrolünden VC kontrolüne 34 s, başlangıçtan üç modelin hazır kontrolüne 85 s. RAG initialization 25334.1 ms (LOG-074). Dört port LISTEN: 7865 PID 821, 7866 PID 785, 7867 PID 572, 7863 PID 1008. VC warmup, CACHE 0 ve 6 CFM STEPS HAZIR mesajları doğrulandı.
+
+**Gözlem:** HF Hub unauthenticated requests uyarısı ve diffusers LoRACompatibleLinear FutureWarning mevcut; VC sağlık kontrolü başarılı. HF erişiminin süreye katkısı, veri indirme miktarı ve toplam uygulama başlangıç süresi kesinleştirilmedi. VC süreç etime 01:59, CPU %29.2, MEM %35.5 anlık ps çıktısıdır; model yükleme süresi değildir.
+
+**Karar:** Açık servisler korunacak; bağımlılık, token veya model değişikliği yapılmadan canlı araştırmacı sorguları test edilecek. Sonraki kontrollü restart deneyinde yerel önbellek ve çevrimdışı yükleme seçeneği değerlendirilebilir.
+
+**Durum:** Dört servis aktif; canlı sesli RAG shadow testi bekliyor.
