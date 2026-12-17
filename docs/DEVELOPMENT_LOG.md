@@ -1547,3 +1547,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Tam yanıt transkriptini ve bu çağrıda getirilen beş kesin chunk metnini yerel corpus üzerinden eşleştirerek iddia-kanıt ve atıf denetimi yapmak. Sonraki kontrollü sorgularda kaynak bulunmaması ve konu dışı girdiler de test edilecek.
 
 **Durum:** Canlı kaynak bağlamı entegrasyonunun ilk başarılı çağrısı doğrulandı; bilimsel cevap validasyonu bekliyor.
+
+## LOG-087 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.3 — Türkçe dil kararlılığı ve söz kesme.
+
+**Gözlem:** Araştırmacı sesli cevap sırasında İspanyolcaya geçildiğini ve 'sus' komutuyla konuşmanın durdurulamadığını bildirdi. Kaynak dilinin değişime neden olduğu doğrulanmadı. guldia_live_v1.html varsayılan half-duplex modunda konuşma/VC kuyruk süresince mikrofonun sessiz PCM gönderdiği ve mevcut halfduplex=0 seçeneğinin bu kapıyı devre dışı bıraktığı incelendi.
+
+**Geliştirme:** biology_agent.py 8d381b68044033d58252a871f24ac82d3cdaafc0d209445e29a0759ed63d59f7 commit'inde Türkiye Türkçesi, yabancı kaynakların Türkçe aktarımı ve sesli durdurma komutlarının ayrı iletişim amacı olarak ele alınması açıklaştırıldı. guldia_live_v1.html 86e0aeae8dd67a81ef301c9f40900d4ab5ba1a248ad45e7fd60de99e7679dd5f commit'inde kapanışın tekrar girişine karşı koruma, WebSocket olaylarının kapanırken kaldırılması ve interrupted olayındaki ses paketlerinin oynatılmaması eklendi. Uzak içerikler doğrulandı. Varsayılan mikrofon kapısı ve model servisleri değişmedi.
+
+**Test planı:** Yalnızca uygulama yeniden başlatılacak; kulaklık ile halfduplex=0, voice_debug=1 ve voice_buffer_ms=1000 araştırma oturumu açılacak. Türkçe anlatım ve 'sus' komutuyla gerçek kesilme, CLEAR/remote_interrupted telemetrisi gözlenecek. Durdur düğmesi tüm oturumu kapatan yerel alternatif olarak korunuyor.
+
+**Sınırlılık:** Talimatlar mutlak dil kilidi veya yerel anahtar sözcük algılayıcısı değildir. Açık mikrofon modunda yankı ve yanlış kesilme riski vardır. Canlı test, JavaScript syntax ve gerçek durdurma başarısı henüz doğrulanmadı. Kaynak bağlamı entegrasyonu korunuyor.
+
+**Durum:** Düzeltmeler hazır; kontrollü canlı test bekliyor.
