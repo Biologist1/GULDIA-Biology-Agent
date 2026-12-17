@@ -1507,3 +1507,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Yerel syntax kontrolü ve üç sorguyla bağlam doğrulaması; ardından araştırmacının açık etkinleştirmesiyle yalnızca uygulama sürecini yeniden başlatıp kaynaklı canlı cevapları ve kaynağa bağlılığı değerlendirmek. Modeller tekrar yüklenmeyecek.
 
 **Durum:** Kaynak bağlamı bağlantı kodu hazır; yerel test ve gerçek sesli kaynak kullanımı doğrulaması bekliyor.
+
+## LOG-084 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.1 — Yerel kaynak bağlamı doğrulaması.
+
+**Gerçekleşen:** Yerel depo f704a58 commit'ine fast-forward ile eşitlendi. rag_research_context.py, biology_agent.py ve guldia_biology.py syntax kontrolü ardından yerel kaynak bağlamı testi tamamlandı. LOCAL RESEARCH CONTEXT: PASS. Üç sorgu için beşer aday, toplam 15 aday; üç pilot kitabın izin kapsamı, kimlik ve sayfa/karakter offset kontrolleri geçti. Test harici generatif modele pasaj göndermedi.
+
+**Ölçümler:** Fotosentez retrieval 212.85 ms, HTTP ve doğrulama 228.38 ms (Top1 Biology 2e PDF 241, 0.744926); mitokondri 107.88/111.03 ms (Biology 2e PDF 644, 0.597821); DNA replikasyonu 35.91/38.23 ms (Microbiology PDF 465, 0.638842). Ortalamalar 118.88 ve 125.88 ms; evidence_verified=false. Aday sıralamaları LOG-061 ile uyumlu.
+
+**Önceki sesli oturum ek gözlemi:** Ayrı uygulama başlatıcısında 7863 Uvicorn PID 2162 ve WebSocket bağlantısı başarılı. Sekiz tamamlanan turda çıktı transkripti kelime sayıları 46, 19, 50, 22, 26, 33, 42, 74; toplam 312, ortalama 39. ASR agreement 2 exact_match, 5 different, 1 not_assessed; ground_truth_verified=false. Son tur 45 s kayıt, aktif ses %0; ses kanıtı ile turn eşleştirmesinde ayrıca inceleme gerekli. Logda kaynak retrieval çağrısı görülmedi. Kesinti nedeni ve önceki/sonraki uzunluk farkı kontrollü ölçülmedi.
+
+**Sonraki adım:** Model servisleri açık kalırken yalnızca ana uygulamayı GULDIA_RAG_RESEARCH_CONTEXT=1 ile araştırmacı tarafından açıkça etkinleştirmek. Bu mod seçilen üç CC BY pilot kitap pasajlarını mevcut Gemini Live hizmetine iletir. Canlı kaynak adı/sayfa kullanımı ve pasaj desteği araştırmacı tarafından kontrol edilecek. Kaynakla sınırlandırılmış yanıt davranışı, üretim onayı ve bilimsel doğruluk henüz doğrulanmadı.
+
+**Durum:** Yerel kaynak bağlamı testi başarılı; canlı bağlamlı cevap testi bekliyor.
