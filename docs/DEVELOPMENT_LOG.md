@@ -6,6 +6,18 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-092 — 2026-12-18
+
+**Aşama:** NLP-08.9 — Bilimsel kütüphane ve RAG araştırma raporu.
+
+**Gerçekleşen:** Bilimsel kütüphane ve RAG altyapı çalışmalarımı LOG-001–091 kayıtları temelinde Word teknik araştırma raporunda derledim. 10 kitaplık corpus, 9510 sayfa, 18891 chunk ve embedding, kaynak izin manifesti, PDF metin çıkarımı, bağımsız bütünlük kontrolleri, batch benchmark, ChromaDB indeksleri, exact cosine–HNSW karşılaştırması, passage reranking ve çift dilli sorgu deneyleri, servis ve canlı entegrasyon ölçümleri ile olumsuz deneyleri raporladım. Sesli etkileşim sırasında ortaya çıkan sorunları RAG entegrasyonu bağlamında belgeledim.
+
+**Çıktı:** GULDIA_Bilimsel_Kutuphane_RAG_ArGe_Raporu_2026-12-18.docx; 37 sayfa, 44 tablo, 17 grafik/şekil. Her LOG kaydını ilgili rapor bölümüne bağlayan izlenebilirlik dizini ve kayıtlı SHA-256/commit kimlikleri eklendi. Word sayfalarının render çıktısını kontrol ettim.
+
+**Sınırlılık:** Rapor mevcut deney ve gözlem kayıtlarının sentezidir. Bu aşamada yeni WSL/GPU deneyi, uzman bilimsel cevap validasyonu, kaynak izin onayı veya öğrenci testi yapmadım. Tam arşiv ve 6793 kayıtlık aktif araştırma kapsamını birbirinden ayırdım. Word raporunun kendisini depoya eklemedim.
+
+**Durum:** Bilimsel kütüphane ve RAG teknik raporu hazır. Bilimsel iddia–kanıt eşleştirme ve halüsinasyon kontrolü validasyonu bekliyor.
+
 ## LOG-091 — 2026-12-18
 
 **Aşama:** NLP-08.9.14.5 — Açık mikrofon ve canlı RAG birlikte çalışma gözlemi.
