@@ -2,9 +2,9 @@
 
 ## GULDIA — Biology Agent
 
-Bu günlük gerçek işlem tarihlerini, teknik kararları,
-kanıtları, test sonuçlarını ve sonraki adımları kaydeder.
-Doğrulanmamış sonuçlar tamamlanmış olarak gösterilmez.
+Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
+kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
+Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
 ## LOG-001 — 2026-12-14
 
@@ -317,11 +317,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Bağımsız RAG Python ortamı.
 
-**Gerçekleşen:** Sistem Python 3.14.4 ve mevcut sanal ortamlar incelendi. uv 0.13.7 ile çevrimdışı Python 3.12.16 tabanlı .venv-rag oluşturuldu.
+**Gerçekleşen:** Sistem Python 3.14.4 ve mevcut sanal ortamlarımı inceledim. uv 0.13.7 ile çevrimdışı Python 3.12.16 tabanlı .venv-rag ortamımı oluşturdum.
 
 **Doğrulama:** Python 3.12.16; include-system-site-packages=false; .venv-rag Git dışında; çalışma dizini temiz.
 
-**Karar:** Sesli iletişim ortamları korunacak. RAG bağımlılıkları ayrı yönetilecek.
+**Karar:** Sesli iletişim ortamlarımı koruyacağım. RAG bağımlılıklarımı ayrı yöneteceğim.
 
 **Durum:** Tamamlandı.
 
@@ -331,7 +331,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** PDF işleme motoru kurulumu.
 
-**Gerçekleşen:** PyMuPDF 2.2 ve bağımlılıkları bağımsız RAG ortamına kuruldu.
+**Gerçekleşen:** PyMuPDF 2.2 ve bağımlılıklarını bağımsız RAG ortamıma kurdum.
 
 **Doğrulama:** Yerel openstax_biology_2e.pdf: 1578 PDF sayfası; 30. PDF sayfasından 4474 karakter çıkarıldı. PDF ENGINE: PASS.
 
@@ -347,9 +347,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Hata:** İlk .venv sorgusunda ModuleNotFoundError: No module named 'torch'.
 
-**Çözüm:** Mevcut ortamlar değiştirilmeden tarandı. .venv-vc: PyTorch 2.7.1+cu128; .venv-tts: PyTorch 2.15.0+cu132. İkisinde de RTX 5050 Laptop GPU, SM 120, CUDA erişimi ve [2.0, 4.0, 6.0] hesaplama testi doğrulandı. Diğer sorgulanan ortamlarda PyTorch bulunmadı.
+**Çözüm:** Mevcut ortamlarımı değiştirmeden taradım. .venv-vc: PyTorch 2.7.1+cu128; .venv-tts: PyTorch 2.15.0+cu132. İkisinde de RTX 5050 Laptop GPU, SM 120, CUDA erişimi ve [2.0, 4.0, 6.0] hesaplama testi doğrulandı. Diğer sorgulanan ortamlarda PyTorch bulunmadı.
 
-**Karar:** Python 3.12.16 ile doğrulanmış PyTorch 2.15.0+cu132 yapılandırması RAG ortamı için seçildi.
+**Karar:** Python 3.12.16 ile doğrulanmış PyTorch 2.15.0+cu132 yapılandırmasını RAG ortamım için seçtim.
 
 **Durum:** Teşhis tamamlandı.
 
@@ -359,7 +359,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** RAG GPU kurulumu ve regresyon.
 
-**Gerçekleşen:** CUDA 13.2 paket deposunda dry-run 29 paket çözümledi; 28 yeni paket belirlendi ve kuruldu.
+**Gerçekleşen:** CUDA 13.2 paket deposunda dry-run ile 29 paketin çözümlendiğini gördüm; belirlenen 28 yeni paketi kurdum.
 
 **Doğrulama:** PyTorch 2.15.0+cu132; uv pip check 40 paket uyumlu; RTX 5050 Laptop GPU, compute capability (12, 0), CUDA available=True. GPU sonucu [2.0, 4.0, 6.0]. CUDA EXECUTION: PASS. PDF 1578 sayfa, test sayfası 4474 karakter. PDF REGRESSION: PASS. RAG ENVIRONMENT: PASS.
 
@@ -371,7 +371,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Embedding kütüphanelerinin kurulumu.
 
-**Gerçekleşen:** Dry-run 34 yeni paket belirledi. Kurulum komutunda önce bağımlılık envanteri yedeklenerek mevcut PyTorch ve PyMuPDF sürümleri sabitlendi.
+**Gerçekleşen:** Dry-run ile 34 yeni paket belirledim. Kurulum komutunda önce bağımlılık envanterimi yedekleyerek mevcut PyTorch ve PyMuPDF sürümlerini sabitledim.
 
 **Doğrulama:** Sentence Transformers 6.3.0, Transformers 5.27.1, Hugging Face Hub 2.7.0, PyTorch 2.15.0+cu132, PyMuPDF 2.2. uv pip check: 74 paket uyumlu. CUDA REGRESSION: PASS; PDF REGRESSION: PASS; EMBEDDING ENGINE: PASS.
 
@@ -387,7 +387,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Hata:** use_safetensors=True ile ilk yükleme OSError verdi; yükleyici model.safetensors veya ilgili indeks dosyasını bulamadı.
 
-**Çözüm:** Aynı revision, FP16, device=cuda, trust_remote_code=False, use_safetensors=False, weights_only=True ve TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 ile yeniden denendi. pytorch_model.bin (2.27 GB) indirildi; 391/391 ağırlık yüklemesi başarılı.
+**Çözüm:** Aynı revision, FP16, device=cuda, trust_remote_code=False, use_safetensors=False, weights_only=True ve TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 ile yeniden denedim. pytorch_model.bin (2.27 GB) dosyasını indirdim; 391/391 ağırlık yüklemesi başarılı.
 
 **Gözlem:** Yükleme sırasında ayrıca model.safetensors (2.27 GB) indirildi. Bu ek indirmenin nedeni henüz doğrulanmadı. Kimlik doğrulamasız HF Hub uyarısı çalışmayı engellemedi. get_sentence_embedding_dimension için FutureWarning görüldü; yeni kodlarda get_embedding_dimension kullanılacak.
 
@@ -397,7 +397,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.2.3.7.1 — BGE-M3 pilotu
 
-**Deney:** Dört Türkçe sorgu ve dört İngilizce biyoloji cümlesi. FP16 model, CUDA, max_seq_length=512, batch_size=4, normalize_embeddings=True. Vektörler float32'ye çevrilerek benzerlik matrisi hesaplandı.
+**Deney:** Deneyimde dört Türkçe sorgu ve dört İngilizce biyoloji cümlesi kullandım. FP16 model, CUDA, max_seq_length=512, batch_size=4, normalize_embeddings=True. Vektörler float32'ye çevrilerek benzerlik matrisi hesaplandı.
 
 | Sorgu | Doğru eşleşme | Cosine similarity |
 | --- | --- | ---: |
@@ -420,7 +420,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** ChromaDB bağımlılık ön kontrolü.
 
-**Gerçekleşen:** Python 3.12.16 tabanlı .venv-rag ortamında uv pip install --dry-run çalıştırıldı. Sentence Transformers 6.3.0, Transformers 5.27.1, PyTorch 2.15.0+cu132 ve PyMuPDF 2.2 sürümleri sabit tutuldu.
+**Gerçekleşen:** Python 3.12.16 tabanlı .venv-rag ortamımda uv pip install --dry-run çalıştırdım. Sentence Transformers 6.3.0, Transformers 5.27.1, PyTorch 2.15.0+cu132 ve PyMuPDF 2.2 sürümleri sabit tutuldu.
 
 **Doğrulama:** ChromaDB 1.5.9; 127 paket 2.37 saniyede çözümlendi; 53 yeni paket kurulacak, 38 paket indirilecek. Mevcut paketlerin kaldırılması veya değiştirilmesi bildirilmedi. Bağımlılık çözümleme başarılı.
 
@@ -436,7 +436,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** ChromaDB kurulumu ve RAG ortamı regresyon testi.
 
-**Gerçekleşen:** Yerel Git deposu fc4cb13 commit'ine fast-forward ile eşitlendi. Bağımlılık envanteri yedeklendi. Python 3.12.16 tabanlı .venv-rag ortamına ChromaDB 1.5.9 kuruldu. 127 paket 18 ms'de çözümlendi, 38 paket 4.86 saniyede hazırlandı, 53 yeni paket 51 ms'de kuruldu.
+**Gerçekleşen:** Yerel Git depomu fc4cb13 commit'ine fast-forward ile eşitledim. Bağımlılık envanterimi yedekledim. Python 3.12.16 tabanlı .venv-rag ortamıma ChromaDB 1.5.9 kurdum. 127 paket 18 ms'de çözümlendi, 38 paket 4.86 saniyede hazırlandı, 53 yeni paket 51 ms'de kuruldu.
 
 **Doğrulama:** uv pip check: 127 paket uyumlu. ChromaDB 1.5.9 import başarılı. CUDA REGRESSION: PASS; PDF REGRESSION: PASS; CHROMADB IMPORT: PASS. PyTorch GPU hesaplaması ve Biology 2e PDF ön testinin sayfa sayısı ve metin uzunluğu değişmedi.
 
@@ -452,7 +452,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** BGE-M3 ve ChromaDB kalıcı depolama entegrasyonu.
 
-**Gerçekleşen:** Yerel depo dd2f324 commit'ine fast-forward ile eşitlendi. Ayrı test dizininde (data/corpus/indexes/chroma_test_loZ4fI) ChromaDB PersistentClient ile biology_pilot koleksiyonu oluşturuldu. BGE-M3 revision 5617a9f61b028005a4858fdac845db406aefb181, FP16, CUDA, 512 token sınırı, normalize edilmiş embedding ve float32 vektörlerle çalıştırıldı. Model yerel önbellekten HF_HUB_OFFLINE=1 ve local_files_only=True ile yüklendi. Dört sentetik metin, kimlikleri ve kaynak metadata bilgileriyle yazıldı. Ayrı Python sürecinde koleksiyon tekrar açıldı; dört Türkçe sorguyla cosine distance tabanlı Top-1 retrieval gerçekleştirildi.
+**Gerçekleşen:** Yerel depomu dd2f324 commit'ine fast-forward ile eşitledim. Ayrı test dizininde (data/corpus/indexes/chroma_test_loZ4fI) ChromaDB PersistentClient ile biology_pilot koleksiyonunu oluşturdum. BGE-M3 revision 5617a9f61b028005a4858fdac845db406aefb181, FP16, CUDA, 512 token sınırı, normalize edilmiş embedding ve float32 vektörlerle çalıştırıldı. Model yerel önbellekten HF_HUB_OFFLINE=1 ve local_files_only=True ile yüklendi. Dört sentetik metin, kimlikleri ve kaynak metadata bilgileriyle yazıldı. Ayrı Python sürecinde koleksiyon tekrar açıldı; dört Türkçe sorguyla cosine distance tabanlı Top-1 retrieval gerçekleştirildi.
 
 | Kavram | Cosine distance | Sonuç |
 | --- | ---: | --- |
@@ -477,7 +477,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Bilimsel PDF corpus envanteri ve SHA-256 kimlik doğrulaması.
 
-**Gerçekleşen:** Yerel depo 97afabc commit'ine fast-forward ile eşitlendi. data/corpus/pdfs dizini özyinelemeli tarandı. Her PDF için SHA-256, PDF metadata başlığı, sayfa sayısı ve dosya boyutu ölçüldü. Birebir aynı dosyalar hash üzerinden kontrol edildi.
+**Gerçekleşen:** Yerel depomu 97afabc commit'ine fast-forward ile eşitledim. data/corpus/pdfs dizinini özyinelemeli taradım. Her PDF için SHA-256, PDF metadata başlığı, sayfa sayısı ve dosya boyutu ölçüldü. Birebir aynı dosyalar hash üzerinden kontrol edildi.
 
 | PDF | Sayfa | MiB | SHA-256 |
 | --- | ---: | ---: | --- |
@@ -499,7 +499,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.3.2 — MEB corpus kapsamının genişletilmesi.
 
-**Kaynak seçimi:** Yerel envanterde yalnızca 9. sınıf MEB biyoloji kitabı bulunduğundan 10, 11 ve 12. sınıf ders kitapları da hedef corpus kapsamına alındı. 2026–2027 eğitim öğretim yılında 9–11. sınıflarda Türkiye Yüzyılı Maarif Modeli, 12. sınıfta önceki program uygulanmaktadır (OGM duyurusu: https://ogm.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-turkiye-yuzyili-maarif-modeli-taslak-cerceve-planlar-yayimlandi/icerik/2633/tr).
+**Kaynak seçimi:** Yerel envanterimde yalnızca 9. sınıf MEB biyoloji kitabı bulunduğundan 10, 11 ve 12. sınıf ders kitaplarını da hedef corpus kapsamına aldım. 2026–2027 eğitim öğretim yılında 9–11. sınıflarda Türkiye Yüzyılı Maarif Modeli, 12. sınıfta önceki program uygulanmaktadır (OGM duyurusu: https://ogm.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-turkiye-yuzyili-maarif-modeli-taslak-cerceve-planlar-yayimlandi/icerik/2633/tr).
 
 - 10. sınıf: https://tymm.meb.gov.tr/kitap/71/biyoloji-dersi-10sinif-ders-kitabi (13.10.2026 güncellemesi).
 - 11. sınıf: https://tymm.meb.gov.tr/kitap/400/biyoloji-dersi-11sinif-ders-kitabi (04.10.2026 güncellemesi).
@@ -515,7 +515,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Corpus indirme sonrası dosya envanteri kontrolü.
 
-**Gözlem:** download_biology_corpus.sh betiğinin paylaşılan son liste çıktısında beş PDF ve yaklaşık 486 MiB toplam boyut görülmektedir. Anatomy and Physiology 2e, Environmental Biology ve MEB 10–12. sınıf PDF'leri listede bulunmamaktadır. Önceki beş kaynak korunmuştur.
+**Gözlem:** download_biology_corpus.sh betiğimin son liste çıktısında beş PDF ve yaklaşık 486 MiB toplam boyut gördüm. Anatomy and Physiology 2e, Environmental Biology ve MEB 10–12. sınıf PDF'leri listede bulunmamaktadır. Önceki beş kaynak korunmuştur.
 
 **Sınırlılık:** İndirme isteklerinin HTTP durumları ve hata satırları paylaşılmadığından eksik dosyaların kesin nedeni belirlenemedi. Yeni kaynakların başarıyla indirildiğine ilişkin kanıt yoktur.
 
@@ -525,7 +525,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.3.2 — MEB corpus genişletme.
 
-**Gerçekleşen:** MEB biyoloji 10, 11 ve 12. sınıf PDF dosyaları indirildi. İndirme betiği üç dosya için SUCCESS çıktısı verdi ve PDF başlangıç imzası kontrolünden sonra dosyaları hedef dizine taşıdı.
+**Gerçekleşen:** MEB biyoloji 10, 11 ve 12. sınıf PDF dosyalarını indirdim. İndirme betiği üç dosya için SUCCESS çıktısı verdi ve PDF başlangıç imzası kontrolünden sonra dosyaları hedef dizine taşıdı.
 
 | Dosya | İndirme çıktısındaki boyut |
 | --- | ---: |
@@ -545,13 +545,13 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.3.3 — Yerel corpus kaynak aktarımı.
 
-**Gerçekleşen:** Environmental Biology PDF dosyası Windows İndirilenler klasöründen data/corpus/pdfs/environmental_biology.pdf yoluna kopyalandı. Yerel dizin listesinde 9 PDF ve yaklaşık 705 MiB toplam boyut görüldü.
+**Gerçekleşen:** Environmental Biology PDF dosyasını Windows İndirilenler klasörümden data/corpus/pdfs/environmental_biology.pdf yoluna kopyaladım. Yerel dizin listesinde 9 PDF ve yaklaşık 705 MiB toplam boyut görüldü.
 
 **Hata:** Anatomy and Physiology 2e dosyasının beklenen Windows Downloads yolunda bulunamaması nedeniyle cp: cannot stat / No such file or directory hatası oluştu.
 
 **Sınırlılık:** Yeni PDF dosyalarının sayfa sayıları, hash değerleri ve metin çıkarım kalitesi henüz ölçülmedi. Anatomi kitabının yerel konumu belirlenmedi.
 
-**Sonraki adım:** Windows kullanıcı dizininde anatomi PDF dosyasını aramak ve bulunan nüshayı doğrulayarak corpus dizinine aktarmak.
+**Sonraki adım:** Windows kullanıcı dizinimde anatomi PDF dosyasını arayıp bulunan nüshayı doğrulayarak corpus dizinime aktaracağım.
 
 **Durum:** Environmental Biology aktarımı başarılı; anatomi aktarımı bekliyor.
 
@@ -561,7 +561,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Eksik anatomi kaynağının yerel dosya tespiti.
 
-**Gerçekleşen:** Windows kullanıcı dizininde anatomi PDF dosyaları arandı. Üç eşleşme arasından anatomy-and-physiology-2e_-_WEB.pdf adlı hedef ders kitabı üniversite OneDrive dizininde tespit edildi. Yerel Git deposu 5759160 commit'ine fast-forward ile eşitlendi.
+**Gerçekleşen:** Windows kullanıcı dizinimde anatomi PDF dosyalarını aradım. Üç eşleşme arasından anatomy-and-physiology-2e_-_WEB.pdf adlı hedef ders kitabını üniversite OneDrive dizinimde tespit ettim. Yerel depomu 5759160 commit'ine fast-forward ile eşitledim.
 
 **Doğrulama:** Hedef dosyanın yol bilgisi terminal çıktısında görüldü.
 
@@ -575,7 +575,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** On kitaplık yerel bilimsel corpus envanterinin tamamlanması.
 
-**Gerçekleşen:** Anatomy and Physiology 2e kaynağının yerel corpus dizinine aktarılması için hazırlanan komutun ardından nihai PDF envanteri doğrulandı. Koleksiyon Biology 2e, Microbiology, Anatomy and Physiology 2e, Biochemistry Free For All, Introduction to Genetics, Environmental Biology ve MEB Biyoloji 9–12 kaynaklarını kapsıyor.
+**Gerçekleşen:** Anatomy and Physiology 2e kaynağını yerel corpus dizinime aktarmak için hazırlanan komutun ardından nihai PDF envanterimi doğruladım. Koleksiyon Biology 2e, Microbiology, Anatomy and Physiology 2e, Biochemistry Free For All, Introduction to Genetics, Environmental Biology ve MEB Biyoloji 9–12 kaynaklarını kapsıyor.
 
 **Doğrulama:** 10 PDF, 10 benzersiz SHA-256, 0 birebir mükerrer dosya, 9510 PDF sayfası, 1158.27 MiB toplam boyut. CORPUS INVENTORY: PASS.
 
@@ -591,7 +591,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** On kitaplık corpusun otomatik sayfa düzeyinde metin çıkarımı kalite taraması.
 
-**Yöntem:** PyMuPDF 2.2 ile tüm PDF sayfalarında get_text("text", sort=True).strip() çalıştırıldı. En az 100 karakter içeren sayfalar TEXT, 1–99 karakter içerenler LOW_TEXT, 0 karakter içerenler EMPTY olarak sınıflandırıldı. Hatalar ayrıca sayıldı. Bu eşik içerik kalitesi için geçici bir tarama ölçütüdür.
+**Yöntem:** PyMuPDF 2.2 ile tüm PDF sayfalarında get_text("text", sort=True).strip() çalıştırdım. En az 100 karakter içeren sayfalar TEXT, 1–99 karakter içerenler LOW_TEXT, 0 karakter içerenler EMPTY olarak sınıflandırıldı. Hatalar ayrıca sayıldı. Bu eşik içerik kalitesi için geçici bir tarama ölçütüdür.
 
 | Kaynak | Sayfa | TEXT | LOW_TEXT | EMPTY | Karakter |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -621,7 +621,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Kalıcı sayfa düzeyinde bilimsel metin çıkarım modülü.
 
-**Gerçekleşen:** corpus_extract_pages.py yerel ortamda oluşturuldu. SHA-256 tabanlı kaynak kimliği, sayfa numarası, benzersiz page_id, metin uzunluğu ve kalite etiketi içeren JSONL kayıtları üretildi. Kaynak envanteri ve istatistikler sources.json dosyasına yazıldı. Geçici dizinde hazırlanan çıktılar data/corpus/processed/pages_v1 dizinine taşındı. Kaynakların lisans durumu pending_review olarak bırakıldı.
+**Gerçekleşen:** corpus_extract_pages.py dosyasını yerel ortamımda oluşturdum. SHA-256 tabanlı kaynak kimliği, sayfa numarası, benzersiz page_id, metin uzunluğu ve kalite etiketi içeren JSONL kayıtları üretildi. Kaynak envanteri ve istatistikler sources.json dosyasına yazıldı. Geçici dizinde hazırlanan çıktılar data/corpus/processed/pages_v1 dizinine taşındı. Kaynakların lisans durumu pending_review olarak bırakıldı.
 
 **Doğrulama:** Python py_compile başarılı; 10 kaynak, 9510 sayfa, 9418 TEXT, 78 LOW_TEXT, 14 EMPTY, 23797422 karakter. LOG-031 kalite taramasındaki tüm sayısal sonuçlar birebir yeniden elde edildi. PAGE EXTRACTION: PASS.
 
@@ -637,7 +637,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Kalıcı bilimsel sayfa kayıtlarının bağımsız bütünlük doğrulaması.
 
-**Yöntem:** pages.jsonl ve sources.json yeniden okundu. Kaynak kimlikleri, benzersiz page_id değerleri, kaynak dosya adları, sayfa aralıkları, kesintisiz sayfa dizileri, metin uzunlukları, kalite etiketleri ve manifest istatistikleri karşılaştırıldı.
+**Yöntem:** pages.jsonl ve sources.json dosyalarını yeniden okudum. Kaynak kimlikleri, benzersiz page_id değerleri, kaynak dosya adları, sayfa aralıkları, kesintisiz sayfa dizileri, metin uzunlukları, kalite etiketleri ve manifest istatistikleri karşılaştırıldı.
 
 **Doğrulama:** 9510 benzersiz sayfa kimliği, 10 geçerli kaynak, 23797422 karakter. SOURCE LINKAGE: PASS; PAGE SEQUENCE: PASS; METADATA: PASS; STATISTICS REGRESSION: PASS; CORPUS INTEGRITY: PASS. pages.jsonl boyutu 25.74 MiB.
 
@@ -653,7 +653,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Test edilmiş PDF metin çıkarımı modülünün sürüm kontrolüne alınması.
 
-**Gerçekleşen:** corpus_extract_pages.py yeniden py_compile kontrolünden geçirildi. Git staging ve diff kontrolünden sonra 133 satırlık kaynak kodu 71a8056 commit'i ile main dalına aktarıldı. Git push başarılı; terminalde HEAD ve origin/main aynı commit üzerinde göründü.
+**Gerçekleşen:** corpus_extract_pages.py dosyamı yeniden py_compile kontrolünden geçirdim. Git staging ve diff kontrolünden sonra 133 satırlık kaynak kodu 71a8056 commit'i ile main dalına aktarıldı. Git push başarılı; terminalde HEAD ve origin/main aynı commit üzerinde göründü.
 
 **Doğrulama:** Uzak main dalında corpus_extract_pages.py dosyası yeniden okundu. Önceki LOG-032 ve LOG-033 testleri 10 kaynak, 9510 sayfa ve 23797422 karakterlik ara veri katmanını doğruladı.
 
@@ -669,7 +669,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Token tabanlı chunking modülü oluşturma girişimi.
 
-**Hata:** Bash noclobber (set -C) etkin olduğundan mevcut corpus_chunking.py dosyasının üzerine yazma girişimi engellendi: cannot overwrite existing file.
+**Hata:** Bash noclobber (set -C) etkin olduğundan mevcut corpus_chunking.py dosyamın üzerine yazma girişiminde şu hatayla karşılaştım: cannot overwrite existing file.
 
 **Doğrulama:** Git pull çıktısı Already up to date. Yeni dosya yazımı ve ardından planlanan syntax/çalışma zamanı testleri tamamlanmadı.
 
@@ -683,7 +683,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Mevcut chunking modülünün ve ara çıktı dizininin kontrolü.
 
-**Doğrulama:** corpus_chunking.py yerel Git durumunda izlenmeyen dosya (??) olarak görüldü. Python py_compile sonucu SYNTAX: PASS. data/corpus/processed altında pages_v1 ve chunks_v1 dizinleri mevcut. Paylaşılan kodun son satırlarında CHUNKING: PASS mesajını yazdıran ifade bulunuyor; bu ifade tek başına çalıştırma sonucu değildir.
+**Doğrulama:** corpus_chunking.py dosyamın yerel Git durumunda izlenmeyen dosya (??) olduğunu gördüm. Python py_compile sonucu SYNTAX: PASS. data/corpus/processed altında pages_v1 ve chunks_v1 dizinleri mevcut. Paylaşılan kodun son satırlarında CHUNKING: PASS mesajını yazdıran ifade bulunuyor; bu ifade tek başına çalıştırma sonucu değildir.
 
 **Sınırlılık:** Tam kaynak kodu, chunks.jsonl ve summary.json içerikleri ve gerçek chunking çalışma sonucu henüz doğrulanmadı. Mevcut dosyalar değiştirilmedi.
 
@@ -715,7 +715,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 | Microbiology | 3046 |
 | Toplam | 18891 |
 
-**Doğrulama:** JSONL kayıtları yeniden okundu. Her chunk'ın kaynak ve sayfa bağlantısı, karakter aralığı, orijinal metne birebir eşitliği, SHA-256 chunk kimliği, benzersizlik ve kayıtlı token sınırları denetlendi. Özet ile chunk sayısı, sayfa kapsamı ve maksimum kayıtlı token uzunluğu eşleşti. SOURCE LINKAGE: PASS; TEXT PROVENANCE: PASS; CHUNK IDENTITY: PASS; CHUNK INTEGRITY: PASS. Yerel Git deposu eadc698 commit'ine eşitlendi.
+**Doğrulama:** JSONL kayıtlarımı yeniden okudum. Her chunk'ın kaynak ve sayfa bağlantısını, karakter aralığını, orijinal metne birebir eşitliğini, SHA-256 chunk kimliğini, benzersizliğini ve kayıtlı token sınırlarını denetledim. Özet ile chunk sayısı, sayfa kapsamı ve maksimum kayıtlı token uzunluğu eşleşti. SOURCE LINKAGE: PASS; TEXT PROVENANCE: PASS; CHUNK IDENTITY: PASS; CHUNK INTEGRITY: PASS. Yerel depomu eadc698 commit'ine eşitledim.
 
 **Sınırlılık:** Kayıtlı token uzunlukları henüz tokenizer ile bağımsız yeniden hesaplanmadı; pencere/örtüşme ve tüm token dizisinin kapsanması ayrıca sınanmalı. 384/64 deneysel parametrelerdir, optimize edilmiş oldukları gösterilmedi. Kaynak izinleri, üretim embedding ve indeksleme henüz doğrulanmadı. corpus_chunking.py kaynak kodunun uzak depoya aktarımı bekliyor.
 
@@ -729,9 +729,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Token tabanlı chunking algoritmasının bağımsız yeniden tokenizasyon ve örtüşme doğrulaması.
 
-**Yöntem:** BAAI/bge-m3 tokenizer, revision 5617a9f61b028005a4858fdac845db406aefb181, yerel önbellekten çevrimdışı yüklendi. Kaynak sayfalar yeniden tokenlaştırıldı; chunk pencere sınırları (384), stride (320), örtüşme (64), karakter offsetleri, kaynak metin eşitliği, başlangıç/bitiş token kapsamı ve özel tokenlar dahil yeniden tokenizasyon uzunluğu denetlendi. Boş sayfalarda chunk bulunmadığı kontrol edildi.
+**Yöntem:** BAAI/bge-m3 tokenizer'ı, revision 5617a9f61b028005a4858fdac845db406aefb181, yerel önbellekten çevrimdışı yükledim. Kaynak sayfalarımı yeniden tokenlaştırdım; chunk pencere sınırları (384), stride (320), örtüşme (64), karakter offsetleri, kaynak metin eşitliği, başlangıç/bitiş token kapsamı ve özel tokenlar dahil yeniden tokenizasyon uzunluğu denetlendi. Boş sayfalarda chunk bulunmadığı kontrol edildi.
 
-**Ölçümler:** 9496 sayfa, 18891 chunk, 5005265 kaynak tokenı, 5645704 chunk tokenı, 9395 komşu parça örtüşme kontrolü, maksimum 388 token, 21.25 s doğrulama süresi. Yerel depo 4579cb5 commit'ine fast-forward ile eşitlendi.
+**Ölçümler:** 9496 sayfa, 18891 chunk, 5005265 kaynak tokenı, 5645704 chunk tokenı, 9395 komşu parça örtüşme kontrolü, maksimum 388 token, 21.25 s doğrulama süresi. Yerel depomu 4579cb5 commit'ine fast-forward ile eşitledim.
 
 **Doğrulama:** TOKEN COUNTS: PASS; TOKEN COVERAGE: PASS; OVERLAP: PASS; OFFSET MAPPING: PASS; CHUNK VALIDATION: PASS. Önceki özet değerleri yeniden elde edildi; tüm kontrol edilen girdiler 512 token sınırının altında.
 
@@ -747,7 +747,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Doğrulanmış token tabanlı chunking modülünün sürüm kontrolüne alınması.
 
-**Gerçekleşen:** corpus_chunking.py yeniden py_compile ve Git diff kontrolünden geçirildi. 192 satırlık kaynak kodu 835934d commit'i ile main dalına aktarıldı. Git push başarılı; terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+**Gerçekleşen:** corpus_chunking.py dosyamı yeniden py_compile ve Git diff kontrolünden geçirdim. 192 satırlık kaynak kodu 835934d commit'i ile main dalına aktarıldı. Git push başarılı; terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
 
 **Doğrulama:** Uzak main dalındaki corpus_chunking.py dosyası yeniden okundu. LOG-037 ve LOG-038 kapsamında 18891 benzersiz chunk, 9496 metinli sayfa, 5005265 kaynak tokenı, 5645704 chunk tokenı ve 9395 örtüşme kontrolü doğrulandı.
 
@@ -763,7 +763,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Yerel bilimsel kaynakların lisans metadata ön taraması.
 
-**Yöntem:** pages_v1/pages.jsonl dosyasındaki her kitabın ilk 20 PDF sayfası telif ve lisans anahtar kelimeleriyle tarandı. Yerel depo 9189f9d commit'ine fast-forward ile eşitlendi.
+**Yöntem:** pages_v1/pages.jsonl dosyasındaki her kitabın ilk 20 PDF sayfasını telif ve lisans anahtar kelimeleriyle taradım. Yerel depomu 9189f9d commit'ine fast-forward ile eşitledim.
 
 | Yerel kaynak | PDF sayfası | Tespit edilen lisans ifadesi |
 | --- | ---: | --- |
@@ -789,7 +789,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Belirsiz kaynak lisanslarının yerel PDF ön sayfalarından ayrıntılı incelemesi.
 
-**Yöntem:** PyMuPDF ile Biochemistry Free For All PDF sayfa 7 ve dört MEB Biyoloji kitabının ilk beş PDF sayfası okundu. Yerel depo 833bb30 commit'ine fast-forward ile eşitlendi.
+**Yöntem:** PyMuPDF ile Biochemistry Free For All PDF sayfa 7 ve dört MEB Biyoloji kitabının ilk beş PDF sayfasını okudum. Yerel depomu 833bb30 commit'ine fast-forward ile eşitledim.
 
 **Bulgular:** Biochemistry Free For All v1.3 (2018 revizyonu) PDF sayfa 7'de CC BY-NC, atıf ve ticari olmayan kullanım ifadeleri ile All rights reserved birlikte yer alıyor. Görsel lisanslarının kitabın sonundaki eklerde belirtildiği anlaşılıyor; lisans sürümü ve kapsamı kesinleştirilmedi. MEB 10 (ISBN 978-975-11-8917-2) ve MEB 11 (ISBN 978-975-11-9921-8) PDF sayfa 2, MEB 12 (ISBN 978-975-11-6767-6) PDF sayfa 3 yayın haklarının MEB'e ait olduğunu ve metin/soru/şekillerin yeniden yayımlanmasına ilişkin kısıtlamayı belirtiyor. MEB 9'un incelenen ilk beş sayfasında lisans bildirimi bulunmadı.
 
@@ -807,9 +807,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** SHA-256 bağlantılı kaynak kullanım manifesti.
 
-**Gerçekleşen:** Yerel PDF dosyalarının SHA-256 değerleri sayfa manifestindeki kaynak kimlikleriyle karşılaştırıldı. data/corpus/processed/source_permissions_v1.json oluşturuldu. Kaynak düzeyinde lisans bildirimi, ilgili PDF sayfası, inceleme durumu ve kullanım kapsamı kaydedildi.
+**Gerçekleşen:** Yerel PDF dosyalarımın SHA-256 değerlerini sayfa manifestindeki kaynak kimlikleriyle karşılaştırdım. data/corpus/processed/source_permissions_v1.json dosyasını oluşturdum. Kaynak düzeyinde lisans bildirimi, ilgili PDF sayfası, inceleme durumu ve kullanım kapsamı kaydedildi.
 
-**Doğrulama:** 10 kaynak; pilot_candidate: 3; noncommercial_review: 2; scope_review: 1; permission_pending: 4. SHA256 VERIFICATION: PASS; PRODUCTION APPROVED: 0; SOURCE MANIFEST: PASS. Yerel depo 1f2c66c commit'ine eşitlendi.
+**Doğrulama:** 10 kaynak; pilot_candidate: 3; noncommercial_review: 2; scope_review: 1; permission_pending: 4. SHA256 VERIFICATION: PASS; PRODUCTION APPROVED: 0; SOURCE MANIFEST: PASS. Yerel depomu 1f2c66c commit'ine eşitledim.
 
 **Sınırlılık:** Manifest hukuki izin belgesi değildir. Üretim onayı verilmedi. Mevcut PDF ve chunk kayıtları korunuyor.
 
@@ -823,7 +823,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** RTX 5050 üzerinde BGE-M3 embedding batch performans pilotu.
 
-**Yöntem:** pilot_candidate durumundaki kaynaklardan PDF sayfası >20 ve kayıtlı token sayısı >=100 olan chunk'lar arasından random.Random(42) ile 128 örnek seçildi. BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181; CUDA FP16; max_seq_length=512; normalize_embeddings=True; çıktı float32. Model yerel önbellekten çevrimdışı yüklendi. Dört örnekle warm-up sonrası aynı 128 metin batch 4/8/16/32 ile işlendi; CUDA senkronizasyonu uygulandı. Model yükleme süresi 3.98 s.
+**Yöntem:** pilot_candidate durumundaki kaynaklardan PDF sayfası >20 ve kayıtlı token sayısı >=100 olan chunk'lar arasından random.Random(42) ile 128 örnek seçtim. BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181; CUDA FP16; max_seq_length=512; normalize_embeddings=True; çıktı float32. Model yerel önbellekten çevrimdışı yüklendi. Dört örnekle warm-up sonrası aynı 128 metin batch 4/8/16/32 ile işlendi; CUDA senkronizasyonu uygulandı. Model yükleme süresi 3.98 s.
 
 | Batch | Süre (s) | Chunk/s | Peak allocated (MiB) | Peak reserved (MiB) | Min cosine vs batch 4 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -832,9 +832,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 | 16 | 1.806 | 70.86 | 1230.66 | 1326.00 | 0.999991 |
 | 32 | 1.962 | 65.25 | 1378.29 | 1542.00 | 0.999988 |
 
-**Doğrulama:** Tüm yapılandırmalarda (128,1024) boyut, sonlu değer ve birim norm toleransı (atol=0.005) kontrolleri başarılı; CUDA OOM gözlenmedi. GPU EMBEDDING BENCHMARK: COMPLETE. Yerel depo 614e898 commit'ine eşitlendi.
+**Doğrulama:** Tüm yapılandırmalarda (128,1024) boyut, sonlu değer ve birim norm toleransı (atol=0.005) kontrolleri başarılı; CUDA OOM gözlenmedi. GPU EMBEDDING BENCHMARK: COMPLETE. Yerel depomu 614e898 commit'ine eşitledim.
 
-**Karar:** Batch 16, ölçülen dört yapılandırma arasında en yüksek throughput değerini verdi; toplu yerel araştırma embedding üretimi için başlangıç yapılandırması olarak seçildi.
+**Karar:** Batch 16, ölçülen dört yapılandırma arasında en yüksek throughput değerini verdi; toplu yerel araştırma embedding üretimim için başlangıç yapılandırması olarak seçtim.
 
 **Sınırlılık:** Her batch bir kez ölçüldü; örneklem 128 chunk ve üç pilot aday kaynağıyla sınırlı. Ölçülen GPU belleği PyTorch allocated/reserved değerleridir, toplam sistem GPU tüketimi değildir. Kosinüs tutarlılığı retrieval doğruluğu değildir. Tüm corpus embedding üretimi, kalıcı indeksleme ve öğrenciye yönelik kullanım henüz yapılmadı. Kaggle deney aktarımı henüz gerçekleştirilmedi.
 
@@ -848,7 +848,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Kalıcı toplu bilimsel embedding üretimi.
 
-**Yöntem:** corpus_embeddings.py yerel ortamda oluşturuldu ve py_compile kontrolünden geçirildi. BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181; RTX 5050 Laptop GPU; FP16 model, batch 16, blok 256, max_seq_length 512, normalize edilmiş float32 çıktı. pilot_candidate durumunda, en az 100 token ve PDF sayfası >=21 koşullarını sağlayan 6793 chunk seçildi. Vektörler NumPy memmap ile geçici dizinde üretildi; her blokta boyut, sonlu değer ve birim norm kontrolleri uygulandı. Çıktılar embeddings_pilot_v1 dizinine taşındı.
+**Yöntem:** corpus_embeddings.py dosyamı yerel ortamda oluşturdum ve py_compile kontrolünden geçirdim. BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181; RTX 5050 Laptop GPU; FP16 model, batch 16, blok 256, max_seq_length 512, normalize edilmiş float32 çıktı. pilot_candidate durumunda, en az 100 token ve PDF sayfası >=21 koşullarını sağlayan 6793 chunk seçildi. Vektörler NumPy memmap ile geçici dizinde üretildi; her blokta boyut, sonlu değer ve birim norm kontrolleri uygulandı. Çıktılar embeddings_pilot_v1 dizinine taşındı.
 
 | Kaynak | Embedding |
 | --- | ---: |
@@ -857,7 +857,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 | Microbiology | 2819 |
 | Toplam | 6793 |
 
-**Ölçümler:** 6793 x 1024 float32 vektör matrisi; 97.829 s; 69.44 chunk/s; peak allocated 1230.66 MiB. Önceki pilot throughput 70.86 chunk/s değerine göre yaklaşık %2.00 düşüş. CORPUS EMBEDDING: PASS. Yerel depo b3a4507 commit'ine fast-forward ile eşitlendi.
+**Ölçümler:** 6793 x 1024 float32 vektör matrisi; 97.829 s; 69.44 chunk/s; peak allocated 1230.66 MiB. Önceki pilot throughput 70.86 chunk/s değerine göre yaklaşık %2.00 düşüş. CORPUS EMBEDDING: PASS. Yerel depomu b3a4507 commit'ine fast-forward ile eşitledim.
 
 **Çıktı SHA-256:**
 - embeddings.npy: 03ca6977002045a821a66dadbf8d3e1a94067955b674a3f19a67626b04072dc8
@@ -875,11 +875,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Kalıcı embedding verilerinin bağımsız bütünlük ve yeniden üretilebilirlik doğrulaması.
 
-**Yöntem:** embeddings.npy ve chunk_ids.json dosyalarının SHA-256 değerleri summary.json ile karşılaştırıldı. NumPy mmap ile vektör matrisi yeniden okundu; şekil, dtype, sonlu değer, birim norm toleransı ve benzersiz chunk kimliği sırası doğrulandı. Kaynak manifesti ve seçim filtreleri üzerinden kayıt sırası yeniden oluşturuldu. Sabit BGE-M3 revizyonu, CUDA FP16 ve batch 16 ile random.Random(42) tarafından seçilen 32 kayıt yeniden encode edildi; eski ve yeni vektörler kosinüs benzerliğiyle karşılaştırıldı.
+**Yöntem:** embeddings.npy ve chunk_ids.json dosyalarının SHA-256 değerlerini summary.json ile karşılaştırdım. NumPy mmap ile vektör matrisi yeniden okundu; şekil, dtype, sonlu değer, birim norm toleransı ve benzersiz chunk kimliği sırası doğrulandı. Kaynak manifesti ve seçim filtreleri üzerinden kayıt sırası yeniden oluşturuldu. Sabit BGE-M3 revizyonu, CUDA FP16 ve batch 16 ile random.Random(42) tarafından seçilen 32 kayıt yeniden encode edildi; eski ve yeni vektörler kosinüs benzerliğiyle karşılaştırıldı.
 
 **Ölçümler:** (6793, 1024) float32; vektör dosyası 26.54 MiB; minimum norm 0.9997560381889343; maksimum norm 1.0004876852035522. Yeniden encoding örneklemi 32; minimum kosinüs 0.9999880790710449; ortalama kosinüs 0.9999986290931702. Önceden tanımlanan minimum kosinüs eşiği 0.999 aşıldı.
 
-**Doğrulama:** FILE HASHES: PASS; CHUNK ID ORDER: PASS; VECTOR NORMALIZATION: PASS; RE-ENCODING: PASS; EMBEDDING INTEGRITY: PASS. Yerel depo a83b4cc commit'ine fast-forward ile eşitlendi.
+**Doğrulama:** FILE HASHES: PASS; CHUNK ID ORDER: PASS; VECTOR NORMALIZATION: PASS; RE-ENCODING: PASS; EMBEDDING INTEGRITY: PASS. Yerel depomu a83b4cc commit'ine fast-forward ile eşitledim.
 
 **Sınırlılık:** Yeniden encoding testi tüm vektörler yerine 32 örnekle sınırlı. Kosinüs tutarlılığı bilimsel retrieval doğruluğu değildir. 6793 vektör üç kaynaklı yerel araştırma pilotuna aittir; üretim onayı, ChromaDB corpus indekslemesi, canlı RAG ve Kaggle aktarımı henüz gerçekleştirilmedi. corpus_embeddings.py uzak depoya henüz aktarılmadı.
 
@@ -891,7 +891,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Ses optimizasyonu deneylerinin bağımsız araştırma Notebook'u olarak hazırlanması.
 
-**Gerçekleşen:** v0.1.0-nlp-baseline etiketindeki speech_endpoint_detector.py, audio_provenance.py, asr_audit_service.py ve voice_v1_service.py incelendi. Endpoint ve PCM provenance algoritmalarının kompakt, aynı davranışı hedefleyen uyarlamaları sentetik PCM16 testleriyle bağımsız İngilizce Jupyter Notebook'unda birleştirildi: GULDIA_Real_Time_Speech_Optimization.ipynb. Önceki NLP-08.8.7.13.3–5 ve NLP-08.8.7.14.2–5 canlı deney ölçümleri tarihsel sonuçlar olarak ayrı bölüme alındı.
+**Gerçekleşen:** v0.1.0-nlp-baseline etiketindeki speech_endpoint_detector.py, audio_provenance.py, asr_audit_service.py ve voice_v1_service.py dosyalarımı inceledim. Endpoint ve PCM provenance algoritmalarının kompakt, aynı davranışı hedefleyen uyarlamaları sentetik PCM16 testleriyle bağımsız İngilizce Jupyter Notebook'unda birleştirildi: GULDIA_Real_Time_Speech_Optimization.ipynb. Önceki NLP-08.8.7.13.3–5 ve NLP-08.8.7.14.2–5 canlı deney ölçümleri tarihsel sonuçlar olarak ayrı bölüme alındı.
 
 **Doğrulama:** Notebook hazırlama ortamında tüm kod hücreleri sırasıyla çalıştırıldı; endpoint 8/8, ledger 8/8, toplam 16/16 sentetik test başarılı. nbformat doğrulaması başarılı. Notebook boyutu 16889 bayt. Ham ses veya öğrenci verisi içermiyor.
 
@@ -907,7 +907,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Doğrulanmış corpus embedding kaynak kodunun GitHub aktarımı.
 
-**Gerçekleşen:** Yerel depo 07c6ac3 commit'ine fast-forward ile eşitlendi. corpus_embeddings.py sözdizimi ve Git diff kontrolleri sonrasında tek dosyalık commit e29f428 ile main dalına aktarıldı. Push çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+**Gerçekleşen:** Yerel depomu 07c6ac3 commit'ine fast-forward ile eşitledim. corpus_embeddings.py sözdizimi ve Git diff kontrolleri sonrasında tek dosyalık commit e29f428 ile main dalına aktarıldı. Push çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
 
 **Doğrulama:** Uzak main dalındaki corpus_embeddings.py yeniden okundu; 179 satır. LOG-044 ve LOG-045'teki 6793 vektörlük deneyin üretim ve bütünlük sonuçları korunuyor.
 
@@ -923,7 +923,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Gerçek bilimsel corpus embeddinglerinin kalıcı ChromaDB araştırma indeksine aktarılması.
 
-**Yöntem:** corpus_index.py ile mevcut embeddings_pilot_v1 matrisi yeniden encode edilmeden kullanıldı. biology_research_v1 koleksiyonu, harici embeddingler, cosine HNSW yapılandırması ve 256 kayıtlık bloklarla oluşturuldu. Kaynak, PDF sayfası, kaynak kimliği, chunk kimliği, karakter offsetleri ve lisans metadata bilgileri bilimsel metinlerle ilişkilendirildi.
+**Yöntem:** corpus_index.py ile mevcut embeddings_pilot_v1 matrisimi yeniden encode etmeden kullandım. biology_research_v1 koleksiyonu, harici embeddingler, cosine HNSW yapılandırması ve 256 kayıtlık bloklarla oluşturuldu. Kaynak, PDF sayfası, kaynak kimliği, chunk kimliği, karakter offsetleri ve lisans metadata bilgileri bilimsel metinlerle ilişkilendirildi.
 
 **Terminal ölçümleri:** 6793 kayıt; embedding boyutu 1024; indeksleme süresi 20.851 s; throughput 325.79 kayıt/s; veritabanı boyutu 115.2 MiB. DATABASE WRITE: PASS.
 
@@ -939,9 +939,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** ChromaDB kalıcılık ve gerçek bilimsel corpus üzerinde Türkçe semantik retrieval ön testi.
 
-**Yöntem:** Bağımsız Python sürecinde biology_research_v1 koleksiyonu yeniden açıldı. 6793 kayıt, özgün chunk metinleri, source_id, page_id, PDF sayfa numarası, karakter offsetleri ve kayıtlı embedding matrisiyle karşılaştırıldı (vektör atol=1e-6, rtol=0). Sabit yerel BGE-M3 CUDA FP16 modeliyle altı Türkçe biyoloji sorgusu için top-3 retrieval yapıldı.
+**Yöntem:** Bağımsız Python sürecinde biology_research_v1 koleksiyonumu yeniden açtım. 6793 kayıt, özgün chunk metinleri, source_id, page_id, PDF sayfa numarası, karakter offsetleri ve kayıtlı embedding matrisiyle karşılaştırıldı (vektör atol=1e-6, rtol=0). Sabit yerel BGE-M3 CUDA FP16 modeliyle altı Türkçe biyoloji sorgusu için top-3 retrieval yapıldı.
 
-**Doğrulama:** DATABASE REOPEN: PASS; RECORD COUNT: PASS; VERIFIED RECORDS: 6793; METADATA: PASS; DOCUMENT MATCH: PASS; VECTOR MATCH: PASS; DATABASE INTEGRITY: PASS. Tüm kayıtların kontrol süresi 1.733 s. Yerel depo c48694a commit'ine fast-forward ile eşitlendi.
+**Doğrulama:** DATABASE REOPEN: PASS; RECORD COUNT: PASS; VERIFIED RECORDS: 6793; METADATA: PASS; DOCUMENT MATCH: PASS; VECTOR MATCH: PASS; DATABASE INTEGRITY: PASS. Tüm kayıtların kontrol süresi 1.733 s. Yerel depomu c48694a commit'ine fast-forward ile eşitledim.
 
 | Sorgu | İlk sıra kaynak / PDF sayfası | Cosine similarity | Sorgu süresi (ms) |
 | --- | --- | ---: | ---: |
@@ -968,7 +968,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Doğrulanmış ChromaDB indeksleme modülünün sürüm kontrolüne alınması.
 
-**Gerçekleşen:** Yerel depo d63f4b2 commit'ine fast-forward ile eşitlendi. corpus_index.py sözdizimi ve Git diff kontrollerinin ardından cb9bb28 commit'i ile main dalına aktarıldı. Terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+**Gerçekleşen:** Yerel depomu d63f4b2 commit'ine fast-forward ile eşitledim. corpus_index.py sözdizimi ve Git diff kontrollerinin ardından cb9bb28 commit'i ile main dalına aktarıldı. Terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
 
 **Doğrulama:** Uzak main dalında corpus_index.py yeniden okundu; 141 satır. LOG-048 ve LOG-049 kapsamındaki 6793 kayıtlık indeksleme ve bağımsız kalıcılık/bütünlük deneyleri korunuyor.
 
@@ -984,7 +984,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Exact cosine ve ChromaDB HNSW retrieval karşılaştırması.
 
-**Yöntem:** 6793 x 1024 kayıtlı float32 embedding matrisi yeniden normalize edildi; sabit BGE-M3 CUDA FP16 ile altı Türkçe sorgu batch olarak encode edildi. NumPy tam kosinüs sıralaması ve ChromaDB top-10 araması karşılaştırıldı. OPENBLAS_NUM_THREADS=4. Yerel depo 848d090 commit'ine eşitlendi.
+**Yöntem:** 6793 x 1024 kayıtlı float32 embedding matrisimi yeniden normalize ettim; sabit BGE-M3 CUDA FP16 ile altı Türkçe sorgu batch olarak encode edildi. NumPy tam kosinüs sıralaması ve ChromaDB top-10 araması karşılaştırıldı. OPENBLAS_NUM_THREADS=4. Yerel depomu 848d090 commit'ine eşitledim.
 
 | Sorgu | HNSW Recall@10 (exact referans) | Top1 eşleşme | Exact (ms) | HNSW (ms) |
 | --- | ---: | --- | ---: | ---: |
@@ -999,7 +999,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Tam metin incelemesi:** Mitokondri ilk sonucu Biology 2e PDF 644 (0.5978) evrimsel bağlamla birlikte ATP üretimi ve diğer metabolik işlevleri de içeriyor; ikinci sonuç PDF 129 (0.5909) temel işlevi daha doğrudan açıklıyor. DNA replikasyonu ilk sonucu Microbiology PDF 465 (0.6388) bağlantı/sorular yanında rolling-circle mekanizmasını içeriyor; ikinci sonuç Biology 2e PDF 414 (0.6325) mekanizmayı, sekizinci sonuç aynı PDF sayfası (0.6007) genel tanımı açıklıyor. LOG-049 önizleme değerlendirmesi tam metinle güncellendi. Bu iki sorgudaki Top1 sıralama farkının nedeni HNSW yaklaşımı değildir.
 
-**Karar:** Mevcut küçük corpus için exact cosine temel deney referansı olarak kullanılacak; ChromaDB kalıcı indeks korunacak. Sorgu amacı ve kanıt uygunluğu için düşük maliyetli ikinci aşama sıralama deneyi tasarlanacak. Önceki iki sorgu geliştirme örneği olarak ayrılacak; bağımsız test verisi olmadan genelleme iddiası yapılmayacak.
+**Karar:** Mevcut küçük corpus için exact cosine yöntemini temel deney referansım olarak kullanacağım; ChromaDB kalıcı indeksimi koruyacağım. Sorgu amacı ve kanıt uygunluğu için düşük maliyetli ikinci aşama sıralama deneyi tasarlanacak. Önceki iki sorgu geliştirme örneği olarak ayrılacak; bağımsız test verisi olmadan genelleme iddiası yapılmayacak.
 
 **Sınırlılık:** Altı sorgu, tek ölçüm, formal uzman relevance etiketleri yok. HNSW Recall@10 bilimsel retrieval recall değildir. Gecikme farkı daha büyük corpus veya tekrarlı ölçümlerde doğrulanmadı. Canlı RAG ve diğer kaynaklar bekliyor.
 
@@ -1011,7 +1011,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Passage-level semantik reranking pilotu.
 
-**Yöntem:** Sabit BGE-M3 CUDA FP16 model ve mevcut 6793 vektörle altı geliştirme sorgusu için exact cosine top-20 chunk seçildi. Regex ile bir/iki cümlelik, en az 12 kelimeli alt metin adayları üretildi; batch 16 ile yeniden encode edildi. Sıralama skoru = 0.5 * chunk cosine + 0.5 * maksimum passage cosine. Yerel depo 91d631a commit'ine eşitlendi.
+**Yöntem:** Sabit BGE-M3 CUDA FP16 model ve mevcut 6793 vektörle altı geliştirme sorgusu için exact cosine top-20 chunk seçtim. Regex ile bir/iki cümlelik, en az 12 kelimeli alt metin adayları üretildi; batch 16 ile yeniden encode edildi. Sıralama skoru = 0.5 * chunk cosine + 0.5 * maksimum passage cosine. Yerel depomu 91d631a commit'ine eşitledim.
 
 | Sorgu | Passage sayısı | Yeni Top1'in eski sırası | Search+rerank (ms) |
 | --- | ---: | ---: | ---: |
@@ -1026,7 +1026,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Nitel değerlendirme:** Mitokondri için Biology 2e PDF 129 birinci sıraya çıktı ancak seçilen alt metin yapı odaklı ve kesik cümle içeriyor; ATP işlevi üçüncü sıradaki pasajda. DNA için Biology 2e PDF 414 mekanizma açıklaması birinci sıraya çıktı, fakat PDF 479 üçüncü sıra kanıtı DNA eşlenmesini mitozla yanlış ilişkilendiren ifade içeriyor. Fotosentezde seçilen ilk pasaj gerçekleşme mekanizmasından çok konuma odaklanıyor. Bakteri ve ekosistem ilk kanıtları ilgili; mayoz ilk kanıtı genetik çeşitlilik açıklıyor. Tam metin ve bilimsel kanıt uygunluğu ayrı değerlendirilmelidir.
 
-**Karar:** Bu online passage reranking yapılandırması canlı sesli sisteme alınmayacak. 354–439 adayın yeniden embedding maliyeti yüksek; max cosine ile 0.5/0.5 birleşimi güvenilir kanıt doğrulaması sağlamıyor. Sonuçlar negatif/karışık pilot olarak korunacak. Mevcut chunk embeddingleri ve ChromaDB değiştirilmeyecek. Sonraki düşük maliyetli deney, Türkçe sorgu ve elle hazırlanmış İngilizce eşdeğer sorguların mevcut vektörlerle karşılaştırılmasıdır; otomatik çeviri veya bağımsız test başarısı olarak sunulmayacak.
+**Karar:** Bu online passage reranking yapılandırmasını canlı sesli sistemime almayacağım. 354–439 adayın yeniden embedding maliyeti yüksek; max cosine ile 0.5/0.5 birleşimi güvenilir kanıt doğrulaması sağlamıyor. Sonuçlar negatif/karışık pilot olarak korunacak. Mevcut chunk embeddingleri ve ChromaDB değiştirilmeyecek. Sonraki düşük maliyetli deney, Türkçe sorgu ve elle hazırlanmış İngilizce eşdeğer sorguların mevcut vektörlerle karşılaştırılmasıdır; otomatik çeviri veya bağımsız test başarısı olarak sunulmayacak.
 
 **Sınırlılık:** Altı geliştirme sorgusu, tek ölçüm, formal uzman etiketleri yok; ağırlıklar optimize edilmedi. Passage offsetleri korunmadığı ve cümleler kesilebildiği için kanıt üretiminde kullanıma uygun değil. Yeni model, ücretli API veya corpus yeniden embedding işlemi yapılmadı.
 
@@ -1038,7 +1038,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Türkçe, İngilizce ve çift dilli exact cosine retrieval karşılaştırması.
 
-**Yöntem:** Altı geliştirme sorgusunun İngilizce eşdeğerleri elle hazırlandı. Sabit yerel BGE-M3 CUDA FP16 ile Türkçe ve İngilizce sorgular birlikte encode edildi; 6793 kayıtlı vektör üzerinde tek dil ve 0.5/0.5 cosine birleşimi karşılaştırıldı. Warm-up sonrası top-3 sonuç ve metadata okuması dahil süreler ölçüldü. Yerel depo 6497ebc commit'ine eşitlendi.
+**Yöntem:** Altı geliştirme sorgusunun İngilizce eşdeğerlerini elle hazırladım. Sabit yerel BGE-M3 CUDA FP16 ile Türkçe ve İngilizce sorgular birlikte encode edildi; 6793 kayıtlı vektör üzerinde tek dil ve 0.5/0.5 cosine birleşimi karşılaştırıldı. Warm-up sonrası top-3 sonuç ve metadata okuması dahil süreler ölçüldü. Yerel depomu 6497ebc commit'ine eşitledim.
 
 | Sorgu | TR Top1 PDF sayfası | EN Top1 PDF sayfası | Birleşik Top1 PDF sayfası | Süre (ms) |
 | --- | ---: | ---: | ---: | ---: |
@@ -1053,7 +1053,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Nitel değerlendirme:** İngilizce mitokondri sorgusu Biology 2e PDF 129'u birinci sıraya getirdi; eşit ağırlıklı birleşim PDF 644'ü korudu. DNA replikasyonunda üç yöntem de Microbiology PDF 465'i ilk sırada tuttu. Bakteride birleşim PDF 370'i öne çıkardı. Mayozda İngilizce yöntem evrim odaklı PDF 328'i öne çıkardı; Türkçe ve birleşik yöntem PDF 334'ü korudu. Çift dilli birleşim genel bilimsel doğruluk artışı olarak doğrulanmadı.
 
-**Karar:** Yeni model veya çevrimiçi çeviri eklenmeyecek; mevcut Türkçe retrieval baseline korunacak. Kütüphane kapsamı genişletilecek. Mevcut 6793 embedding ve doğrulanmış ChromaDB değiştirilmeden, diğer chunk'ların yerel arşiv amaçlı embedding işlemi ayrı çıktı olarak yürütülecek. Kaynak manifesti durumları değiştirilmeyecek; bekleyen kaynaklar otomatik olarak öğrenci erişimine açılmayacak.
+**Karar:** Yeni model veya çevrimiçi çeviri eklemeyeceğim; mevcut Türkçe retrieval baseline'ımı koruyacağım. Kütüphane kapsamı genişletilecek. Mevcut 6793 embedding ve doğrulanmış ChromaDB değiştirilmeden, diğer chunk'ların yerel arşiv amaçlı embedding işlemi ayrı çıktı olarak yürütülecek. Kaynak manifesti durumları değiştirilmeyecek; bekleyen kaynaklar otomatik olarak öğrenci erişimine açılmayacak.
 
 **Sınırlılık:** Altı geliştirme sorgusu, elle çeviri, tek ölçüm, bağımsız relevance etiketleri yok. Canlı RAG, genişletilmiş embedding arşivi ve kaynak uygunluğu onayları henüz tamamlanmadı.
 
@@ -1065,7 +1065,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Kalan 12098 bilimsel chunk için yerel embedding arşivinin oluşturulması.
 
-**Yöntem:** corpus_embeddings_remaining.py ayrı çıktı dizininde çalıştırıldı. Önceki 6793 kayıt kimliği dışlanarak 18891 benzersiz chunk'ın kalan 12098 kaydı seçildi. Aynı BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181, CUDA FP16, batch 16, block 256, max_seq_length 512, normalize float32 kullanıldı. Önceki embeddingler ve ChromaDB değiştirilmedi. Yerel depo b43cdcd commit'ine fast-forward ile eşitlendi.
+**Yöntem:** corpus_embeddings_remaining.py dosyamı ayrı çıktı dizininde çalıştırdım. Önceki 6793 kayıt kimliği dışlanarak 18891 benzersiz chunk'ın kalan 12098 kaydı seçildi. Aynı BAAI/bge-m3 revision 5617a9f61b028005a4858fdac845db406aefb181, CUDA FP16, batch 16, block 256, max_seq_length 512, normalize float32 kullanıldı. Önceki embeddingler ve ChromaDB değiştirilmedi. Yerel depomu b43cdcd commit'ine fast-forward ile eşitledim.
 
 | Kaynak | Yeni embedding | Toplam embedding |
 | --- | ---: | ---: |
@@ -1097,7 +1097,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Tam bilimsel corpus embedding arşivinin bağımsız bütünlük ve örnek yeniden üretilebilirlik doğrulaması.
 
-**Yöntem:** embeddings_pilot_v1 ve embeddings_remaining_v1 arşivleri bağımsız Python sürecinde yeniden okundu. SHA-256, float32 matris şekilleri, sonlu değerler, L2 normları, benzersiz ID kapsamı, model/revision eşleşmesi ve kaynak manifesti/chunks.jsonl hash değerleri kontrol edildi. Her kitaptan sabit random.Random(42) ile dört chunk seçildi; 40 örnek aynı yerel BGE-M3 CUDA FP16 modelinde batch 16 ile yeniden encode edildi. Yerel depo 93fe86d commit'ine fast-forward ile eşitlendi.
+**Yöntem:** embeddings_pilot_v1 ve embeddings_remaining_v1 arşivlerimi bağımsız Python sürecinde yeniden okudum. SHA-256, float32 matris şekilleri, sonlu değerler, L2 normları, benzersiz ID kapsamı, model/revision eşleşmesi ve kaynak manifesti/chunks.jsonl hash değerleri kontrol edildi. Her kitaptan sabit random.Random(42) ile dört chunk seçildi; 40 örnek aynı yerel BGE-M3 CUDA FP16 modelinde batch 16 ile yeniden encode edildi. Yerel depomu 93fe86d commit'ine fast-forward ile eşitledim.
 
 | Arşiv | Şekil | Min norm | Max norm |
 | --- | --- | ---: | ---: |
@@ -1118,7 +1118,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Tam corpus embedding üretim modülünün sürüm kontrolüne alınması.
 
-**Gerçekleşen:** Yerel depo 42bc055 commit'ine fast-forward ile eşitlendi. corpus_embeddings_remaining.py sözdizimi ve Git diff kontrollerinin ardından c1625b5 commit'i ile main dalına push edildi.
+**Gerçekleşen:** Yerel depomu 42bc055 commit'ine fast-forward ile eşitledim. corpus_embeddings_remaining.py sözdizimi ve Git diff kontrollerinin ardından c1625b5 commit'i ile main dalına push edildi.
 
 **Doğrulama:** Uzak main dalındaki corpus_embeddings_remaining.py yeniden okundu; 187 satır. LOG-054 ve LOG-055 kapsamındaki 12098 ek embedding ve toplam 18891 kayıtlık arşiv doğrulaması korunuyor.
 
@@ -1134,7 +1134,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Tam bilimsel corpus için kalıcı ChromaDB araştırma indeksinin oluşturulması.
 
-**Yöntem:** corpus_index_full.py ile doğrulanmış embeddings_pilot_v1 (6793) ve embeddings_remaining_v1 (12098) arşivleri yeniden encoding yapılmadan kullanıldı. SHA-256 ve benzersiz ID kapsamı kontrol edildi. Ayrı data/corpus/indexes/chroma_biology_full_v1 dizininde biology_full_research_v1 koleksiyonu, cosine HNSW ve 256 kayıtlık bloklarla oluşturuldu. Kaynak, sayfa, karakter/token offsetleri, kalite, kaynak statüsü, lisans ve embedding arşivi metadata olarak korundu. Tüm kayıtlarda student_access=false. Mevcut pilot korunarak yerel depo 7076e0f commit'ine eşitlendi.
+**Yöntem:** corpus_index_full.py ile doğrulanmış embeddings_pilot_v1 (6793) ve embeddings_remaining_v1 (12098) arşivlerimi yeniden encoding yapmadan kullandım. SHA-256 ve benzersiz ID kapsamı kontrol edildi. Ayrı data/corpus/indexes/chroma_biology_full_v1 dizininde biology_full_research_v1 koleksiyonu, cosine HNSW ve 256 kayıtlık bloklarla oluşturuldu. Kaynak, sayfa, karakter/token offsetleri, kalite, kaynak statüsü, lisans ve embedding arşivi metadata olarak korundu. Tüm kayıtlarda student_access=false. Mevcut pilot korunarak yerel depo 7076e0f commit'ine eşitlendi.
 
 **Ölçümler:** INPUT INTEGRITY: PASS; TOTAL UNIQUE RECORDS: 18891; 10 kaynak; boyut 1024; indeksleme 39.761 s; throughput 475.11 kayıt/s; veritabanı boyutu yazım sırasında 312.06 MiB. FULL DATABASE WRITE: PASS. Pilot yazımında 325.79 kayıt/s ölçülmüştü; iki tekil deneyin throughput farkı yaklaşık %45.8, kontrollü performans genellemesi değildir.
 
@@ -1154,7 +1154,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Tam ChromaDB bilimsel araştırma veritabanının bağımsız kalıcılık ve bütünlük doğrulaması.
 
-**Yöntem:** Ayrı Python sürecinde biology_full_research_v1 koleksiyonu yeniden açıldı. İki embedding arşivinin SHA-256 değerleri ve corpus manifesti kontrol edildi. 256 kayıtlık bloklarla 18891 kaydın özgün metin, kaynak/sayfa kimlikleri, karakter/token offsetleri, kalite, kaynak statüsü, lisans, embedding arşivi ve vektör eşleşmeleri doğrulandı. Vektör karşılaştırmasında atol=1e-6, rtol=0 kullanıldı. Yerel depo 8163e9e commit'ine fast-forward ile eşitlendi.
+**Yöntem:** Ayrı Python sürecinde biology_full_research_v1 koleksiyonumu yeniden açtım. İki embedding arşivinin SHA-256 değerleri ve corpus manifesti kontrol edildi. 256 kayıtlık bloklarla 18891 kaydın özgün metin, kaynak/sayfa kimlikleri, karakter/token offsetleri, kalite, kaynak statüsü, lisans, embedding arşivi ve vektör eşleşmeleri doğrulandı. Vektör karşılaştırmasında atol=1e-6, rtol=0 kullanıldı. Yerel depomu 8163e9e commit'ine fast-forward ile eşitledim.
 
 **Sonuçlar:** DATABASE REOPEN: PASS; RECORD COUNT: PASS; MANIFEST HASHES: PASS. Pilot 6793/6793, remaining 12098/12098; toplam 18891/18891 kayıt ve 10 kitap doğrulandı. Eksik ID=0, mükerrer ID=0. Metadata, document ve vector match=true. Maksimum mutlak vektör hatası 2.9802322387695312e-08; doğrulama süresi 10.262 s. FULL DATABASE INTEGRITY: PASS. validation_summary.json oluşturuldu ve INDEX_INCOMPLETE kaldırıldı.
 
@@ -1172,7 +1172,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Tam bilimsel corpus indeksleme modülünün GitHub aktarımı.
 
-**Gerçekleşen:** Yerel depo 0f8a1a7 commit'ine fast-forward ile eşitlendi. corpus_index_full.py sözdizimi ve Git diff kontrollerinin ardından 0a80427 commit'i ile main dalına aktarıldı. Terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
+**Gerçekleşen:** Yerel depomu 0f8a1a7 commit'ine fast-forward ile eşitledim. corpus_index_full.py sözdizimi ve Git diff kontrollerinin ardından 0a80427 commit'i ile main dalına aktarıldı. Terminal çıktısında HEAD ve origin/main aynı commit üzerinde görüldü.
 
 **Doğrulama:** Uzak main dalındaki corpus_index_full.py yeniden okundu; 208 satır. LOG-057 ve LOG-058 kapsamındaki 18891 kayıtlık tam indeksleme ve bağımsız bütünlük doğrulaması korunuyor.
 
@@ -1188,7 +1188,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Bağımsız yerel bilimsel RAG servis prototipi.
 
-**Gerçekleşen:** Yerel durum kontrolünde 0c49462 commit'ine fast-forward gerçekleşti, git status --short çıktısı boş ve RAG SERVICE: NOT CREATED sonucu alındı. Mevcut knowledge_retrieval.py, scientific_retrieval.py, live_pedagogy.py, guldia_biology.py ve ASR servis arayüzü incelendi. rag_service.py (236 satır) doğrudan uzak depoya a7f14d1416ac6cf5ebe054a71dd01b6157597281e463854dc72ac9133f060287 commit'i ile prototip olarak eklendi; tekrar okunarak içerik eşleşmesi doğrulandı.
+**Gerçekleşen:** Yerel durum kontrolümde 0c49462 commit'ine fast-forward gerçekleştiğini, git status --short çıktısının boş olduğunu ve RAG SERVICE: NOT CREATED sonucunu gördüm. Mevcut knowledge_retrieval.py, scientific_retrieval.py, live_pedagogy.py, guldia_biology.py ve ASR servis arayüzü incelendi. rag_service.py (236 satır) doğrudan uzak depoya a7f14d1416ac6cf5ebe054a71dd01b6157597281e463854dc72ac9133f060287 commit'i ile prototip olarak eklendi; tekrar okunarak içerik eşleşmesi doğrulandı.
 
 **Tasarım:** Ayrı .venv-rag sürecinde bir defa BGE-M3 model yüklemesi; doğrulanmış tam ChromaDB'den yalnızca 6793 pilot ID için exact cosine top-5 retrieval. Manifest hash, arşiv hash, koleksiyon ve kaynak statüsü kontrolleri; kaynak/sayfa/chunk/karakter offsetleri; localhost 7867, HTTP health/retrieve, istek boyutu ve biçim sınırları. --self-test geçici portta üç sorgu ve üç geçersiz istek kontrolü yapacak. Öğrenci erişimi ve kanıt doğrulanmışlığı false; mevcut canlı kod değiştirilmedi.
 
@@ -1202,7 +1202,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.12.1 — Yerel servis doğrulaması.
 
-**Gerçekleşen:** Yerel depo f73a964 commit'ine fast-forward ile eşitlendi; 236 satırlık rag_service.py indirildi. py_compile ve --self-test tamamlandı. BGE-M3 modeli 391/391 ağırlık yüklemesiyle aynı süreçte üç HTTP retrieval isteğine hizmet verdi.
+**Gerçekleşen:** Yerel depomu f73a964 commit'ine fast-forward ile eşitledim; 236 satırlık rag_service.py dosyasını indirdim. py_compile ve --self-test kontrollerini tamamladım. BGE-M3 modeli 391/391 ağırlık yüklemesiyle aynı süreçte üç HTTP retrieval isteğine hizmet verdi.
 
 **Ölçümler:** Başlangıç 11093.77 ms. Mitokondri 48.29 ms (Top1 Biology 2e PDF 644, 0.597821); DNA replikasyonu 48.50 ms (Microbiology PDF 465, 0.638842); fotosentez 45.95 ms (Biology 2e PDF 241, 0.744926). Ortalama 47.58 ms; medyan 48.29 ms. Her sorgu beş aday döndürdü. Süreler servis içi retrieval ölçümleridir; HTTP taşıma, cevap üretimi ve seslendirme dahil değildir.
 
@@ -1220,7 +1220,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Eşzamanlı model çalıştırma öncesi donanım ve servis durumunun ölçülmesi.
 
-**Ölçüm:** 23:42:20 yerel saat. NVIDIA RTX 5050, 8151 MiB toplam GPU belleği, 0 MiB kullanım, GPU utilization %0, sıcaklık 51 C, güç 8 W / 24 W; NVIDIA-SMI 610.51, KMD 610.71, CUDA UMD 13.3. WSL RAM 7.6 GiB toplam, 568 MiB kullanılan, 7.0 GiB available; swap 2.0 GiB toplam, 0 B kullanım. 7863/7865/7866/7867 portlarında dinleyen servis görülmedi. git status --short boş.
+**Ölçüm:** 23:42:20 yerel saat itibarıyla aldığım ölçümler: NVIDIA RTX 5050, 8151 MiB toplam GPU belleği, 0 MiB kullanım, GPU utilization %0, sıcaklık 51 C, güç 8 W / 24 W; NVIDIA-SMI 610.51, KMD 610.71, CUDA UMD 13.3. WSL RAM 7.6 GiB toplam, 568 MiB kullanılan, 7.0 GiB available; swap 2.0 GiB toplam, 0 B kullanım. 7863/7865/7866/7867 portlarında dinleyen servis görülmedi. git status --short boş.
 
 **Karar:** Mevcut ses ve RAG süreçlerinin kaynak ihtiyacı kademeli ölçülecek; önce RAG servisi sürekli modda başlatılıp sağlık ve GPU/RAM ölçümleri alınacak. Mevcut uygulama veya embeddingler değiştirilmeyecek.
 
@@ -1234,11 +1234,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Sürekli RAG servisinin ilk erişim kontrolü.
 
-**Ölçüm:** 23:44:11 yerel saat. /health sorgusu boş çıktı verdi. GPU 0/8151 MiB, utilization %0, 52 C, 9 W/24 W; GPU süreci görünmedi. WSL RAM 7.6 GiB toplam, 1.2 GiB kullanılan, 6.3 GiB available; swap 0 B.
+**Ölçüm:** 23:44:11 yerel saat. /health sorgumda boş çıktı aldım. GPU 0/8151 MiB, utilization %0, 52 C, 9 W/24 W; GPU süreci görünmedi. WSL RAM 7.6 GiB toplam, 1.2 GiB kullanılan, 6.3 GiB available; swap 0 B.
 
 **Sınırlılık:** Başlatma terminalinin çıktısı paylaşılmadı. curl -s bağlantı hata mesajlarını gizlediği için servis erişiminin sağlanamamasının nedeni belirlenmedi. Önceki başarılı bağımsız self-test sonucu geçerliliğini koruyor; sürekli servis modu henüz doğrulanmadı.
 
-**Sonraki adım:** 7867 portu, rag_service.py süreç durumu ve hata mesajlarını gösteren health isteği ile tanı yapmak; gerekirse başlangıç terminalindeki hata çıktısını incelemek. Mevcut kod ve veri arşivleri değiştirilmeyecek.
+**Sonraki adım:** 7867 portu, rag_service.py süreç durumu ve hata mesajlarını gösteren health isteği ile tanı yapmak; gerekirse başlangıç terminalindeki hata çıktısını incelemek. Mevcut kodumu ve veri arşivlerimi değiştirmeyeceğim.
 
 **Durum:** İlk erişim kontrolü sonuçsuz; tanı bekliyor.
 
@@ -1248,7 +1248,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Sürekli RAG servisinin sağlık ve donanım doğrulaması.
 
-**Sonuç:** /health yanıtı status=ready, database_records=18891, searchable_records=6793, student_access=false. 23:45:12 yerel saat ölçümünde GPU 1254/8151 MiB (%15.38), kalan 6897 MiB, utilization %0, sıcaklık 48 C, güç 6 W/24 W; GPU Python PID 3234. WSL RAM toplam 7.6 GiB, kullanılan 2.9 GiB, available 4.7 GiB; swap 0 B. LOG-063'teki ilk boş sağlık yanıtı sonrasında servis erişimi doğrulandı; önceki boş yanıtın nedeni kesinleştirilmedi.
+**Sonuç:** /health sorgumun yanıtı status=ready, database_records=18891, searchable_records=6793, student_access=false. 23:45:12 yerel saat ölçümünde GPU 1254/8151 MiB (%15.38), kalan 6897 MiB, utilization %0, sıcaklık 48 C, güç 6 W/24 W; GPU Python PID 3234. WSL RAM toplam 7.6 GiB, kullanılan 2.9 GiB, available 4.7 GiB; swap 0 B. LOG-063'teki ilk boş sağlık yanıtı sonrasında servis erişimi doğrulandı; önceki boş yanıtın nedeni kesinleştirilmedi.
 
 **Karar:** Mevcut RAG servisi açık tutularak ses tanıma servisinin mevcut başlatma yapılandırması ve ortamı doğrulanacak; eşzamanlı GPU/RAM tüketimi ölçülecek. Model küçültme kararı gerçek kaynak ölçümüne bağlı.
 
@@ -1262,9 +1262,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** ASR Python ortamı ön kontrolü.
 
-**Gerçekleşen:** Yerel depo 43e72cc commit'ine fast-forward ile eşitlendi. Paylaşılan ortam taraması yalnızca /home/user/guldia_nlp/.venv-rag/bin/python için ASR: False sonucu gösterdi. faster_whisper, av ve numpy bağımlılıklarının birlikte bulunması bu ortamda doğrulanmadı.
+**Gerçekleşen:** Yerel depomu 43e72cc commit'ine fast-forward ile eşitledim. Paylaşılan ortam taraması yalnızca /home/user/guldia_nlp/.venv-rag/bin/python için ASR: False sonucu gösterdi. faster_whisper, av ve numpy bağımlılıklarının birlikte bulunması bu ortamda doğrulanmadı.
 
-**Karar:** RAG ortamına yeni ASR bağımlılıkları kurulmayacak. Daha önce kullanılan ses ortamları proje dizini dışında veya farklı adla bulunabileceğinden, mevcut sanal ortamlar ve ASR başlatma betikleri salt okunur taramayla belirlenecek.
+**Karar:** RAG ortamıma yeni ASR bağımlılıkları kurmayacağım. Daha önce kullanılan ses ortamları proje dizini dışında veya farklı adla bulunabileceğinden, mevcut sanal ortamlar ve ASR başlatma betikleri salt okunur taramayla belirlenecek.
 
 **Sınırlılık:** Paylaşılan çıktı hangi bağımlılığın eksik olduğunu veya diğer ortamların bulunmadığını kesinleştirmiyor. ASR başlatılmadı; eşzamanlı bellek ölçümü bekliyor.
 
@@ -1276,9 +1276,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Mevcut ses çalışma ortamlarının ve başlatma yapılandırmasının tespiti.
 
-**Gerçekleşen:** Yerel depo b39c31a commit'ine eşitlendi. Ortam taramasında zahoor-microscopy-ai altında .venv, .venv-vc ve .venv-tts; guldia_nlp altında .venv-rag; EMDS-6 projesinde ayrı .venv bulundu. guldia_nlp içinde start_biology.sh ve start_nlp.sh mevcut. Uzak depodaki iki başlatma betiği doğrudan incelendi: ASR için zahoor-microscopy-ai/.venv/bin/python, CUDA kütüphane yolları için .venv-vc/lib, ses dönüşümü için .venv-tts/bin/python ve ana uygulama için .venv/bin/python kullanılıyor. start_biology.sh mevcut biyoloji uygulamasını başlatıyor.
+**Gerçekleşen:** Yerel depomu b39c31a commit'ine eşitledim. Ortam taramasında zahoor-microscopy-ai altında .venv, .venv-vc ve .venv-tts; guldia_nlp altında .venv-rag; EMDS-6 projesinde ayrı .venv bulundu. guldia_nlp içinde start_biology.sh ve start_nlp.sh mevcut. Uzak depodaki iki başlatma betiği doğrudan incelendi: ASR için zahoor-microscopy-ai/.venv/bin/python, CUDA kütüphane yolları için .venv-vc/lib, ses dönüşümü için .venv-tts/bin/python ve ana uygulama için .venv/bin/python kullanılıyor. start_biology.sh mevcut biyoloji uygulamasını başlatıyor.
 
-**Karar:** Mevcut ASR başlatma yapılandırması yeniden kullanılacak. RAG açıkken yalnızca ASR servisi başlatılarak kaynak kullanımı ölçülecek; yeni bağımlılık kurulmayacak, mevcut başlatma betikleri değiştirilmeyecek.
+**Karar:** Mevcut ASR başlatma yapılandırmamı yeniden kullanacağım. RAG açıkken yalnızca ASR servisi başlatılarak kaynak kullanımı ölçülecek; yeni bağımlılık kurulmayacak, mevcut başlatma betikleri değiştirilmeyecek.
 
 **Sınırlılık:** Ortam yolları ve uzak başlatma kodu doğrulandı; eşzamanlı model yükleme ve inference henüz test edilmedi.
 
@@ -1290,9 +1290,9 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** RAG ve Faster-Whisper ASR servislerinin eşzamanlı model yükleme doğrulaması.
 
-**Ölçüm:** 23:50:06 yerel saat. RAG 127.0.0.1:7867 PID 3234 ve ASR 127.0.0.1:7866 PID 3812 LISTEN durumunda. GPU 1913/8151 MiB (%23.47), kalan 6238 MiB, utilization %0, 51 C, 6 W/24 W. LOG-064 RAG-only ölçümüne göre toplam GPU bellek artışı 659 MiB; bu fark doğrudan süreç başına bellek ölçümü değildir. WSL RAM 7.6 GiB toplam, 3.1 GiB kullanılan, 4.5 GiB available; swap 0 B.
+**Ölçüm:** 23:50:06 yerel saat itibarıyla aldığım ölçümler: RAG 127.0.0.1:7867 PID 3234 ve ASR 127.0.0.1:7866 PID 3812 LISTEN durumunda. GPU 1913/8151 MiB (%23.47), kalan 6238 MiB, utilization %0, 51 C, 6 W/24 W. LOG-064 RAG-only ölçümüne göre toplam GPU bellek artışı 659 MiB; bu fark doğrudan süreç başına bellek ölçümü değildir. WSL RAM 7.6 GiB toplam, 3.1 GiB kullanılan, 4.5 GiB available; swap 0 B.
 
-**Karar:** Mevcut ChatterboxVC servisi doğrulanmış .venv-tts başlatma yapılandırmasıyla devreye alınacak. Model veya bağımlılık değişikliği yapılmayacak.
+**Karar:** Mevcut ChatterboxVC servisimi doğrulanmış .venv-tts başlatma yapılandırmasıyla devreye alacağım. Model veya bağımlılık değişikliği yapılmayacak.
 
 **Sınırlılık:** İki servisin aynı anda bellekte bulunması ve port dinlemesi doğrulandı. Eşzamanlı inference, ASR transkripsiyon isteği, TTS ve canlı RAG entegrasyonu henüz test edilmedi.
 
@@ -1304,7 +1304,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** RAG, ASR ve ChatterboxVC eşzamanlı model yükleme doğrulaması.
 
-**Ölçüm:** 23:52:09 yerel saat. 7865 (PID 3948), 7866 (PID 3812), 7867 (PID 3234) localhost LISTEN; voice /health OK. GPU 3594/8151 MiB (%44.09), kalan 4557 MiB; utilization %0, 53 C, 6 W/24 W. Önceki RAG+ASR ölçümüne göre artış 1681 MiB. WSL RAM 7.6 GiB toplam, 5.2 GiB kullanılan, 91 MiB free, 2.3 GiB available; swap 116 KiB/2 GiB. Kademeli GPU farkları süreç başına doğrudan ölçüm değildir.
+**Ölçüm:** 23:52:09 yerel saat itibarıyla aldığım ölçümler: 7865 (PID 3948), 7866 (PID 3812), 7867 (PID 3234) localhost LISTEN; voice /health OK. GPU 3594/8151 MiB (%44.09), kalan 4557 MiB; utilization %0, 53 C, 6 W/24 W. Önceki RAG+ASR ölçümüne göre artış 1681 MiB. WSL RAM 7.6 GiB toplam, 5.2 GiB kullanılan, 91 MiB free, 2.3 GiB available; swap 116 KiB/2 GiB. Kademeli GPU farkları süreç başına doğrudan ölçüm değildir.
 
 **Karar:** Model küçültme yapılmadan üç servisin birlikte çalışırken gerçek istek yükü altındaki kaynak kullanımı ve yanıtları ölçülecek. RAM available ve swap özellikle izlenecek. Mevcut başlatma betikleri ve canlı uygulama korunacak.
 
@@ -1318,7 +1318,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Üç model için eşzamanlı yerel istek testi hazırlanması.
 
-**Gerçekleşen:** ASR /transcribe WAV ve VC /convert PCM16 HTTP arayüzleri mevcut kaynak kodundan doğrulandı. rag_concurrency_check.py (133 satır) 2ad490ca557efb1631b4c56428f4651d5fbf9bbb2951b1566fa3fa189c0dc962 commit'i ile depoya eklendi; uzak içerik birebir doğrulandı.
+**Gerçekleşen:** ASR /transcribe WAV ve VC /convert PCM16 HTTP arayüzlerini mevcut kaynak kodumdan doğruladım. rag_concurrency_check.py (133 satır) 2ad490ca557efb1631b4c56428f4651d5fbf9bbb2951b1566fa3fa189c0dc962 commit'i ile depoya eklendi; uzak içerik birebir doğrulandı.
 
 **Tasarım:** Mevcut gemini_live_test.wav dosyasının en fazla iki saniyelik mono PCM16 24 kHz bölümüyle ASR ve VC istekleri, aynı anda fotosentez RAG isteği. Üç HTTP isteği barrier ile eşzamanlı başlatılacak. İstek süreleri, ASR RTF ve transkript uzunluğu, VC PCM uzunluk eşitliği, RAG beş aday ve kapsam bayrakları kontrol edilecek. nvidia-smi ve /proc/meminfo örnekleriyle gözlenen en yüksek GPU/swap ve en düşük kullanılabilir RAM raporlanacak. Yeni bağımlılık veya ses kaydı gerekmiyor; veri yerelde kalıyor.
 
@@ -1330,13 +1330,13 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.12.9 — Eşzamanlı inference doğrulaması.
 
-**Gerçekleşen:** Yerel depo 12e1232 commit'ine fast-forward ile eşitlendi; rag_concurrency_check.py indirildi, py_compile ve yerel smoke test tamamlandı. Üç servis eşzamanlı HTTP isteklerine başarıyla yanıt verdi.
+**Gerçekleşen:** Yerel depomu 12e1232 commit'ine fast-forward ile eşitledim; rag_concurrency_check.py dosyasını indirdim, py_compile ve yerel smoke testini tamamladım. Üç servis eşzamanlı HTTP isteklerine başarıyla yanıt verdi.
 
 **Ölçümler:** Başlangıç GPU 3594 MiB, RAM available 2379.97 MiB, swap 0.11 MiB. ASR HTTP 2706.73 ms, ses 2.0 s, işlem 2.7 s, RTF 1.35, transkript 31 karakter. VC HTTP 1575.37 ms, input/output 96000/96000 bayt. RAG HTTP 545.82 ms, servis içi retrieval 538.51 ms, 5 aday. 11 kaynak örneği, monitor errors boş; sampled max GPU 3734/8151 MiB (%45.81), kalan 4417 MiB; sampled min available RAM 1879.29 MiB, max swap 0.11 MiB. CONCURRENT SERVICE SMOKE TEST: PASS.
 
 **Analiz:** LOG-061 üç tekil sorgu ortalaması 47.58 ms ile karşılaştırıldığında eşzamanlı RAG retrieval yaklaşık 11.32 kat daha uzun. Aynı fotosentez sorgusunun 45.95 ms değerine göre yaklaşık 11.72 kat. Tek ölçüm, ilk ASR isteği ve eşzamanlı farklı iş yükü nedeniyle neden ayrıştırılamıyor. Bellekte üç model için kapasite bulundu; uzun süreli stabilite veya kesin tepe tüketimi doğrulanmadı.
 
-**Karar:** Modeller korunacak. Mevcut pedagojik tool akışı incelenerek yerel, varsayılan kapalı, araştırma shadow retrieval bağlantısı tasarlanacak. Bilimsel adaylar öğrenciye veya harici generatif modele otomatik aktarılmayacak; mevcut sesli baseline korunacak.
+**Karar:** Modellerimi koruyacağım. Mevcut pedagojik tool akışı incelenerek yerel, varsayılan kapalı, araştırma shadow retrieval bağlantısı tasarlanacak. Bilimsel adaylar öğrenciye veya harici generatif modele otomatik aktarılmayacak; mevcut sesli baseline korunacak.
 
 **Sınırlılık:** Tek eşzamanlı smoke test; transkript doğruluğu, ses kalitesi, bilimsel doğruluk ve uçtan uca öğrenci etkileşimi ölçülmedi.
 
@@ -1348,7 +1348,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Konu:** Mevcut BiologyAgent bilgi erişim aracına kontrollü yerel RAG shadow bağlantısı.
 
-**Gerçekleşen:** guldia_biology.py'nin BiologyAgent.execute() kullandığı ve mevcut retrieve_knowledge aracının JSON tabanlı olduğu uzak kaynak kodundan doğrulandı. rag_shadow.py 519386aacb991cc7d9c2962e241b01cb6ae29d99f5f3cfef3027cf1234ceab95 commit'i ile eklendi. biology_agent.py yalnızca retrieve_knowledge dalında dca09a6bbd92aee6bbc335ce762fd73379c7d3339fa24dda59dd71da158cd4a8 commit'i ile güncellendi. Önceki kaynak Git geçmişinde korunuyor. rag_shadow_check.py cbb48b1c1c14e86f8eda3583df4077e3e76776c868778746ba564ce91745f817 commit'i ile eklendi. Üç uzak dosya içeriği doğrulandı.
+**Gerçekleşen:** Uzak kaynak kodumdan guldia_biology.py'nin BiologyAgent.execute() kullandığını ve mevcut retrieve_knowledge aracının JSON tabanlı olduğunu doğruladım. rag_shadow.py 519386aacb991cc7d9c2962e241b01cb6ae29d99f5f3cfef3027cf1234ceab95 commit'i ile eklendi. biology_agent.py yalnızca retrieve_knowledge dalında dca09a6bbd92aee6bbc335ce762fd73379c7d3339fa24dda59dd71da158cd4a8 commit'i ile güncellendi. Önceki kaynak Git geçmişinde korunuyor. rag_shadow_check.py cbb48b1c1c14e86f8eda3583df4077e3e76776c868778746ba564ce91745f817 commit'i ile eklendi. Üç uzak dosya içeriği doğrulandı.
 
 **Tasarım:** GULDIA_RAG_SHADOW=1 ile isteğe bağlı yerel 7867 bağlantısı; varsayılan kapalı. En fazla bir daemon worker, meşgulken atlama, 5 s HTTP timeout, localhost proxy bypass. Yerel çıktı yalnızca kaynak adı, sayfa, chunk ID, skor, süre ve oturum/turn metadata; araştırma metinleri mevcut tool yanıtına eklenmiyor. Baseline retrieve_knowledge yanıtı değiştirilmedi. Test: kapalı flag, gerçek yerel RAG çağrısı, legacy yanıt eşitliği ve simüle timeout izolasyonu.
 
@@ -1360,13 +1360,13 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.1 — Shadow entegrasyon doğrulaması.
 
-**Gerçekleşen:** Yerel depo 5a9c0f4 commit'ine fast-forward ile eşitlendi. biology_agent.py, rag_shadow.py ve rag_shadow_check.py syntax kontrolü ardından mevcut ses Python ortamında entegrasyon testi çalıştırıldı. DISABLED FLAG, LEGACY RESPONSE UNCHANGED, SHADOW FAILURE ISOLATION ve BIOLOGY RAG SHADOW INTEGRATION kontrolleri PASS.
+**Gerçekleşen:** Yerel depomu 5a9c0f4 commit'ine fast-forward ile eşitledim. biology_agent.py, rag_shadow.py ve rag_shadow_check.py syntax kontrolü ardından mevcut ses Python ortamında entegrasyon testi çalıştırıldı. DISABLED FLAG, LEGACY RESPONSE UNCHANGED, SHADOW FAILURE ISOLATION ve BIOLOGY RAG SHADOW INTEGRATION kontrolleri PASS.
 
 **Ölçümler:** Fotosentez sorgusu için gerçek yerel shadow HTTP 848.62 ms, retrieval 824.58 ms. Beş aday sırasıyla OpenStax Biology 2e PDF 241 (0.744926), Environmental Biology PDF 62 (0.715638), Biology 2e PDF 240 (0.711516), Biology 2e PDF 253 (0.707971), Environmental Biology PDF 63 (0.698788). Sıralama ve skorlar LOG-061 fotosentez sorgusuyla aynı. evidence_verified=false. Servis metinleri legacy tool cevabına eklenmedi; simüle TimeoutError sırasında legacy yanıt eşitliği korundu.
 
 **Sınırlılık:** Tek yerel BiologyAgent tool entegrasyon testi; gerçek WebSocket sesli konuşma henüz test edilmedi. Gecikme farkının nedeni ayrıştırılmadı. Kaynak sıralamasının tutarlılığı bilimsel kanıt doğruluğu değildir. Öğrenci erişimi kapalı; mevcut generatif servis bağımlılığı sürüyor.
 
-**Sonraki adım:** Mevcut üç servis açıkken ana uygulamayı GULDIA_RAG_SHADOW=1 ile kontrollü araştırma modunda başlatmak; canlı araştırmacı sorgularında gerçek retrieve_knowledge çağrısı ve shadow metadata çıktısını doğrulamak.
+**Sonraki adım:** Mevcut üç servis açıkken ana uygulamayı GULDIA_RAG_SHADOW=1 ile kontrollü araştırma modunda başlatmak; canlı test sorgularımda gerçek retrieve_knowledge çağrısı ve shadow metadata çıktısını doğrulamak.
 
 **Durum:** Yerel BiologyAgent RAG shadow entegrasyon ve regression testi başarılı.
 
@@ -1374,11 +1374,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.2 — Birleşik araştırma başlatıcısı.
 
-**Gerçekleşen:** 15:18:09 yerel saat kontrolünde depo 9525844 commit'ine fast-forward ile eşitlendi. 7863/7865/7866/7867 portlarında servis görülmedi, GPU 0/8151 MiB, 49 C, utilization %1, /health bağlantısı curl exit 7 ile başarısız. Önceki başarılı testler geçerli; kapalı servislerin yeniden başlatılması gerekiyor.
+**Gerçekleşen:** 15:18:09 yerel saat kontrolünde depomu 9525844 commit'ine fast-forward ile eşitledim. 7863/7865/7866/7867 portlarında servis görülmedi, GPU 0/8151 MiB, 49 C, utilization %1, /health bağlantısı curl exit 7 ile başarısız. Önceki başarılı testler geçerli; kapalı servislerin yeniden başlatılması gerekiyor.
 
 **Geliştirme:** Mevcut start_biology.sh okunarak ayrı start_rag_research.sh (124 satır) oluşturuldu; c7ade930c5cf3d34cb7bea347cff450735c1985939606e43d11d1a97dbd30466 commit'i ile eklendi ve uzak içerik birebir doğrulandı. Önce RAG 7867, ardından ASR 7866, VC 7865, ana uygulama 7863; sağlık kontrolleriyle kademeli başlatma, GULDIA_RAG_SHADOW=1, yerel log dizini, PID takibi ve çıkış temizliği. wait -n ile herhangi bir servis sonlanırsa başlatıcı çıkışa geçer. Mevcut başlatıcı ve bilimsel veri arşivleri değişmedi.
 
-**Sınırlılık:** Yeni betiğin yerel bash syntax, dört servis başlatma, cleanup ve canlı araştırmacı sesli sorgu testleri henüz yapılmadı. Shadow sonuçları öğrenci yanıtına aktarılmıyor; üretim onayı ve bilimsel kanıt doğrulaması yok.
+**Sınırlılık:** Yeni betiğin yerel bash syntax, dört servis başlatma, cleanup ve canlı sesli sorgu testlerim henüz yapılmadı. Shadow sonuçları öğrenci yanıtına aktarılmıyor; üretim onayı ve bilimsel kanıt doğrulaması yok.
 
 **Sonraki adım:** git pull --ff-only, bash -n start_rag_research.sh ve bash start_rag_research.sh; hazır mesajı ardından kontrollü canlı sorgular.
 
@@ -1388,7 +1388,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.2 — Birleşik başlatıcı gecikme incelemesi.
 
-**Ölçüm:** Başlatma log dizini 23:37:13, ASR ilk başarılı sağlık isteği 23:38:04, donanım kontrolü 23:38:21. RAG ağırlıkları 391/391 yaklaşık 8 s, servis initialization 25334.1 ms; 7867 ve 7866 portları LISTEN (PID 572 ve 785). voice.log boş, 7865 ve 7863 portları henüz dinlemiyor. GPU 1913/8151 MiB, 51 C, utilization %0, RAM available 3.9 GiB, swap 112 KiB.
+**Ölçüm:** Başlatma testimde kaydettiğim zamanlar: log dizini 23:37:13, ASR ilk başarılı sağlık isteği 23:38:04, donanım kontrolü 23:38:21. RAG ağırlıkları 391/391 yaklaşık 8 s, servis initialization 25334.1 ms; 7867 ve 7866 portları LISTEN (PID 572 ve 785). voice.log boş, 7865 ve 7863 portları henüz dinlemiyor. GPU 1913/8151 MiB, 51 C, utilization %0, RAM available 3.9 GiB, swap 112 KiB.
 
 **Analiz:** RAG initialization LOG-061 11093.77 ms ölçümüne göre yaklaşık 2.28 kat uzun. Başlatma dizini zamanından itibaren 68 s sonra iki servis hazır. ChatterboxVC başlangıç durumu ve toplam açılış süresi henüz kesinleşmedi. Tek anlık donanım ölçümü darboğazın nedenini kanıtlamıyor.
 
@@ -1400,11 +1400,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.2 — Birleşik başlatıcı doğrulaması.
 
-**Gerçekleşen:** Yerel depo 5acfbba commit'ine fast-forward ile eşitlendi. bash -n kontrolünü takiben start_rag_research.sh çalıştırıldı. RAG: HAZIR, ASR: HAZIR, VOICE CONVERSION: HAZIR ve GULDIA RAG RESEARCH - HAZIR mesajları alındı. Uvicorn PID 1008, 127.0.0.1:7863; application startup complete ve GET / HTTP 200 OK doğrulandı. LOG-074'teki kısmi başlangıç gözlemi sonrasında dört servis başarıyla başlatıldı.
+**Gerçekleşen:** Yerel depomu 5acfbba commit'ine fast-forward ile eşitledim. bash -n kontrolünü takiben start_rag_research.sh betiğimi çalıştırdım. RAG: HAZIR, ASR: HAZIR, VOICE CONVERSION: HAZIR ve GULDIA RAG RESEARCH - HAZIR mesajları alındı. Uvicorn PID 1008, 127.0.0.1:7863; application startup complete ve GET / HTTP 200 OK doğrulandı. LOG-074'teki kısmi başlangıç gözlemi sonrasında dört servis başarıyla başlatıldı.
 
 **Sınırlılık:** Nihai hazır mesajının zaman damgası paylaşılmadığı için toplam açılış süresi hesaplanmadı. Başlangıç gecikmesinin kesin nedeni, cleanup davranışı ve gerçek sesli WebSocket etkileşiminde RAG shadow çağrısı henüz doğrulanmadı.
 
-**Sonraki adım:** Araştırmacı tarafından üç kontrollü sesli biyoloji sorgusu; retrieve_knowledge tool çağrısı, RAG SHADOW metadata ve hata durumları incelenecek. Mevcut model ve başlatıcı korunacak.
+**Sonraki adım:** Üç kontrollü sesli biyoloji sorgusu ile retrieve_knowledge tool çağrısını, RAG SHADOW metadata ve hata durumlarını inceleyeceğim. Mevcut model ve başlatıcıyı koruyacağım.
 
 **Durum:** Tek komutla dört servis başlatma testi başarılı; canlı RAG shadow doğrulaması bekliyor.
 
@@ -1412,11 +1412,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.2 — Başlangıç zamanlaması ve servis doğrulaması.
 
-**Ölçüm:** Başlatma log dizini 23:37:13; ASR ilk HTTP 200 sağlık isteği 23:38:04; VC ilk HTTP 200 /health isteği 23:38:38. Başlangıçtan ASR hazır kontrolüne 51 s, ASR kontrolünden VC kontrolüne 34 s, başlangıçtan üç modelin hazır kontrolüne 85 s. RAG initialization 25334.1 ms (LOG-074). Dört port LISTEN: 7865 PID 821, 7866 PID 785, 7867 PID 572, 7863 PID 1008. VC warmup, CACHE 0 ve 6 CFM STEPS HAZIR mesajları doğrulandı.
+**Ölçüm:** Başlatma testimde kaydettiğim zamanlar: log dizini 23:37:13; ASR ilk HTTP 200 sağlık isteği 23:38:04; VC ilk HTTP 200 /health isteği 23:38:38. Başlangıçtan ASR hazır kontrolüne 51 s, ASR kontrolünden VC kontrolüne 34 s, başlangıçtan üç modelin hazır kontrolüne 85 s. RAG initialization 25334.1 ms (LOG-074). Dört port LISTEN: 7865 PID 821, 7866 PID 785, 7867 PID 572, 7863 PID 1008. VC warmup, CACHE 0 ve 6 CFM STEPS HAZIR mesajları doğrulandı.
 
 **Gözlem:** HF Hub unauthenticated requests uyarısı ve diffusers LoRACompatibleLinear FutureWarning mevcut; VC sağlık kontrolü başarılı. HF erişiminin süreye katkısı, veri indirme miktarı ve toplam uygulama başlangıç süresi kesinleştirilmedi. VC süreç etime 01:59, CPU %29.2, MEM %35.5 anlık ps çıktısıdır; model yükleme süresi değildir.
 
-**Karar:** Açık servisler korunacak; bağımlılık, token veya model değişikliği yapılmadan canlı araştırmacı sorguları test edilecek. Sonraki kontrollü restart deneyinde yerel önbellek ve çevrimdışı yükleme seçeneği değerlendirilebilir.
+**Karar:** Açık servisleri koruyacağım; bağımlılık, token veya model değişikliği yapmadan canlı sorgularımı test edeceğim. Sonraki kontrollü restart deneyinde yerel önbellek ve çevrimdışı yükleme seçeneği değerlendirilebilir.
 
 **Durum:** Dört servis aktif; canlı sesli RAG shadow testi bekliyor.
 
@@ -1424,13 +1424,13 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.3 — Canlı sesli RAG shadow doğrulaması.
 
-**Gerçekleşen:** Tarayıcı WebSocket /live kabul edildi, BIOLOGY AGENT HAZIR ve ses dönüşüm HTTP 200 yanıtları alındı. Oturumda üç tamamlanan TURN ve bir retrieve_knowledge tool çağrısı ile başarılı RAG SHADOW olayı gözlendi. RAG HTTP 343.39 ms, retrieval 324.37 ms; beş OpenStax Biology 2e adayı PDF 241 (0.526808), 243 (0.525591), 253 (0.522913), 257 (0.521038), 240 (0.519128). evidence_verified=false. Turn 1 öncesi Early boundary deferred kaydı mevcut.
+**Gerçekleşen:** Tarayıcı testimde WebSocket /live bağlantısının kabul edildiğini, BIOLOGY AGENT HAZIR mesajını ve ses dönüşüm HTTP 200 yanıtlarını gördüm. Oturumda üç tamamlanan TURN ve bir retrieve_knowledge tool çağrısı ile başarılı RAG SHADOW olayı gözlendi. RAG HTTP 343.39 ms, retrieval 324.37 ms; beş OpenStax Biology 2e adayı PDF 241 (0.526808), 243 (0.525591), 253 (0.522913), 257 (0.521038), 240 (0.519128). evidence_verified=false. Turn 1 öncesi Early boundary deferred kaydı mevcut.
 
 **Ses gözlemleri:** ASR turn 1/2/3 süreleri 2.428/0.456/0.551 s; kayıt uzunlukları 4.864/15.488/17.344 s; aktif ses oranları %63.93/%8.13/%9.79; üçünde agreement=different, ground_truth_verified=false. Referans transkript olmadığından WER/CER veya ASR doğruluğu çıkarılamaz. MIC GATE açık/kapalı geçişleri ve başarılı ses dönüşümleri gözlendi.
 
-**Araştırmacı geribildirimi:** Yanıtların çok kısa olduğu bildirildi. biology_agent.py içerisindeki genel kısa yanıt talimatı ve uzun monologlardan kaçınma kuralı incelendi. Bunlar olası katkı nedenleri; ses kesintisi ve gerçek yanıt uzunluğu ayrıca ölçülmedi.
+**Gözlemim:** Yanıtların çok kısa olduğunu fark ettim. biology_agent.py içerisindeki genel kısa yanıt talimatını ve uzun monologlardan kaçınma kuralını inceledim. Bunlar olası katkı nedenleri; ses kesintisi ve gerçek yanıt uzunluğu ayrıca ölçülmedi.
 
-**Sınırlılık:** Üç turda yalnızca bir gözlenen RAG çağrısı; kullanıcı soruları ve yanıt transkriptleri paylaşılmadı. Retrieval adaylarının bilimsel doğruluğu onaylanmadı ve öğrenciye aktarılmadı. Canlı shadow erişimi doğrulandı, kaynaklarla sınırlandırılmış cevap üretimi henüz doğrulanmadı.
+**Sınırlılık:** Üç turda yalnızca bir gözlenen RAG çağrısı; soru ve yanıt transkriptlerimi henüz doğrulama için kayda almadım. Retrieval adaylarının bilimsel doğruluğu onaylanmadı ve öğrenciye aktarılmadı. Canlı shadow erişimi doğrulandı, kaynaklarla sınırlandırılmış cevap üretimi henüz doğrulanmadı.
 
 **Durum:** Canlı RAG bağlantısının ilk başarılı örneği doğrulandı; pedagojik açıklama derinliği iyileştirilecek.
 
@@ -1438,7 +1438,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.4 — Açıklama derinliği iyileştirmesi.
 
-**Geliştirme:** biology_agent.py, c7c4e8f57cfe777b0567d3d58b12173e135ad1858f9e1032811a69dc07815941 commit'i ile güncellendi; uzak içerik doğrulandı. Genel kısa yanıt kuralı yerine soru kapsamına ve öğrenci düzeyine uyarlama; doğrudan bilgi sorularında tanım, yapı, mekanizma, neden-sonuç ve gerektiğinde örnek, yaklaşık 4-7 anlamlı cümle hedefi; ayrıntı isteğinde kapsamlı anlatım; aktif değerlendirmede mevcut ipucu ve referans cevabı koruma kuralları. Tamamlanan kesintisiz turlara [REPLY METRICS] ile çıktı transkripti karakter ve sözcük sayısı eklendi; yeni metin kaydı yapılmıyor.
+**Geliştirme:** biology_agent.py dosyamı c7c4e8f57cfe777b0567d3d58b12173e135ad1858f9e1032811a69dc07815941 commit'i ile güncelledim; uzak içeriği doğruladım. Genel kısa yanıt kuralı yerine soru kapsamına ve öğrenci düzeyine uyarlama; doğrudan bilgi sorularında tanım, yapı, mekanizma, neden-sonuç ve gerektiğinde örnek, yaklaşık 4-7 anlamlı cümle hedefi; ayrıntı isteğinde kapsamlı anlatım; aktif değerlendirmede mevcut ipucu ve referans cevabı koruma kuralları. Tamamlanan kesintisiz turlara [REPLY METRICS] ile çıktı transkripti karakter ve sözcük sayısı eklendi; yeni metin kaydı yapılmıyor.
 
 **Sınırlılık:** Talimat değişikliği hedeflenen uzunluğu garanti etmez. Gerçek sesli açıklama uzunluğu ve bilimsel doğruluk yeniden test edilecek. RAG shadow yanıtları mevcut generatif cevaba aktarılmıyor. Model, ses servisleri ve pedagojik durum makinesi değiştirilmedi. Mevcut birleşik başlatıcı tüm süreçleri birlikte kapattığından güncellemenin uygulanması için kontrollü yeniden başlatma gerekecek.
 
@@ -1448,7 +1448,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.5 — Model ve uygulama yaşam döngülerinin ayrılması.
 
-**Problem:** Araştırmacı tekrarlanan uzun açılış süresini bildirdi. LOG-076 üç modelin ilk hazır kontrolüne kadar 85 s ölçümü mevcut. start_rag_research.sh tek yaşam döngüsüyle bütün süreçleri kapattığından ana uygulama değişikliklerinde gereksiz model yükleme yapılıyor.
+**Problem:** Tekrarlanan başlatma testlerimde uzun açılış süreleri gözlemledim. LOG-076 üç modelin ilk hazır kontrolüne kadar 85 s ölçümü mevcut. start_rag_research.sh tek yaşam döngüsüyle bütün süreçleri kapattığından ana uygulama değişikliklerinde gereksiz model yükleme yapılıyor.
 
 **Geliştirme:** Mevcut doğrulanmış başlatıcı korunarak start_rag_models.sh (53ec809a322bb7b181e83a0991c300848a9a48342dce6f32ba2101b96f73c538) ve start_rag_app.sh (066dc6180412a98741df97f3f29b0de51fe60c80758aac0d426d2eaa1c694760) eklendi. Uzak içerikler doğrulandı. Model başlatıcısı RAG/ASR/VC sağlık kontrolleri, kademeli başlangıç süreleri ve PID temizliği içeriyor. Ayrı uygulama başlatıcısı model servislerini sağlık sorgusuyla kontrol edip yalnızca uvicorn 7863 sürecini GULDIA_RAG_SHADOW=1 ile çalıştırıyor. Log dizinleri rag_models_* ve rag_app_* olarak ayrıldı.
 
@@ -1460,7 +1460,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.5 — Ayrı uygulama başlatıcısının ilk erişim kontrolü.
 
-**Gözlem:** bash start_rag_app.sh çalıştırıldığında 127.0.0.1:7867/health bağlantısı curl exit 7 ile başarısız oldu. Başlatıcı model servisi hazır değil mesajını vererek ana uygulamayı başlatmadı.
+**Gözlem:** bash start_rag_app.sh çalıştırdığımda 127.0.0.1:7867/health bağlantısında curl exit 7 hatasıyla karşılaştım. Başlatıcı model servisi hazır değil mesajını vererek ana uygulamayı başlatmadı.
 
 **Analiz:** Sağlık kontrolü beklenen koruyucu davranışı gösterdi. Model başlatıcısının çalışıp çalışmadığı veya yükleme aşaması mevcut çıktıdan belirlenemiyor. RAG arşivinin ya da modelin bozulduğuna ilişkin kanıt yok.
 
@@ -1472,11 +1472,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.5 — Ayrı model başlatıcısının doğrulanması.
 
-**Gerçekleşen:** Yerel depo 7d8ef1e commit'ine fast-forward ile eşitlendi. start_rag_models.sh ve start_rag_app.sh indirildi. Ayrı model başlatıcısı 00:03:34 log dizininde RAG, ASR ve VC sağlık kontrollerini geçti; GULDIA MODEL SERVISLERI HAZIR mesajı alındı.
+**Gerçekleşen:** Yerel depomu 7d8ef1e commit'ine fast-forward ile eşitledim. start_rag_models.sh ve start_rag_app.sh dosyalarını indirdim. Ayrı model başlatıcısı 00:03:34 log dizininde RAG, ASR ve VC sağlık kontrollerini geçti; GULDIA MODEL SERVISLERI HAZIR mesajı alındı.
 
 **Ölçüm:** RAG kümülatif 37 s, ASR kümülatif 42 s, VC kümülatif 84 s. Kademeli başlangıç farkları sırasıyla 37, 5 ve 42 s. Önceki birleşik başlatıcıda üç modelin hazır kontrolüne kadar 85 s ölçülmüştü. Tekil başlangıçlar arasındaki 1 s fark optimizasyon kanıtı değildir.
 
-**Karar:** Model başlatıcı terminali açık kalacak. Ayrı uygulama başlatıcısı ile 7863 portu devreye alınacak ve model PID'lerinin korunması sonraki kontrollü uygulama restart testinde ölçülecek. Yeni pedagojik açıklama talimatlarının sesli testi yapılacak.
+**Karar:** Model başlatıcı terminalimi açık tutacağım. Ayrı uygulama başlatıcısı ile 7863 portu devreye alınacak ve model PID'lerinin korunması sonraki kontrollü uygulama restart testinde ölçülecek. Yeni pedagojik açıklama talimatlarının sesli testi yapılacak.
 
 **Sınırlılık:** Model servislerinin hazır olması doğrulandı. Ayrı uygulamanın başarılı başlangıcı, restart süresi ve model PID sürekliliği henüz doğrulanmadı.
 
@@ -1486,13 +1486,13 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.13.6 — Uzun yanıtlarda ses sürekliliği.
 
-**Gözlem:** Araştırmacı uzun cevaplarda kesintiler yaşandığını bildirdi. Kesinti türüne ilişkin tarayıcı telemetrisi henüz yok.
+**Gözlem:** Canlı ses testlerimde uzun cevaplarda kesintiler yaşandığını gözlemledim. Kesinti türüne ilişkin tarayıcı telemetrisi henüz yok.
 
 **İnceleme ve geliştirme:** guldia_live_v1.html kaynak kodunda 24 kHz, CORE=38400, OVERLAP=3840, HOP=34560 (1.44 s) ve sıralı VC istekleri incelendi. VC dönüşümünün oynatma kuyruğundan yavaş olması underrun olasılığı yaratıyor. 301150907221e26d4ff9f1bb8903671ebd854fbc1868ec909853ade44599735b commit'i ile isteğe bağlı voice_buffer_ms (0–2000 ms) başlangıç tamponu ve voice_debug=1 ile dönüşüm, kuyruk, underrun, kesinti telemetrisi eklendi. Uzak kaynak doğrulandı. Varsayılan tampon 0; mevcut model ve PCM işleme korunuyor.
 
 **Sınırlılık:** Yerel JavaScript ve canlı ses A/B testi yapılmadı. Tampon, sürekli olarak gerçek zamandan yavaş inference sorununu tek başına çözmez; ilk ses gecikmesini artırır. Kesinti nedeni henüz doğrulanmadı.
 
-**Öncelik değişikliği:** Araştırmacı sesli yanıtların yüklenen kitapları kullanmadığını ayrıca bildirdi. Mevcut BiologyAgent RAG shadow yalnızca yerel metadata kaydı üretiyor; eski cevap akışı devam ediyor. Öncelik kontrollü kaynak bağlamı entegrasyonuna verildi.
+**Öncelik değişikliği:** Sesli yanıtların yüklediğim kitapları kullanmadığını da gözlemledim. Mevcut BiologyAgent RAG shadow yalnızca yerel metadata kaydı üretiyor; eski cevap akışı devam ediyor. Önceliği kontrollü kaynak bağlamı entegrasyonuna verdim.
 
 **Durum:** Ses tampon deneyi hazır; test bekliyor. Bilimsel kaynak bağlamı entegrasyonu sırada.
 
@@ -1500,11 +1500,11 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.14.1 — Kaynak bağlamlı araştırma modu.
 
-**Geliştirme:** rag_research_context.py (c62558606f729baffd492633c8fe1dde93d0d7fa83ddd29f04a8f340a2ef1917) eklendi. Mevcut yerel RAG endpoint'inden alınan en fazla beş pasaj; üç pilot kitap allowlist'i, manifest lisans/statü, pilot ID, sayfa ve karakter offset kontrolleriyle doğrulanır. Başarısız durumda boş belge ve unavailable yanıtı üretilir; eski JSON bilgi tabanına otomatik dönüş yapılmaz. Yerel log yalnızca kaynak metadata ve süre içerir. biology_agent.py (b74b312f0f89b7c47c90e0f5df7572074d195890e9c57f80967870f3e61b09fb) üzerinde GULDIA_RAG_RESEARCH_CONTEXT=1 ile bağlam dalı ve kaynakla sınırlı açıklama talimatları eklendi; varsayılan kapalı. guldia_biology.py (1f201b2866df4758db1c6275a50cdf6f20e6ce283da4b60ad005bf597ce83fa8) kaynak bağlamı çağrısını asyncio.to_thread ile event loop dışına alıyor. Uzak dosyalar doğrulandı.
+**Geliştirme:** rag_research_context.py (c62558606f729baffd492633c8fe1dde93d0d7fa83ddd29f04a8f340a2ef1917) dosyasını projeme ekledim. Mevcut yerel RAG endpoint'inden alınan en fazla beş pasaj; üç pilot kitap allowlist'i, manifest lisans/statü, pilot ID, sayfa ve karakter offset kontrolleriyle doğrulanır. Başarısız durumda boş belge ve unavailable yanıtı üretilir; eski JSON bilgi tabanına otomatik dönüş yapılmaz. Yerel log yalnızca kaynak metadata ve süre içerir. biology_agent.py (b74b312f0f89b7c47c90e0f5df7572074d195890e9c57f80967870f3e61b09fb) üzerinde GULDIA_RAG_RESEARCH_CONTEXT=1 ile bağlam dalı ve kaynakla sınırlı açıklama talimatları eklendi; varsayılan kapalı. guldia_biology.py (1f201b2866df4758db1c6275a50cdf6f20e6ce283da4b60ad005bf597ce83fa8) kaynak bağlamı çağrısını asyncio.to_thread ile event loop dışına alıyor. Uzak dosyalar doğrulandı.
 
 **Kapsam:** Yalnızca açıkça etkinleştirilen araştırma modunda seçili CC BY pilot kaynak pasajları mevcut Gemini Live tool yanıtına iletilir. Diğer yedi kitap kapsam dışı; üretim ve öğrenci erişimi onayı yok. Yerel test doğrudan RAG endpoint'ini kullanır, harici modele istek göndermez. Kaynak getirme ve izlenebilirlik bilimsel iddia doğrulaması değildir; generatif modelin talimatlara uyumu garanti edilmez.
 
-**Sonraki adım:** Yerel syntax kontrolü ve üç sorguyla bağlam doğrulaması; ardından araştırmacının açık etkinleştirmesiyle yalnızca uygulama sürecini yeniden başlatıp kaynaklı canlı cevapları ve kaynağa bağlılığı değerlendirmek. Modeller tekrar yüklenmeyecek.
+**Sonraki adım:** Yerel syntax kontrolü ve üç sorguyla bağlam doğrulaması yapacağım; ardından araştırma modunu açıkça etkinleştirip yalnızca uygulama sürecini yeniden başlatarak kaynaklı canlı cevapları ve kaynağa bağlılığı değerlendireceğim. Modeller tekrar yüklenmeyecek.
 
 **Durum:** Kaynak bağlamı bağlantı kodu hazır; yerel test ve gerçek sesli kaynak kullanımı doğrulaması bekliyor.
 
@@ -1512,13 +1512,13 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.14.1 — Yerel kaynak bağlamı doğrulaması.
 
-**Gerçekleşen:** Yerel depo f704a58 commit'ine fast-forward ile eşitlendi. rag_research_context.py, biology_agent.py ve guldia_biology.py syntax kontrolü ardından yerel kaynak bağlamı testi tamamlandı. LOCAL RESEARCH CONTEXT: PASS. Üç sorgu için beşer aday, toplam 15 aday; üç pilot kitabın izin kapsamı, kimlik ve sayfa/karakter offset kontrolleri geçti. Test harici generatif modele pasaj göndermedi.
+**Gerçekleşen:** Yerel depomu f704a58 commit'ine fast-forward ile eşitledim. rag_research_context.py, biology_agent.py ve guldia_biology.py syntax kontrolü ardından yerel kaynak bağlamı testimi tamamladım. LOCAL RESEARCH CONTEXT: PASS. Üç sorgu için beşer aday, toplam 15 aday; üç pilot kitabın izin kapsamı, kimlik ve sayfa/karakter offset kontrolleri geçti. Test harici generatif modele pasaj göndermedi.
 
 **Ölçümler:** Fotosentez retrieval 212.85 ms, HTTP ve doğrulama 228.38 ms (Top1 Biology 2e PDF 241, 0.744926); mitokondri 107.88/111.03 ms (Biology 2e PDF 644, 0.597821); DNA replikasyonu 35.91/38.23 ms (Microbiology PDF 465, 0.638842). Ortalamalar 118.88 ve 125.88 ms; evidence_verified=false. Aday sıralamaları LOG-061 ile uyumlu.
 
 **Önceki sesli oturum ek gözlemi:** Ayrı uygulama başlatıcısında 7863 Uvicorn PID 2162 ve WebSocket bağlantısı başarılı. Sekiz tamamlanan turda çıktı transkripti kelime sayıları 46, 19, 50, 22, 26, 33, 42, 74; toplam 312, ortalama 39. ASR agreement 2 exact_match, 5 different, 1 not_assessed; ground_truth_verified=false. Son tur 45 s kayıt, aktif ses %0; ses kanıtı ile turn eşleştirmesinde ayrıca inceleme gerekli. Logda kaynak retrieval çağrısı görülmedi. Kesinti nedeni ve önceki/sonraki uzunluk farkı kontrollü ölçülmedi.
 
-**Sonraki adım:** Model servisleri açık kalırken yalnızca ana uygulamayı GULDIA_RAG_RESEARCH_CONTEXT=1 ile araştırmacı tarafından açıkça etkinleştirmek. Bu mod seçilen üç CC BY pilot kitap pasajlarını mevcut Gemini Live hizmetine iletir. Canlı kaynak adı/sayfa kullanımı ve pasaj desteği araştırmacı tarafından kontrol edilecek. Kaynakla sınırlandırılmış yanıt davranışı, üretim onayı ve bilimsel doğruluk henüz doğrulanmadı.
+**Sonraki adım:** Model servislerimi açık tutarak yalnızca ana uygulamada GULDIA_RAG_RESEARCH_CONTEXT=1 ile araştırma modunu açıkça etkinleştireceğim. Bu mod seçilen üç CC BY pilot kitap pasajlarını mevcut Gemini Live hizmetine iletir. Canlı kaynak adı/sayfa kullanımını ve pasaj desteğini kontrol edeceğim. Kaynakla sınırlandırılmış yanıt davranışı, üretim onayı ve bilimsel doğruluk henüz doğrulanmadı.
 
 **Durum:** Yerel kaynak bağlamı testi başarılı; canlı bağlamlı cevap testi bekliyor.
 
@@ -1526,19 +1526,19 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.14.2 — Kaynaklı canlı cevap pilotu.
 
-**Araştırmacı gözlemi:** Kaynak temelli araştırma modunun başlatılması ve fotosentez sorgusu için verilen test talimatları sonrasında araştırmacı, sesli cevabın kaynak belirttiğini bildirdi.
+**Gözlemim:** Kaynak temelli araştırma modu ve fotosentez sorgusuyla yaptığım canlı testte sesli cevabın kaynak belirttiğini gözlemledim.
 
 **Sınırlılık:** Bu gözlem henüz bağımsız log ve yanıt transkriptiyle doğrulanmadı. Kaynak adı, PDF sayfası, ilgili tool çağrısı, gerçek pasaj kullanımı, bilimsel iddia desteği ve ses tamponunun etkisi belirsiz. Kaynak belirtilmesi tek başına faithfulness kanıtı değildir.
 
-**Sonraki adım:** Güncel rag_app logundaki RAG CONTEXT, TOOL, REPLY METRICS ve hata kayıtlarıyla cevap transkriptini karşılaştırmak. Model servisleri açık kalacak; doğrulama öncesi kod değiştirilmeyecek.
+**Sonraki adım:** Güncel rag_app logundaki RAG CONTEXT, TOOL, REPLY METRICS ve hata kayıtlarıyla cevap transkriptini karşılaştırmak. Model servislerimi açık tutacağım; doğrulama öncesi kodumu değiştirmeyeceğim.
 
-**Durum:** Kaynak belirtildiğine ilişkin ilk araştırmacı bildirimi alındı; teknik ve bilimsel doğrulama bekliyor.
+**Durum:** İlk kaynak belirtme gözlemimi kaydettim; teknik ve bilimsel doğrulama bekliyor.
 
 ## LOG-086 — 2026-12-18
 
 **Aşama:** NLP-08.9.14.2 — İlk canlı kaynak bağlamı çağrısının doğrulanması.
 
-**Gerçekleşen:** Ayrı uygulama başlatıcısı rag_app_20261218_001933 log dizininde Uvicorn PID 2542 ile hazır oldu; WebSocket /live kabul edildi. RAG CONTEXT ve TOOL retrieve_knowledge ok olayları, ardından tamamlanan turn 1 ve REPLY METRICS kaydı görüldü. Araştırmacı sesli yanıtta kaynak belirtildiğini bildirdi.
+**Gerçekleşen:** Ayrı uygulama başlatıcısı rag_app_20261218_001933 log dizininde Uvicorn PID 2542 ile hazır oldu; WebSocket /live kabul edildi. RAG CONTEXT ve TOOL retrieve_knowledge ok olayları, ardından tamamlanan turn 1 ve REPLY METRICS kaydı görüldü. Sesli yanıtta kaynak belirtildiğini gözlemledim.
 
 **Ölçümler:** Retrieval 102.44 ms, HTTP ve doğrulama 107.35 ms. Beş aday: OpenStax Biology 2e PDF 241 (0.623080), 253 (0.599662), 240 (0.597285), Environmental Biology PDF 62 (0.596664), Biology 2e PDF 257 (0.591424). evidence_verified=false. Çıktı transkripti 730 karakter, 84 sözcük. ASR ses kaydı 7.712 s, aktif ses %61.4, RMS 1600.71, peak 12100; ASR işlem 0.700 s, agreement=different, ground_truth_verified=false. MIC GATE MUTED 2481.859, OPEN 2531.562; fark 49.703 s, saf üretim veya ses dönüşümü gecikmesi olarak yorumlanamaz. Ses dönüşüm HTTP istekleri 200 OK.
 
@@ -1552,7 +1552,7 @@ ve kütüphane uyumluluğunun incelenmesi.
 
 **Aşama:** NLP-08.9.14.3 — Türkçe dil kararlılığı ve söz kesme.
 
-**Gözlem:** Araştırmacı sesli cevap sırasında İspanyolcaya geçildiğini ve 'sus' komutuyla konuşmanın durdurulamadığını bildirdi. Kaynak dilinin değişime neden olduğu doğrulanmadı. guldia_live_v1.html varsayılan half-duplex modunda konuşma/VC kuyruk süresince mikrofonun sessiz PCM gönderdiği ve mevcut halfduplex=0 seçeneğinin bu kapıyı devre dışı bıraktığı incelendi.
+**Gözlem:** Canlı ses testimde GÜLDİA'nın cevap sırasında İspanyolcaya geçtiğini ve 'sus' komutumla konuşmayı durduramadığımı gözlemledim. Kaynak dilinin değişime neden olduğu doğrulanmadı. guldia_live_v1.html varsayılan half-duplex modunda konuşma/VC kuyruk süresince mikrofonun sessiz PCM gönderdiği ve mevcut halfduplex=0 seçeneğinin bu kapıyı devre dışı bıraktığı incelendi.
 
 **Geliştirme:** biology_agent.py 8d381b68044033d58252a871f24ac82d3cdaafc0d209445e29a0759ed63d59f7 commit'inde Türkiye Türkçesi, yabancı kaynakların Türkçe aktarımı ve sesli durdurma komutlarının ayrı iletişim amacı olarak ele alınması açıklaştırıldı. guldia_live_v1.html 86e0aeae8dd67a81ef301c9f40900d4ab5ba1a248ad45e7fd60de99e7679dd5f commit'inde kapanışın tekrar girişine karşı koruma, WebSocket olaylarının kapanırken kaldırılması ve interrupted olayındaki ses paketlerinin oynatılmaması eklendi. Uzak içerikler doğrulandı. Varsayılan mikrofon kapısı ve model servisleri değişmedi.
 
