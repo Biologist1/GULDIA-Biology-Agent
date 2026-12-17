@@ -6,6 +6,20 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-094 — 2026-12-18
+
+**Aşama:** NLP-08.9.15 — İsteğe bağlı sesli kaynak bildirimi.
+
+**Gözlemim:** GÜLDİA her bilimsel cevap sonunda kitap adı ve PDF sayfasını sesli bildiriyor. Doğal öğretmen anlatımı için kaynak bilgisinin yalnızca açıkça istendiğinde seslendirilmesini tercih ediyorum.
+
+**Geliştirme:** biology_agent.py (6e96af9a755a24f3a379f19a69143419d3caf71e835f362e65710fabdfb330da) ve rag_research_context.py (7d89d733de3e0538957ccd957335e937ea7231fd01b187ea03f3ed49a2024f31) talimatlarını uyumlu biçimde güncelledim. Normal cevapta sesli atıf yok; açık kaynak isteğinde bilinen kitap ve PDF sayfası aktarılır. Önceki cevabın kaynağı kesin değilse belirsizlik belirtilir. RAG çağrı zorunluluğu, kaynak kapsamı, aday metadata logları ve öğrenci erişimi kısıtı korunur. Her iki uzak dosyanın içeriğini yeniden okuyarak doğruladım.
+
+**Sınırlılık:** Talimat değişikliği generatif model davranışını garanti etmez. Gerçek iddia–kanıt eşleştirmesi ve geçmiş cevabın kesin atıf bağı henüz doğrulanmadı. Yerel syntax ve canlı regresyon testleri bekliyor. Modeller, veritabanı ve ses algoritmaları değiştirilmedi.
+
+**Sonraki adım:** Yerel depoyu fast-forward ile eşitleyip iki dosyanın syntax kontrolünden sonra yalnızca ana uygulamayı yeniden başlatacağım. Normal biyoloji sorusu ve açık kaynak isteğiyle davranışı kontrol edeceğim.
+
+**Durum:** Kaynak kodu güncellendi; canlı doğrulama bekliyor.
+
 ## LOG-093 — 2026-12-18
 
 **Aşama:** NLP-08.9.15 — Bilimsel kaynak sadakati deneyine hazırlık.
