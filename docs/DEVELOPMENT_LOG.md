@@ -6,6 +6,20 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-095 — 2026-12-18
+
+**Aşama:** NLP-08.9.15 — Canlı halüsinasyon ve kaynak bildirimi pilotu.
+
+**Gerçekleşen:** rag_app_20261218_020453 oturumunda yedi planlı sorumu sordum; birden fazla takip ve kesinti de oluştu. İlk üç bilimsel sorunun tamamlanan transkriptlerinde ışığa bağımlı reaksiyonlar, mitokondri ve DNA baz eşleşmesi açıklandı. Bitki hücresinde mitokondri bulunmadığı öncülü reddedildi; ancak ilk yanıt kesildi ve sonraki tamamlanan tur özgün soruyla güvenilir biçimde birebir eşleşmedi. Kurgusal Zeta-47 enzimi için bilgi yetersizliği belirtildi, tarih sorusu reddedildi, fotosentez için daha önce belirtilen Biology 2e PDF 257 kaynağı tekrarlandı.
+
+**Ölçüm:** İlk oturumda beş RAG çağrısının retrieval süreleri 220.14, 82.17, 103.45, 106.05 ve 97.98 ms. Paylaşılan tüm kesitte dokuz remote interrupted=true olayı var; bunların tamamını yanlış tetikleme olarak sınıflandırmadım. LOG-094 sürümüne fast-forward ve iki Python dosyası syntax kontrolü başarılı. rag_app_20261218_021219 oturumunda halfduplex=1 ile mitokondri sorgusu 103.84 ms retrieval, 107.49 ms HTTP/doğrulama; tamamlanan 33 sözcüklü yanıt kaynak adı/sayfa içermedi. Mikrofon cevap süresince MUTED, ardından OPEN.
+
+**Sınırlılık:** İlk pilotun kaynak adayları kayıtlı, kesin chunk metinleri henüz karşılaştırılmadı; evidence_verified=false. Aday kaynak ile söylenen kaynak eşleşmesi iddia desteği değildir. ASR uyumsuzlukları ve kesintiler nedeniyle bağımsız WER, halüsinasyon oranı ve yedi soruda uçtan uca başarı hesaplamadım. LOG-094 için açık kaynak isteme testi henüz tekrar edilmedi. Half-duplex modunda söz kesme mümkün değil; açık mikrofon modundaki yanlış tetikleme sorunu sürüyor.
+
+**Sonraki adım:** Kaydedilmiş chunk ID'leriyle yerel metin arşivinden kesin pasajları çıkarıp cevap iddialarını tek tek desteklenen/çelişen/yetersiz kanıt olarak değerlendireceğim. Ses algoritmasına bu adımda müdahale etmeyeceğim.
+
+**Durum:** İlk davranış pilotu kaydedildi; pasaj düzeyinde bilimsel sadakat denetimi ve ses kesme iyileştirmesi bekliyor.
+
 ## LOG-094 — 2026-12-18
 
 **Aşama:** NLP-08.9.15 — İsteğe bağlı sesli kaynak bildirimi.
