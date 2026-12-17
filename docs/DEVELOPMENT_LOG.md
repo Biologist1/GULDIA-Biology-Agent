@@ -1601,3 +1601,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Kararım:** Mevcut 400 RMS ve 3/5 kare yapılandırmasını şimdilik koruyacağım. Yeni bir sorun gözlemlemeden eşikleri, modelleri veya başlatıcıları değiştirmeyeceğim.
 
 **Durum:** İlk canlı söz kesme gözlemim olumlu; nicel doğrulama bekliyor.
+
+## LOG-091 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.5 — Açık mikrofon ve canlı RAG birlikte çalışma gözlemi.
+
+**Gözlemim:** Son canlı oturumumda (e8eb1dce6f59) GLD1 protokolü ve MIC GATE OPEN (3597.316) kaydını gördüm. Paylaştığım son oturum kesitinde sonraki MUTED kaydı bulunmuyor. Üç tamamlanan konuşma turu ve üç başarılı RAG CONTEXT / retrieve_knowledge çağrısını doğruladım. Her çağrıda beş aday pasaj getirildi. Önceki oturumlara ait tekrar paylaşılan kayıtları yeni deney olarak saymadım.
+
+**Ölçümler:** Retrieval süreleri 105.70, 38.86, 37.86 ms (ortalama 60.81 ms); HTTP ve doğrulama dahil 118.08, 42.48, 40.98 ms (ortalama 67.18 ms). En yüksek skorlu adaylar sırasıyla OpenStax Microbiology PDF 181 (0.550504), Environmental Biology PDF 59 (0.620047) ve OpenStax Biology 2e PDF 131 (0.623288). Üç çağrıda evidence_verified=false. Tamamlanan tur transkriptleri sırasıyla 6, 11 ve 28 sözcük. ASR işlem süreleri 0.174, 1.004 ve 0.271 s; üçünde agreement=different ve ground_truth_verified=false. Ses dönüşüm isteklerinde HTTP 200 yanıtları gözlemledim.
+
+**Sınırlılık:** Tarayıcı BARGE_IN telemetrisi bu sunucu kaydında bulunmuyor. LOG-090'daki olumlu canlı gözlemimi koruyorum; ancak otomatik kesme gecikmesi, yanlış tetikleme oranı, referans ASR doğruluğu ve üretilen cevabın kaynak sadakati henüz doğrulanmadı. Üç retrieval çağrısını üç ayrı tamamlanmış yanıtla birebir eşleştirmiyorum. Kesilen konuşmalarda transkript uzunluğu tam yanıt uzunluğu olarak yorumlanamaz.
+
+**Kararım:** Çalışan ses ve RAG yapılandırmasını koruyacağım. Sonraki bilimsel doğrulamada bir tam cevap transkriptini ilgili kesin pasajlarla karşılaştıracağım; yeni bir sorun ortaya çıkmadan başlatıcı veya ses algılama eşiklerini değiştirmeyeceğim.
+
+**Durum:** Açık mikrofon ve canlı RAG birlikte çalışma gözlemi olumlu; bilimsel kaynak sadakati ve nicel ses performansı doğrulaması bekliyor.
