@@ -1443,3 +1443,15 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sınırlılık:** Talimat değişikliği hedeflenen uzunluğu garanti etmez. Gerçek sesli açıklama uzunluğu ve bilimsel doğruluk yeniden test edilecek. RAG shadow yanıtları mevcut generatif cevaba aktarılmıyor. Model, ses servisleri ve pedagojik durum makinesi değiştirilmedi. Mevcut birleşik başlatıcı tüm süreçleri birlikte kapattığından güncellemenin uygulanması için kontrollü yeniden başlatma gerekecek.
 
 **Durum:** Kaynak kodu güncellendi; yerel syntax, regression ve canlı yanıt testi bekliyor.
+
+## LOG-079 — 2026-12-17
+
+**Aşama:** NLP-08.9.13.5 — Model ve uygulama yaşam döngülerinin ayrılması.
+
+**Problem:** Araştırmacı tekrarlanan uzun açılış süresini bildirdi. LOG-076 üç modelin ilk hazır kontrolüne kadar 85 s ölçümü mevcut. start_rag_research.sh tek yaşam döngüsüyle bütün süreçleri kapattığından ana uygulama değişikliklerinde gereksiz model yükleme yapılıyor.
+
+**Geliştirme:** Mevcut doğrulanmış başlatıcı korunarak start_rag_models.sh (53ec809a322bb7b181e83a0991c300848a9a48342dce6f32ba2101b96f73c538) ve start_rag_app.sh (066dc6180412a98741df97f3f29b0de51fe60c80758aac0d426d2eaa1c694760) eklendi. Uzak içerikler doğrulandı. Model başlatıcısı RAG/ASR/VC sağlık kontrolleri, kademeli başlangıç süreleri ve PID temizliği içeriyor. Ayrı uygulama başlatıcısı model servislerini sağlık sorgusuyla kontrol edip yalnızca uvicorn 7863 sürecini GULDIA_RAG_SHADOW=1 ile çalıştırıyor. Log dizinleri rag_models_* ve rag_app_* olarak ayrıldı.
+
+**Sınırlılık:** İlk soğuk model yükleme süresini azaltma iddiası yok. Yerel bash syntax, üç modelin ayrı başlatılması, uygulama yeniden başlatılırken model PID'lerinin değişmemesi ve zaman kazancı henüz doğrulanmadı. Mevcut çalışan birleşik oturum zorla kapatılmayacak. Model ağırlıkları ve bağımlılıklar değişmedi.
+
+**Durum:** Ayrı geliştirme başlatıcıları hazır; yerel test bekliyor.
