@@ -1533,3 +1533,17 @@ ve kütüphane uyumluluğunun incelenmesi.
 **Sonraki adım:** Güncel rag_app logundaki RAG CONTEXT, TOOL, REPLY METRICS ve hata kayıtlarıyla cevap transkriptini karşılaştırmak. Model servisleri açık kalacak; doğrulama öncesi kod değiştirilmeyecek.
 
 **Durum:** Kaynak belirtildiğine ilişkin ilk araştırmacı bildirimi alındı; teknik ve bilimsel doğrulama bekliyor.
+
+## LOG-086 — 2026-12-18
+
+**Aşama:** NLP-08.9.14.2 — İlk canlı kaynak bağlamı çağrısının doğrulanması.
+
+**Gerçekleşen:** Ayrı uygulama başlatıcısı rag_app_20261218_001933 log dizininde Uvicorn PID 2542 ile hazır oldu; WebSocket /live kabul edildi. RAG CONTEXT ve TOOL retrieve_knowledge ok olayları, ardından tamamlanan turn 1 ve REPLY METRICS kaydı görüldü. Araştırmacı sesli yanıtta kaynak belirtildiğini bildirdi.
+
+**Ölçümler:** Retrieval 102.44 ms, HTTP ve doğrulama 107.35 ms. Beş aday: OpenStax Biology 2e PDF 241 (0.623080), 253 (0.599662), 240 (0.597285), Environmental Biology PDF 62 (0.596664), Biology 2e PDF 257 (0.591424). evidence_verified=false. Çıktı transkripti 730 karakter, 84 sözcük. ASR ses kaydı 7.712 s, aktif ses %61.4, RMS 1600.71, peak 12100; ASR işlem 0.700 s, agreement=different, ground_truth_verified=false. MIC GATE MUTED 2481.859, OPEN 2531.562; fark 49.703 s, saf üretim veya ses dönüşümü gecikmesi olarak yorumlanamaz. Ses dönüşüm HTTP istekleri 200 OK.
+
+**Sınırlılık:** Canlı kaynak bağlamı aracı başarıyla döndü; mevcut kod akışı pasajları Gemini Live tool response ile iletiyor. Söylenen cevabın tam transkripti, kullanılan sayfalar ve pasajların iddiaları destekleyip desteklemediği henüz incelenmedi. Üretilen yanıtın doğruluğu, kaynak sadakati, kesintisiz oynatma ve ilk ses gecikmesi ölçülmedi. Model süreçlerinin PID sürekliliği ayrıca doğrulanmadı.
+
+**Sonraki adım:** Tam yanıt transkriptini ve bu çağrıda getirilen beş kesin chunk metnini yerel corpus üzerinden eşleştirerek iddia-kanıt ve atıf denetimi yapmak. Sonraki kontrollü sorgularda kaynak bulunmaması ve konu dışı girdiler de test edilecek.
+
+**Durum:** Canlı kaynak bağlamı entegrasyonunun ilk başarılı çağrısı doğrulandı; bilimsel cevap validasyonu bekliyor.
