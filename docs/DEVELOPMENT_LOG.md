@@ -6,6 +6,24 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-098 — 2026-12-28
+
+**Aşama:** NLP-08.9.15 — Canlı pilot kaynak denetimini kapatma ve kontrollü benchmark hazırlığı.
+
+**Gerçekleşen:** LOG-095 canlı pilotumdaki kalan iki RAG çağrısının kayıtlı beşer kesin pasajını yerelden çıkardım. Yapay zekâ destekli ön incelememde 450. satırdaki aday kümesini kurgusal Zeta-47 sorusunun öncesindeki retrieval kaydı olarak değerlendirdim. 295. satırdaki aday kümesinde bitki hücresi/mitokondri konusuna yakın pasajlar bulunduğunu, fakat tamamlanan turun güvenilir biçimde eşlenemediğini kaydettim.
+
+**Kurgusal tanımlayıcı denetimim (450. satır):** Retrieval 97.98 ms, en yüksek benzerlik skoru 0.506423. Biology 2e PDF 1565, 1574 ve 1564 dizin; PDF 1541 cevap anahtarı; PDF 1188 değerlendirme soruları içermektedir. İncelenen beş adayın hiçbirinde kurgusal enzimin işlevini destekleyen kanıt bulunmadı. Tamamlanan ilgili turda GÜLDİA bilgi yetersizliğini belirtti ve enzim işlevi uydurmadı. Bu tek gözlemden bütün corpus içinde terimin bulunmadığını, genellenebilir abstention başarısını veya halüsinasyon oranını çıkarmadım.
+
+**Kesintili tur denetimim (295. satır):** Retrieval 106.05 ms; beş aday Biology 2e PDF 954 (terimler listesi), 1546 (cevap anahtarı), 643 (iki farklı bilimsel açıklama pasajı) ve 960 (değerlendirme soruları). PDF 1546/643 mitokondrinin ökaryotlarla ilişkisini destekleyen içerikler barındırsa da beş adayın hiçbiri tamamlanan yanıtı kesin olarak eşleyemez. RAG çağrısı ile bir sonraki tamamlanan tur arasında sekiz uzak interrupted=true kaydı var; kaydedilen kullanıcı transkripti tek sözcük ve önceki planlı biyoloji sorusuyla güvenilir biçimde eşleştirilemiyor. Bu turu iddia desteği ve kaynak sayfası oranlarına dahil etmedim; kesintileri yanlış tetikleme olarak etiketlemedim.
+
+**Pilot kapanışım:** Beş RAG çağrısının toplam 25 aday oluşumunu okudum. Tüm çağrıların ortalama retrieval süresi 121.96 ms (N=5; service retrieval, TTFA veya uçtan uca gecikme değil). LOG-097'deki 3 yanıt/19 iddia için geçici 18/19 kaynak desteği ve 11/19 belirtilen sayfa kapsamı değerlerini değiştirmedim. Bir kurgusal soru için bilgi yetersizliği bildirimi, bir tarih sorusu için kapsam reddi ve bir güvenilir eşleştirilemeyen kesintili turu ayrı nitel gözlemler olarak tuttum. Kesin turn/araç girdisi eşlemesi ve uzman onayı eksik olduğundan nihai benchmark sonuçları üretmedim.
+
+**Kararım:** Dizin, cevap anahtarı, soru/şık ve açıklama pasajlarını ayırt etmeye yönelik filtreleme/reranking yaklaşımını yalnız geliştirme kümesinde sınayacağım. Kesin olmayan kanıtı doğru bilgi saymayacağım; tek örnekten benzerlik eşiği seçmeyeceğim. Canlı uygulamama müdahale etmedim. Ham pasajlar, log ve sesler yerelde kaldı.
+
+**Sonraki adım:** 120 taslak sorunun dev/test ayrımını eski pilot ve önceden kullanılan benchmark sorularıyla içerik örtüşmesine göre kontrol edeceğim. Metin/çeviri eşdeğerliğini ve kapsam adaylarını doğrulayacağım; test kümesini aday araması ve model ayarı öncesi donduracağım. Sonrasında altı retrieval koşulunun aday havuzunu oluşturup gold kanıtları uzman incelemesine hazırlayacağım. Araştırma soruları AS1–AS4 için kontrollü deneyler tamamlanmadan makalede nihai performans iddiası sunmayacağım.
+
+**Durum:** Canlı pilotun beş retrieval çağrısına ait aday pasajların ön incelemesi tamamlandı. Bağımsız uzman doğrulaması, kesin tur eşleştirmesi ve kontrollü benchmark deneyleri bekliyor.
+
 ## LOG-097 — 2026-12-28
 
 **Aşama:** NLP-08.9.15 — Canlı pilot RAG yanıtlarımın iddia düzeyinde ön kaynak denetimi.
