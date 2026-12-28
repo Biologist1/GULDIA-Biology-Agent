@@ -1,3 +1,19 @@
+## LOG-105 — 2026-12-28
+
+**Konu:** Geliştirme kümesinin YZ destekli ikinci pasaj ön incelemesi ve toplu ek kanıt arama hazırlığı.
+
+**Gerçekleşen:** 25 geliştirme sorusu için önceki 709 soru-pasaj çiftini içeren dosyayı korudum. 257 kararsız çifti soru-özel bilimsel iddialar, tüm metin üzerinde anahtar kavram taraması, kaynak pasaj kesitleri ve seçilmiş tam pasaj kontrolleri ile ikinci kez taradım. 36 çifti destekleyici, 187 çifti ilgisiz/desteklemiyor olarak **geçici** yeniden etiketledim; 34 çifti kararsız bıraktım. Toplam ön etiket dağılımım 194 destekleyici, 481 ilgisiz/desteklemiyor, 34 kararsız oldu (709). Önceki 452 etiket bu aşamada yeniden bağımsız uzman incelemesinden geçirilmedi. 18 soruda havuz içi önerilen destek, 7 soruda belirsiz cevaplanabilirlik durumu sürdü.
+
+**Kapsam:** C4 bitkilerinin fotorespirasyonu azaltması ve ekolojik niş–habitat ayrımı için getirilen havuzda doğrudan yanıt kanıtını belirleyemedim. Bu, aktif derlemde kanıtın bulunmadığının ispatı değildir. Beş kapsam sınama sorusunda da yanıtlanabilirlik kararını kesinleştirmedim.
+
+**Uygulama:** `experiments/paper_ai_review_v3.py` ile sabitlenmiş geliştirme soru/havuz SHA-256 değerlerini doğrulayan, mevcut çalışma durumunu değiştirmeden ayrı V3 oluşturabilen, önceki çözülmüş etiketleri ve uzman/arama onayını koruyan betiği hazırladım. 25 soruya özgü, havuz dışı aktif derlem adaylarını toplu çıkaran sözlüksel arama planı ekledim. Raporda eşleşme sayıları, sayfa ve pasaj kimlikleri bulunacak; bunlar doğrulanmış kanıt değildir. Yerel 6793 aktif pasajın kendisi bu çalışma ortamında bulunmadığından gerçek ek arama henüz çalıştırılmadı.
+
+**Doğrulama:** Gerçek yüklenmiş dev soru/havuz dosyalarında V3 dönüşümü başarılı; CLI çıktısı aynı JSON ile bayt düzeyinde aynı. Mevcut insan etiketlerinin/işaretlerinin korunması ve sentetik havuz dışı arama kontrolleri başarılı. Python sözdizimi kontrolü başarılı. V3 ön etiket JSON SHA-256: 1831b50116a7cf13be800c0ff437da9e659237b8b6d06ff4511940d6ff2735e5.
+
+**Karar:** YZ ön etiketleme, bağımsız uzman doğrulaması değildir. 95 test sorusu için sonuç üretmedim. Eksik kanıtı varmış gibi göstermeden, derlem araması ve bilimsel kontrolün ardından nihai geliştirme etiketlerini donduracağım.
+
+**Durum:** V3 ön değerlendirme hazır; 34 kararsız çift, gerçek ek derlem araması ve uzman doğrulaması bekliyor.
+
 ## LOG-104 — 2026-12-28
 
 **Konu:** Pasaj değerlendirme arayüzündeki taslak kaydı ve uzman onayının ayrıştırılması.
