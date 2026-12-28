@@ -31,7 +31,18 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 def read_rows(path):
-    return [json.loads(s) for s in Path(path).read_text(encoding="utf-8").splitlines() if s.strip()]
+    # JSONL records are delimited by physical newlines, not Unicode line
+    # separators (e.g. U+2028 or U+0085 inside extracted PDF text).
+    rows=[]
+    with Path(path).open("r", encoding="utf-8", newline="\n") as stream:
+        for line_no, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}: invalid JSONL record at physical line {line_no}: {exc}") from exc
+    return rows
 
 def write(path, obj):
     path = Path(path)
