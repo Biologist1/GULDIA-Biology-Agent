@@ -6,6 +6,36 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-097 — 2026-12-28
+
+**Aşama:** NLP-08.9.15 — Canlı pilot RAG yanıtlarımın iddia düzeyinde ön kaynak denetimi.
+
+**Gerçekleşen:** Yerel WSL ortamımda yeni validasyon altyapısının 14 sentetik birim testini başarılı tamamladım ve 120 etiketsiz taslak benchmark maddemi oluşturdum (25 geliştirme/95 test önerisi). LOG-095'in 18 Aralık canlı pilot kaydından `pilot-audit` ile kaynak adaylarını çıkardım. İlk üç tamamlanan bilimsel yanıtın öncesindeki RAG kayıtlarına ait beşer pasajı, kesin chunk kimlikleri üzerinden yerel arşivimden okudum. Ham log, ses, pasaj metni ve deney verilerimi GitHub'a aktarmadım.
+
+**Gözlem:** Paylaşılan log kesitinde beş RAG çağrısı (25 aday oluşumu), iki oturumda dokuz tamamlanmış tur ve dokuz uzak kesinti olayı gördüm. Bunlar dokuz bağımsız soru veya dokuz hatalı kesinti değildir. İlk üç RAG kaydı zaman sırasına göre ilgili yanıtlarla uyumludur; kesin araç sorgusu/turn kimliği eşleştirmesi henüz tamamlanmamıştır. Pilot logunda evidence_verified=false olarak kaydedilen durumu değiştirmedim.
+
+**Ön denetim yöntemi:** Yapay zekâ destekli ilk incelemede yanıtları atomik bilimsel iddialara ayırdım. Beş getirilen aday pasajın birleşimi içinde açıkça desteklenen, çelişen veya yetersiz kanıtlı iddiaları işaretledim. Ayrıca yanıtın belirttiği tek PDF sayfasının açıkça desteklediği iddia sayısını ayrı bir metrik olarak kaydettim (sayfa kapsamı; nihai citation accuracy veya kaynakların gerçekten üretimde kullanıldığına dair kanıt değildir). Bu etiketler bağımsız alan uzmanı incelemesi bekleyen pilot etiketlerdir; dondurulmuş test veri kümesine ait değildir.
+
+| Pilot yanıt | RAG log satırı | Retrieval (ms) | İddia | Destek | Yetersiz kanıt | Çelişki | Belirtilen sayfa desteği |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Işığa bağlı fotosentez | 45 | 220.14 | 10 | 9 | 1 | 0 | 5 |
+| Mitokondri | 138 | 82.17 | 5 | 5 | 0 | 0 | 4 |
+| DNA baz eşleşmesi | 193 | 103.45 | 4 | 4 | 0 | 0 | 2 |
+| Toplam (süre: ortalama) | — | 135.25 | 19 | 18 | 1 | 0 | 11 |
+
+**Pasaj düzeyinde bulgularım:**
+- Fotosentez: OpenStax Biology 2e PDF 257 ve 248 birlikte 9/10 iddiayı açıkça destekledi; uyarılmış elektronun elektron taşıma zincirine aktarılması için aynı aday metinlerde doğrudan ifade yerine dolaylı kanıt vardı. Belirtilen PDF 257 tek başına 5/10 iddiayı destekledi.
+- Mitokondri: OpenStax Biology 2e PDF 129 ve 1062 birlikte 5/5 iddiayı destekledi. Belirtilen PDF 129 tek başına 4/5 iddiayı destekledi. Aerobik solunum bağlamının açıklanması gerektiğini ve PDF 129'un basılı sayfa 118'e karşılık geldiğini not ettim.
+- DNA: Normal tamamlayıcı baz eşleşmesinde A–T ve G–C iddiaları OpenStax Biology 2e PDF 109'da açıkça bulunuyor (aday sırası 5, skor 0.489502). A/G purin ve T/C pirimidin sınıflandırması Biology 2e PDF 108 (sıra 4) ve OpenStax Microbiology PDF 427 (sıra 3) ile destekleniyor. Belirtilen PDF 109 tek başına 2/4 iddiayı açıkça destekliyor. İlk sıradaki Microbiology PDF 449 (skor 0.526471), bir çoktan seçmeli soru seçeneği olarak yanlış A–G eşleşmesi ifadesini içeriyor; bunu doğru bilimsel önermeye kanıt saymadım. İkinci aday mutasyon bağlamındadır. Soru/şık ve bilimsel açıklama ayrımının retrieval/reranking aşamasında sınanması gerektiğini belirledim.
+
+**Ön sonuç:** Bu üç yanıtta 18/19 (%94.74) iddia desteği ve 11/19 (%57.89) belirtilen PDF sayfası kapsamı hesapladım. Bunlar aynı küçük pilot örneklemindeki betimsel, geçici oranlardır; bağımsız bilimsel doğruluk, halüsinasyon oranı, sistem geneli faithfulness veya nedensel RAG etkisi değildir. DNA sorusunun kayıtlı transkripti belirgin bozulmalar içeriyor; referans ses/transkript ve eşlenmiş deney koşulları olmadan WER, ASR hata etkisi veya Dual-ASR üstünlüğü hesaplamadım.
+
+**Karar:** Çıktılarımda kaynak sayfası kapsamı ile aday bağlamına dayandırmayı ayrı tutacağım. Çoktan seçmeli soru seçeneklerini doğrulanmış bilgi olarak kabul etmeyen pasaj türü denetimini geliştirme kümesinde sınayacağım; çalışan canlı uygulamamı bu pilot gözleme dayanarak değiştirmedim.
+
+**Sonraki adım:** Geri kalan iki RAG kaydının tur bağlantısını, kesintilerini ve kapsam dışı/kurgusal soru davranışını ayrı inceleyeceğim; kesin eşleştirme sağlanamayan örnekleri puanlamayacağım. Uzman onaylı gold etiketleri ve geliştirme/test ayrımını sabitledikten sonra AS1–AS4'ün kontrollü deneylerine geçeceğim.
+
+**Durum:** Üç pilot bilimsel yanıtın yapay zekâ destekli ilk kaynak denetimi kaydedildi; bağımsız uzman incelemesi ve makale deneyleri tamamlanmadı.
+
 ## LOG-096 — 2026-12-28
 
 **Aşama:** NLP-08.9.15 — Makale için AS1–AS4 doğrulama altyapısına geçiş.
