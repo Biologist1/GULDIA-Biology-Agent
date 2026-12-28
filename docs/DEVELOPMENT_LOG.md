@@ -1,3 +1,15 @@
+## LOG-111 — 2026-12-29
+
+**Konu:** AS1 kapsamında mevcut bağımsız Whisper deneyimin bilgi erişimine etkisini değerlendirme altyapısı.
+
+**Gerçekleşen:** Yerel holdout deneyimde daha önce kaydettiğim sekiz ses kaydına ait dört yapılandırmanın (32 transkript) sonuç dosyasını doğruladım. Biyoloji içeren altı kayda ait 24 transkripti, aynı referans metinleriyle eşleştirerek sabit Türkçe BGE-M3 ve 6.793 pasajlık Exact Cosine araştırma havuzu üzerinde değerlendirecek `experiments/paper_as1_retrieval_stability.py` betiğimi ekledim. İlk 1, 5 ve 10 pasajın örtüşmesini, ilk sıra eşleşmesini ve boş ASR sorgularını ayrı hesaplayacağım. Kaynak dosya ile corpus/vektör/kimlik arşivinin SHA-256 değerlerini kaydedeceğim.
+
+**Doğrulama:** Syntax ve sentetik sıralama örtüşmesi öz testleri başarılı. 32 kayıtlık sentetik veri ile girdi bütünlüğünü doğruladım ve eksik kayıt durumunun reddedildiğini gözlemledim. Gerçek WSL/GPU çalıştırması henüz yapılmadı. Sonuçlar yerelde kalacaktır.
+
+**Sınırlılık:** Temiz referans metninin ilk 10 arama sonucu uzman onaylı gold değildir. Bu çalışma ASR kaynaklı sıralama değişimini ölçer; bilimsel Recall@10 veya Gemini/Faster-Whisper/çift-ASR doğruluğu karşılaştırması yerine geçmez. Ana canlı uygulamayı değiştirmedim.
+
+**Sonraki adım:** Betiğimi yerel WSL ortamında çalıştırarak altı biyoloji kaydı üzerinden yapılandırma bazlı teknik sıralama uyumunu raporlayacağım.
+
 ## LOG-110 — 2026-12-28
 
 **Konu:** Holdout aday dosyamın bağımsız teknik yeniden hesaplaması ve AI destekli geçici içerik ön incelemesi.
