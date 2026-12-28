@@ -6,6 +6,29 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-102 — 2026-12-28
+
+**Aşama:** NLP-08.9.16 — Yapay zekâ destekli geliştirme aday ön etiketleme.
+
+**Gerçekleşen:** Yerel WSL ortamımda üretilen dev soru ve aday dosyalarını özel çalışma ortamında incelemeye sundum. Soru dosyası SHA-256 değeri aday manifestiyle eşleşti; 25 dev soru kimliği, 709 soru–aday oluşumu ve bunların 627 benzersiz chunk ID'si doğrulandı. Test sorularımı bu incelemeye dahil etmedim.
+
+**Yöntem:** Strateji ve sıralama bilgilerini göstermeyen, soru kimliği ve pasaj ID'sinden türetilen deterministik sırada yapay zekâ destekli ön taramayı uyguladım. Her olağan soru için belirgin konu ipuçlarını öne çıkaran metin alıntılarını inceleyip en az bir hedef iddiayı açıkça veya kısmen destekleyen adayları geçici ilgili olarak işaretledim. Geniş konu/terim ipuçlarının hiçbirinin tam pasajda bulunmadığı adayları sözcüksel ön eleme ile geçici ilgisiz olarak işaretledim; bu yöntem eşanlamlı veya örtük kanıtı kaçırabilir, nihai bilimsel relevance etiketi değildir. Geri kalan adayları kararsız bıraktım. Hiçbir adayın görülmediği durumdan bütün corpus'ta kaynak yokluğu çıkarmadım.
+
+| Ön etiket | Aday oluşumu |
+|---|---:|
+| Açık/kısmi destek önerisi (relevant) | 158 |
+| Sözcüksel ön eleme (irrelevant) | 294 |
+| Kararsız (uncertain) | 257 |
+| Toplam | 709 |
+
+**Taslak soru düzeyi:** 20 olağan dev sorusunun 18'inde önerilen yanıt iddialarını ve destekleyici adayları hazırladım. C4 bitkilerinde fotorespirasyon ve ekolojik niş/habitat ayrımı için doğrudan kanıt eksikliği olasılığını not ettim; bu iki soru ile beş kapsam sınaması için cevaplanabilirlik kararını boş bıraktım. Beş kapsam sınamasında üç kurgusal tanımlayıcı ve iki özel bilimsel konu var. Aday içinde yeterli kanıt görülmemesi kapsam dışında olunduğunu doğrulamaz.
+
+**Doğrulama:** Özel çalışma dosyam `dev_review_prelabels_v2.json`, orijinal draft ve candidate SHA-256 bağlarına sahip. Gerçek yüklenen dev aday dosyasından oluşturulan inceleme nesnesinde 25 soru ve 709 öneri yüklendi; uzman onayı yokken gold export reddedildi. Bu uyumluluk kontrolü aktif WSL corpus'unun tamamıyla yeniden çalıştırma veya uzman etiketleme testi değildir. Dosyada 0/25 uzman onayı var, reviewer alanları boş, ek corpus araması yapılmış sayılmadı. Öneri dosyası ve pasaj içerikleri GitHub'a aktarılmadı.
+
+**Sonraki adım:** Öneri dosyasını WSL'de ayrı çalışma kopyasından açacağım. Tam pasajlar üzerinden geçici etiketleri doğrulayacağım, kararsızları çözeceğim, ek corpus araması ve uzman onayını her soru için kaydedeceğim. Daha sonra yalnız dev olarak etiketlenmiş relevance skorlarını hesaplayacağım. Nihai test için ayrı, dondurulmuş tasarım ve bağımsız değerlendirme gereğini koruyacağım.
+
+**Durum:** AI destekli ön etiketleme ve format uyumluluğu tamamlandı; gerçek uzman doğrulaması ve gold değerlendirme bekliyor. Bu oranlar retrieval başarısı değildir.
+
 ## LOG-101 — 2026-12-28
 
 **Aşama:** NLP-08.9.16 — ANN örtüşme denetimim ve kör uzman etiketleme altyapım.
