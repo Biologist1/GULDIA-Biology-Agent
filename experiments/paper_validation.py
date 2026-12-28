@@ -192,7 +192,8 @@ def candidate_digest(qs):
     payload=[(k,r["question_tr"],r["question_en"],r["proposed_split"]) for k,r in sorted(qs.items())]
     return hashlib.sha256(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
 
-def score_retrieval(gold_path,candidates_path,draft_path):
+def score_retrieval(gold_path,candidates_path,draft_path,split="test"):
+    need(split in {"dev","test"},"Invalid scoring split")
     gold=question_map(gold_path,True); draft=question_map(draft_path); raw=load(candidates_path)
     need(candidate_digest(gold)==candidate_digest(draft),"Reviewed queries/splits differ from captured draft")
     need(raw["question_file_sha256"]==sha(draft_path),"Candidate file not bound to draft")
@@ -200,9 +201,9 @@ def score_retrieval(gold_path,candidates_path,draft_path):
     need(len(lookup)==len(raw["records"]) and set(lookup)==set(draft),"Incomplete rankings")
     groups=collections.defaultdict(list); overlaps=collections.defaultdict(list)
     all_ids=set(load(PILOT/"chunk_ids.json"))
-    test=[(qid,r) for qid,r in gold.items() if r["proposed_split"]=="test" and r["answerable"]]
-    need(bool(test),"No reviewed answerable test set")
-    for qid,r in test:
+    selected=[(qid,r) for qid,r in gold.items() if r["proposed_split"]==split and r["answerable"]]
+    need(bool(selected),f"No reviewed answerable {split} set")
+    for qid,r in selected:
         need(set(r["gold_ids"])<=all_ids,"Gold outside active corpus")
         ranks=lookup[qid]["rankings"]
         for strategy in STRATEGIES:
@@ -212,7 +213,7 @@ def score_retrieval(gold_path,candidates_path,draft_path):
                 for method,rank in (("exact",exact),("hnsw",ann)):
                     groups[f"{strategy}_{method}@{k}"].append(retrieval_metrics(r["gold_ids"],rank,k))
                 overlaps[f"{strategy}@{k}"].append(len(set(exact[:k])&set(ann[:k]))/k)
-    return dict(n=len(test),gold_relevance="Known reviewed relevant passages; not exhaustive corpus recall",
+    return dict(n=len(selected),split=split,gold_relevance="Known reviewed relevant passages; not exhaustive corpus recall",
                 metrics={k:mean_records(v) for k,v in groups.items()},
                 ann_overlap={k:statistics.mean(v) for k,v in overlaps.items()})
 
@@ -408,7 +409,7 @@ def main():
     sub.add_parser("preflight")
     c=sub.add_parser("candidates");c.add_argument("--questions",type=Path,default=QUESTIONS);c.add_argument("--output",type=Path,required=True);c.add_argument("--depth",type=int,default=20)
     c=sub.add_parser("pilot-audit");c.add_argument("--log",type=Path,required=True);c.add_argument("--output",type=Path,required=True)
-    c=sub.add_parser("retrieval-score");c.add_argument("--gold",type=Path,required=True);c.add_argument("--candidates",type=Path,required=True);c.add_argument("--draft",type=Path,default=QUESTIONS);c.add_argument("--output",type=Path,required=True)
+    c=sub.add_parser("retrieval-score");c.add_argument("--gold",type=Path,required=True);c.add_argument("--candidates",type=Path,required=True);c.add_argument("--draft",type=Path,default=QUESTIONS);c.add_argument("--split",choices=["dev","test"],default="test");c.add_argument("--output",type=Path,required=True)
     c=sub.add_parser("asr-retrieval-score");c.add_argument("--input",type=Path,required=True);c.add_argument("--gold",type=Path,required=True);c.add_argument("--output",type=Path,required=True)
     c=sub.add_parser("whisper-capture");c.add_argument("--input",type=Path,required=True);c.add_argument("--output",type=Path,required=True)
     for name in ("asr-score","claim-score","performance-score"):
@@ -417,7 +418,7 @@ def main():
     if a.cmd=="preflight":preflight()
     elif a.cmd=="candidates":prepare_candidates(a.questions,a.output,a.depth)
     elif a.cmd=="pilot-audit":extract_pilot(a.log,a.output)
-    elif a.cmd=="retrieval-score":write(a.output,score_retrieval(a.gold,a.candidates,a.draft))
+    elif a.cmd=="retrieval-score":write(a.output,score_retrieval(a.gold,a.candidates,a.draft,a.split))
     elif a.cmd=="asr-retrieval-score":write(a.output,score_asr_retrieval(a.input,a.gold))
     elif a.cmd=="whisper-capture":collect_whisper(a.input,a.output)
     elif a.cmd=="asr-score":write(a.output,score_asr(a.input))
