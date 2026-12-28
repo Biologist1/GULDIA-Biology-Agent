@@ -6,6 +6,22 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-096 — 2026-12-28
+
+**Aşama:** NLP-08.9.15 — Makale için AS1–AS4 doğrulama altyapısına geçiş.
+
+**Gerçekleşen:** GitHub'daki 51b8a24 commit'ini salt okunur çalışma kopyasına aldım. Ana çalışan uygulamama müdahale etmeden bağımsız araştırma betiklerimi geliştirdim. Türkçe ve İngilizce 100 biyoloji sorusu ile 20 kapsam sınaması adayı hazırladım. Hepsini taslak, doğrulanmamış olarak işaretledim; 25 geliştirme ve 95 test maddesi önerdim. Gold pasajların ve corpus kapsamının yerel uzman incelemesi beklediğini açıkça kaydettim.
+
+**Deney altyapısı:** AS1 için aynı ses dosyasına bağlı referans/Gemini/Whisper ve offline seçilmiş Dual-ASR WER/CER, terim koruma, seçim kapsamı ve downstream retrieval ölçümünü hazırladım. AS2 için 6793 pilot pasaj üzerinde TR/EN/çift dilli exact/HNSW aday havuzu, gold Recall/Precision/HitRate/MRR ve ayrı ANN örtüşmesi tanımladım. AS3 için LOG-095 kaydındaki kesin chunk ID'lerini yerelde çıkarmayı ve araştırmacı iddia etiketlerini puanlamayı hazırladım; yanıtı log satırına kesin bağlamadan etiketlemedim. AS4 için tekrarlı süre/başarı/örneklenen VRAM kayıtlarını özetleyen ve eksik veriyi sıfıra çevirmeyen hesaplama altyapısı ekledim. Gerçek bulut üretici 2x2 koşulu, canlı TTFA toplama ve GPU çalıştırması beklemektedir.
+
+**Doğrulama:** Mevcut 63 Python kaynağı AST ve 6 Bash betiği syntax kontrolünü geçti. 12 bağımsız mevcut modül 150/150 gömülü örnekte başarılı. Public checkout'ta gerçek biology_lexicon.json ve scientific_claims.json bulunmadığı için orijinal fusion, bilimsel benchmark ve kısa yanıt denetimi gerçek veriyle çalışmadı. Varsayılan input evidence validator eksik lexiconla fail-closed davrandı; küçük sentetik test lexiconuyla 13/13 validator ve 27/27 fusion sınıf kararı geçti. Yeni deney altyapısının 14 sentetik unittest testi geçti. Bunlar gerçek ses tanıma doğruluğu, bilimsel yanıt doğruluğu veya uçtan uca hız ölçümü değildir.
+
+**Sınırlılık:** Yerel WSL/GPU, izin manifesti, vektör arşivi, gerçek ses kayıtları ve LOG-095 ham logları bu çalışma ortamında bulunmadığından AS1–AS4'ün bilimsel sonuçlarını ölçmedim. Fusion canlı kararı değiştirmiyor. Mikrofon yanlış tetikleme problemi ve kaynak sadakati validasyonu kapanmadı. Yeni bir öğrenci erişimi, model veya ses eşikleri değiştirmedim; özel veriler GitHub'a aktarılmadı.
+
+**Sonraki adım:** WSL'de mevcut veri arşivini preflight ile doğrulayıp LOG-095 kesin pasajlarını çıkaracağım. Geliştirme/test ayrımını donduracağım, aday havuzundan gold etiketleri doğrulayacağım ve dört araştırma sorusunu gerçek, izinli, yerel veriyle ölçeceğim.
+
+**Durum:** Deney tasarımı, veri kümesi taslağı ve çalıştırılabilir ölçüm altyapısı hazır; bağımsız bilimsel validasyon bekliyor.
+
 ## LOG-095 — 2026-12-18
 
 **Aşama:** NLP-08.9.15 — Canlı halüsinasyon ve kaynak bildirimi pilotu.
