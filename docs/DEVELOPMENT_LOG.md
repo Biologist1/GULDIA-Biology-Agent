@@ -6,6 +6,18 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-103 — 2026-12-28
+
+**Aşama:** NLP-08.9.16 — Yerel kör inceleme aracı JSONL ayrıştırma hatası.
+
+**Gözlemim:** WSL'de ön etiket dosyasını çalışma kopyasına aldıktan sonra inceleme aracım `load_active()` sırasında `chunks_v1/chunks.jsonl` okuyucusunda JSONDecodeError ile durdu. Paylaştığım traceback son hata iletisinden önce kesildiğinden özgün corpus dosyasındaki kesin hata satırı henüz doğrulanmadı. `cp -n` uyarısı bir dosya kopyalama hatası değildi.
+
+**Tanı ve çözümüm:** Genel JSONL okuyucum Python `str.splitlines()` kullanıyordu; bu yöntem JSON dizgesi içindeki U+2028, U+2029 ve U+0085 gibi PDF metin ayırıcılarını da kayıt sonu kabul edebiliyor. Bu hatayı aynı Unicode ayırıcıları içeren sentetik JSONL ile yeniden ürettim. Okuyucuyu fiziksel LF satır sonlarını esas alan dosya iterasyonuna değiştirdim. Gerçek bozuk JSONL kaydına rastlanırsa dosya adı ve fiziksel satır numarasıyla hata verecek; hiçbir kayıt sessizce atlanmayacak veya değiştirilmedi. Aktif corpus, embedding arşivi, aday dosyaları ve ön etiketlerime müdahale etmedim.
+
+**Doğrulama:** Unicode ayırıcıların korunması ve bozuk fiziksel kayıt hata satırının raporlanması için iki yeni sentetik test geçiyor. Genişletilmiş validasyon 17/17, inceleme aracı testleri 8/8 başarılı. WSL corpus'um üzerindeki gerçek tekrar çalıştırma henüz bekliyor; olası kök nedenin gerçek dosyada giderildiğini bu aşamada iddia etmiyorum.
+
+**Sonraki adım:** Yerel araştırma dalımı fast-forward ile eşitleyip mevcut ön etiket çalışma dosyasını koruyarak inceleme aracını yeniden başlatacağım. Yeni hata çıkarsa fiziksel satır numarasını inceleyeceğim.
+
 ## LOG-102 — 2026-12-28
 
 **Aşama:** NLP-08.9.16 — Yapay zekâ destekli geliştirme aday ön etiketleme.
