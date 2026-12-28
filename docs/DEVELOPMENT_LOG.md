@@ -1,3 +1,17 @@
+## LOG-108 — 2026-12-28
+
+**Konu:** V4 yerel doğrulaması ve etiketlerden bağımsız 95 soruluk teknik holdout ölçüm planının sabitlenmesi.
+
+**Gerçekleşen:** Yerel WSL ortamımda `4fe67b0` revizyonuna fast-forward güncelleyerek V4 birleştirme betiğini çalıştırdım. Terminal çıktısı 709 ilk havuz ve 208 ek aday için beklenen V4 dağılımını doğruladı: 288 destekleyici, 573 ilgisiz, 56 kararsız (917 soru–pasaj çifti); 19 önerilen cevaplanabilir soru. Nihai gold mevcut değil.
+
+**Karar:** Uzman relevance etiketleri beklerken bağımsız teknik ölçümü ayırdım. Değiştirilmemiş v2 soru önerisinin SHA-256 değeri 62db6efa963f12c8816eee11a73e22701a6611a5441005aa948b46192ada335e; 25 dev/95 test, testte 80 olağan biyoloji, 7 kurgusal ad ve 8 uzmanlık kapsamı adayı. Deterministik 95 test JSONL alt kümesinin SHA-256 değeri 61d3bccecc6dfbc1f8d1e9ccd7d1123ff03f1e1ebffdc7d4c60895dd89eeda1e. Altı mevcut koşulu aynı BGE-M3 ve mevcut pilot derlemde (TR/EN/çift dilli × exact/HNSW, depth=20) ölçmek üzere önceden belirledim. Test çıktısına bakarak yöntem seçimi ya da optimizasyon yapmayacağım. Bu mühendislik planı nihai bilimsel split veya gold onayı değildir.
+
+**Uygulama:** `experiments/paper_holdout_engineering.py` ile soru/geliştirme/sabit derlem hash kontrolleri, değiştirilemez plan kaydı, yerel ve yeniden yazılmayan aday çıktısı, overlap@1/3/5/10, top-1 eşleşmesi, ortak iki dilli embedding batch süresi ve yöntem başına arama medyan/p95 süreleri üretilecek. Ayrı olağan/kurgusal/uzmanlık strata raporları var. ANN uyumu bilimsel retrieval doğruluğu olarak yorumlanmayacak; relevance/recall veya öğrenme kazanımı raporlanmayacak.
+
+**Doğrulama:** Orijinal generator ile v2 split hash değerini yeniden ürettim; 95 soruluk plan-only koşusu, Python sözdizimi, sentetik özet ve eksik capture reddi regresyonu başarılı. GPU capture bu çalışma ortamında yapılmadı; yerel WSL komutu bekleniyor.
+
+**Durum:** Teknik ölçüm planı hazır; önceki gold etiket doğrulama eksikleri korunuyor.
+
 ## LOG-107 — 2026-12-28
 
 **Konu:** Havuz dışı adayların ikinci kanıt incelemesi, V4 ön etiket seti ve keşifsel geliştirme hassasiyeti sınırları.
