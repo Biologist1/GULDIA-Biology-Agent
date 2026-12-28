@@ -1,3 +1,19 @@
+## LOG-107 — 2026-12-28
+
+**Konu:** Havuz dışı adayların ikinci kanıt incelemesi, V4 ön etiket seti ve keşifsel geliştirme hassasiyeti sınırları.
+
+**Gerçekleşen:** WSL ortamında ürettiğim ek arama raporunu aldım; SHA-256 değerini (8d54a3388fd586cf5d91449b183f32bed3596ce8d401bf391d0928de369b0bcf), 25 soru ve 6793 aktif pasaj kapsamını doğruladım. Dışarı aktarılan 208 soru–aday çiftini soruya özgü pasaj kesitleri ve seçilmiş tam metin kontrolleri ile YZ destekli ön incelemeden geçirdim. 94 destekleyici, 92 ilgisiz, 22 kararsız aday belirledim. Eski 709 havuz etiketine dokunmadan birleşik 917 çift için dağılımım 288 destekleyici, 573 ilgisiz, 56 kararsız oldu. V4 JSON SHA-256: 46efe46f697215df7c50d1d11f69bda1c0d10fabebbdcfdc56ce148c057f0524.
+
+**Yeni kanıt:** Ekolojik niş ve habitat ayrımında OpenStax Biology 2e PDF sayfa 1444'te kaynak edinimi ve türler arası etkileşim ile fiziksel yaşam ortamı ayrımına yönelik doğrudan dayanak buldum. Cevaplanabilirlik önerisi 18'den 19 soruya çıktı. C4 sorusunda aktarılan 10 eşleşmenin tamamı ilgisizdi; fotorespirasyon terimi için tanımlı sözlüksel aramada eşleşme yoktu. Bu sonucu aktif derlemde kesin bilgi yokluğu olarak sunmuyorum. C4 ve beş kapsam sınama sorusunun cevaplanabilirliği kesinleştirilmedi.
+
+**Keşifsel ölçüm:** 20 olağan geliştirme sorusunun ilk 10 sonucuna yönelik, mevcut YZ ön etiketleri koşulunda precision@10 alt–üst sınırlarını hesapladım: TR exact %49,0–57,5; TR HNSW %49,0–57,5; EN exact %53,5–61,5; EN HNSW %53,0–61,0; çift dilli exact %54,0–62,5; çift dilli HNSW %54,0–62,5. Her koşulun paydası 200 soru–sıra çiftidir. Sınırlar kararsız etiketlerin tamamının desteklememesi/desteklemesi senaryolarıdır; güven aralığı veya bağımsız uzman doğrulaması değildir. Aralıklar örtüştüğü için üstünlük sonucuna varmadım; recall hesabı yapmadım.
+
+**Uygulama:** `experiments/paper_ai_review_v4.py` betiğinde orijinal V3 etiketleri ve uzman/arama onayı korunarak ayrı V4 kaydı oluşturulmasını sağladım. Dosya bağlarını doğruladım, mevcut insan işaretlerinin üzerine yazılmasını engelledim. Python sözdizimi, gerçek yüklenmiş veriler ile CLI dönüşümü ve bayt eşitliği, koruma regresyonu ve mevcut 27/27 test başarılı.
+
+**Karar:** 433 eşleşmenin 225'i rapora alınmadığından inceleme tam derlem doğrulaması değildir. 56 kararsız çift ve bağımsız uzman doğrulaması beklemektedir. Nihai gold etiketlerini oluşturmadım ve 95 test sorusunu çalıştırmadım.
+
+**Durum:** V4 ön değerlendirme ve keşifsel duyarlılık ölçümü hazır.
+
 ## LOG-106 — 2026-12-28
 
 **Konu:** Aktif pilot derlemde geliştirme soruları için havuz dışı toplu sözlüksel arama.
