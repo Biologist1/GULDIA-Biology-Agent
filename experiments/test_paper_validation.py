@@ -57,6 +57,23 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(result["ann_overlap"]["tr@10"],.9)
             cp.write_text(json.dumps(dict(question_file_sha256="wrong",records=[])))
             with self.assertRaises(ValueError):v.score_retrieval(gp,cp,dp)
+    def test_development_scoring_explicit(self):
+        draft=next(r for r in rows() if r["proposed_split"]=="dev")
+        gold={**draft,"approved":True,"reviewer":"synthetic","answerable":True,
+              "gold_ids":["x0"],"expected_claims":["fixture"]}
+        dp=self.jsonl("dev.jsonl",[draft]); gp=self.jsonl("gold.jsonl",[gold])
+        ids=[f"x{i}" for i in range(10)]
+        (self.root/"chunk_ids.json").write_text(json.dumps(ids))
+        ranking={f"{s}_{m}":ids for s in v.STRATEGIES for m in ("exact","hnsw")}
+        cp=self.root/"pool.json"
+        cp.write_text(json.dumps(dict(question_file_sha256=v.sha(dp),
+                                     records=[dict(question_id=draft["question_id"],rankings=ranking)])))
+        with patch.object(v,"PILOT",self.root):
+            with self.assertRaises(ValueError): v.score_retrieval(gp,cp,dp)
+            result=v.score_retrieval(gp,cp,dp,"dev")
+            self.assertEqual(result["split"],"dev")
+            self.assertEqual(result["n"],1)
+            self.assertEqual(result["metrics"]["tr_exact@10"]["recall"],1.0)
     def test_fusion_selection_is_conditional(self):
         audio=self.root/"fixture.wav";audio.write_bytes(b"synthetic")
         sh=v.sha(audio)
