@@ -38,6 +38,22 @@ class ReviewTests(unittest.TestCase):
         self.assertNotIn("rankings", q)
         self.assertEqual(len(q["candidates"]), 20)
         self.assertEqual(self.review.search("fixture")["total"], 21)
+    def test_incomplete_draft_can_be_saved(self):
+        d=self.full(); d.update(approved=False, reviewer="", answerable=None,
+                                labels={"0":"uncertain"}, search_checked=False, search_note="")
+        r=self.review.save(self.qid,d)
+        self.assertFalse(r["approved"])
+        self.assertEqual(self.make().question(self.qid)["review"]["labels"],{"0":"uncertain"})
+    def test_failed_write_keeps_previous_state(self):
+        from unittest.mock import patch
+        d=self.full();d["approved"]=False
+        self.review.save(self.qid,d)
+        old=self.state.read_bytes()
+        d["reviewer"]="new"
+        with patch("paper_review_server.atomic_json",side_effect=OSError("fixture")):
+            with self.assertRaises(OSError):self.review.save(self.qid,d)
+        self.assertEqual(self.state.read_bytes(),old)
+        self.assertEqual(self.review.question(self.qid)["review"]["reviewer"],"synthetic")
     def test_unreviewed_export(self):
         with self.assertRaises(ValueError):
             self.review.export()
