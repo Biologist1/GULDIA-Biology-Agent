@@ -6,6 +6,28 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-101 — 2026-12-28
+
+**Aşama:** NLP-08.9.16 — ANN örtüşme denetimim ve kör uzman etiketleme altyapım.
+
+**Gerçekleşen:** Yerel geliştirme aday dosyamı dev soru dosyasının SHA-256 değeri ve 25 benzersiz soru kimliğiyle eşleştirdim. Altı sıralamanın her birinin 20 farklı ID içerdiğini doğruladım. Exact cosine ile HNSW top-10 aday kesişimini gold etiketlerden bağımsız hesapladım.
+
+| Dil stratejisi | ANN Overlap@10 | Top-1 eşleşme |
+|---|---:|---:|
+| Türkçe | %97.2 (243/250) | 24/25 |
+| İngilizce | %98.4 (246/250) | 25/25 |
+| Çift dilli | %98.0 (245/250) | 25/25 |
+
+**Ön yorum:** Üç stratejide exact sonuçlara göre 734/750 top-10 kesişim oluşumu (%97.87) var. Top-1 eşleşmesi 74/75. Bunlar 25 geliştirme sorusuna ait ANN-Exact sıralama benzerliği; uzman relevance recall, bilimsel doğruluk veya bağımsız test sonucu değildir. 150 koşul listesi için gerçek relevance etiketleri henüz yok.
+
+**Geliştirme:** `experiments/paper_review_server.py` aracımla yalnız yerel loopback (127.0.0.1:7879) üzerinde dev adaylarını strateji/sıralama bilgisi olmadan deterministik karıştırılmış sırada gösteriyorum. Soru/şık ile açıklama pasajını ayırt eden insan değerlendirmesine göre ilgili/ilgisiz/kararsız etiketleri, beklenen iddialar, Türkçe anahtar terimler, değerlendirici kimliği ve corpus dışında değil aday havuzu dışında yapılan aktif-pilot ek kanıt aramasını kaydediyorum. Arama sözcük eşleşmesine dayanır ve kapsamın eksiksiz tarandığını kanıtlamaz. Uzman onayı için tüm adayların etiketlenmesi, belirsizliklerin çözülmesi, cevaplanabilirlik/ilgili kanıt tutarlılığı ve ek arama notu gerekir. Taslak ilerleme yerel, hash-bağlı JSON dosyasına kaydedilir; yalnız tamamı açıkça onaylandıktan sonra dev gold JSONL oluşturulur. Altı koşulun sıralamaları değerlendirme ekranında görünmez. Mevcut `retrieval-score` aracına açık `--split dev` seçeneği ekledim; varsayılan test davranışım korunuyor.
+
+**Doğrulama:** Yeni inceleme altyapısının 8 sentetik birim testi, mevcut validasyonun genişletilmiş 15 sentetik birim testi, Python syntax ve JavaScript syntax kontrolleri başarılı. Geçici yapay verili HTTP duman testi yerel sayfa/listesi, kör aday getirme, eksik token reddi ve yetkili taslak/onay kaydetmeyi kontrol etti. Gerçek WSL corpus'u ve tarayıcıda görsel kullanım doğrulaması henüz yapılmadı; sentetik etiketler bilimsel sonuç değildir. Çalışan uygulamama müdahale etmedim; corpus, pasajlar ve gerçek etiketleri GitHub'a göndermedim.
+
+**Sonraki adım:** WSL'de inceleme aracımı açıp mevcut 25 dev sorusunun adaylarını uzman değerlendirmesine sunacağım. Gerçek uzman onayı sonrasında dev relevance puanlarını hesaplayacağım; test verisi dahil edilmeden yöntem/ayarları sabitleyeceğim. AS1–AS4'ün gerçek veri, uzman değerlendirmesi ve tekrarlı testlerini tamamlamadan makale sonucunu oluşturmayacağım.
+
+**Durum:** Gerçek dev ANN örtüşmesi kaydedildi; kör etiketleme yazılımı hazır ve sentetik testleri başarılı. Gerçek gold etiketleri ve bağımsız test deneyleri bekliyor.
+
 ## LOG-100 — 2026-12-28
 
 **Aşama:** NLP-08.9.16 — AS2 geliştirme kümesinde ilk gerçek yerel retrieval ölçümü.
