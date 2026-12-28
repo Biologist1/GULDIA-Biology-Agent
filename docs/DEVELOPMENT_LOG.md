@@ -1,3 +1,15 @@
+## LOG-106 — 2026-12-28
+
+**Konu:** Aktif pilot derlemde geliştirme soruları için havuz dışı toplu sözlüksel arama.
+
+**Gerçekleşen:** Yerel WSL ortamımda research dalını `ea1093d` revizyonuna fast-forward güncelledim ve `python3 experiments/paper_ai_review_v3.py --find-extra` komutunu çalıştırdım. Terminal çıktısında V3 kayıt dosyasının oluştuğunu, 194 destekleyici, 481 ilgisiz ve 34 kararsız ön etiketin (709 çift) korunduğunu ve ek arama dosyasının başarıyla yazıldığını gördüm.
+
+**Ölçüm:** 25 sorunun 20 olağan biyoloji sorusunda toplam 433 soru–havuz dışı aday eşleşmesi elde ettim; bunların 208'ini sınırlı kaynak/sayfa çeşitliliği gözeten inceleme dosyasına aktardım. Sayılar eşsiz derlem pasajı sayısı değildir; aynı pasaj birden fazla soruyla eşleşebilir. C4 sorusunda 11 eşleşme/10 aktarılan aday, niş–habitat sorusunda 30 eşleşme/12 aktarılan aday oluştu. Beş kapsam sınama sorusu için tanımlı sözlüksel sorgularda eşleşme bulunmadı.
+
+**Sınır:** Bu terminal çıktısı aramanın yürütüldüğünü gösterir; ek adayların bilimsel içerik doğruluğu, yeterliliği ve ilgisi henüz incelenmedi. Sıfır sözlüksel eşleşmeyi derlemde kesin bilgi yokluğu olarak yorumlamıyorum. 225 seçilmeyen eşleşme inceleme raporunda yer almıyor. Nihai uzman onayı ve gold etiketleri henüz yok.
+
+**Durum:** `results/paper_validation/dev_extra_search_v3.json` yerel olarak üretildi. İçerik incelemesi için dosyanın aktarılması bekleniyor; 95 test sorusu henüz çalıştırılmadı.
+
 ## LOG-105 — 2026-12-28
 
 **Konu:** Geliştirme kümesinin YZ destekli ikinci pasaj ön incelemesi ve toplu ek kanıt arama hazırlığı.
