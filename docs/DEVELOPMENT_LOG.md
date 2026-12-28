@@ -1,3 +1,19 @@
+## LOG-110 — 2026-12-28
+
+**Konu:** Holdout aday dosyamın bağımsız teknik yeniden hesaplaması ve AI destekli geçici içerik ön incelemesi.
+
+**Gerçekleşen:** Yerel WSL'de ürettiğim 95 soruluk ham aday dosyasını dışarı aktardım. AI desteğiyle, 2850 soru–pasaj çifti ve 1860 benzersiz pasaj kimliği üzerinden teknik özeti yeniden hesapladım; rapor sözlüğünün tamamı birebir eşleşti. Dosya SHA-256 değerini doğruladım: `57dab6b78d94e1ced17159b95f798ec62de4e71a146808e7bf8f23bdf0f8e6fe`.
+
+**Teknik bulgu:** Olağan 80 biyoloji sorusunda her üç sorgu biçimi için HNSW ile Exact top-1 eşleşmesi 80/80 gerçekleşti. ANN overlap@10 sırasıyla TR %98,500; EN %99,125; çift dilli %99,500. Sentetik tanımlayıcıların bulunduğu 7 soruda sırasıyla %80,000, %88,571 ve %90,000; 8 uzmanlık kapsam sınamasında %97,500, %98,750 ve %97,500 oldu. Tüm uzmanlık sınamalarında HNSW medyanının Exact'ten daha yüksek olduğunu gördüm. Tek ölçümden kesin hız üstünlüğü çıkarmıyorum; ANN uyumu bilimsel relevance recall değildir.
+
+**AI ön inceleme:** `experiments/paper_test_ai_screen.py` ile tüm 2850 çift için içerik sözlüksel ipuçlarını taradım. AI, retrieval sırası ve skorlarını karar girdisi yapmadan seçilmiş pasaj kesitlerini değerlendirdi. 80 olağan sorunun 77'sinde birer geçici destek adayı belirledi; 43'ünde destek kısmi olarak işaretlendi, diğerlerinin tamlığı da doğrulanmadı. 2773 çift belirsiz kaldı. 7 sentetik tanımlayıcıya ait 225 adayda tanımlayıcı eşleşmesi bulunmadı; bu tüm corpus'ta yokluk kanıtı değildir. 8 uzmanlık sorusunun 261 adayında tüm belirlenen ipuçları bir arada bulunmadı; yanıtlanamazlık sonucuna varmadım. 3 olağan soru (genetics-03-r2, genetics-05-r2, ecology-20) için doğrudan destek belirlemedim.
+
+**Doğrulama:** Betiğin syntax kontrolü başarılı. Yüklenen ham dosyada çalıştırdım ve `test_ai_preliminary_review_v1.json` ürettim; 95/2850 sayısı, 77 geçici relevant ve 2773 uncertain doğrulandı. Çıktı SHA-256: `7e3a7675c9b73d5958ac683a34668f1abec0c1c6d988921e73b4ca6ab00baed8`. Betik yalnızca incelenen ham veri hash'inde çalışır; dosya üzerine yazmaz. Ham pasaj metinlerini depoya eklemedim.
+
+**Karar:** Test adaylarını model ayarı için kullanmayacağım. Gold etiket, uzman onayı, tam destek ve corpus kapsam/yokluk doğrulaması henüz tamamlanmadı. Bu aşamada relevance recall, bilimsel doğruluk veya halüsinasyon oranı iddia etmeyeceğim.
+
+**Durum:** AS2 teknik ölçümü doğrulandı; içerik değerlendirmesi keşifsel, eksper değerlendirmesi ve diğer araştırma soruları açık.
+
 ## LOG-109 — 2026-12-28
 
 **Konu:** 95 soruluk sabitlenmiş, etiketsiz teknik holdout ölçümünün tamamlanması.
