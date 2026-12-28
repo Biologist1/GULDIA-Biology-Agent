@@ -1,3 +1,21 @@
+## LOG-109 — 2026-12-28
+
+**Konu:** 95 soruluk sabitlenmiş, etiketsiz teknik holdout ölçümünün tamamlanması.
+
+**Gerçekleşen:** Yerel WSL ortamımda `6910e98` revizyonuna fast-forward güncelledim ve `.venv-rag/bin/python experiments/paper_holdout_engineering.py` komutunu çalıştırdım. RAG başlangıç süresi 12561,51 ms olarak kaydedildi. 95 soru için 2850 soru–aday pasaj çifti elde ettim. Aday ve teknik özet dosyaları başarıyla kaydedildi; terminalde mühendislik ölçümlerini gördüm. Aşağıdaki tablo kullanıcının yerel terminal çıktısına dayanmaktadır.
+
+| Sorgu | Exact medyan (ms) | HNSW medyan (ms) | Exact P95 (ms) | HNSW P95 (ms) | ANN overlap@10 (%) | Top-1 eşleşme |
+|---|---:|---:|---:|---:|---:|---:|
+| TR | 4,084 | 2,373 | 13,103 | 12,174 | 97,053 | 93/95 |
+| EN | 3,689 | 2,295 | 12,663 | 10,025 | 98,316 | 95/95 |
+| Çift dilli | 3,277 | 2,263 | 12,843 | 9,084 | 98,632 | 95/95 |
+
+**Ek ölçüm:** 95 ortak TR/EN embedding batch süresinin medyanı 49,889763 ms, P95 değeri 86,284789 ms ve ortalaması 53,443708 ms. Arama medyanında HNSW'nin exact'a göre azalışı TR %41,9, EN %37,8 ve çift dilli %30,9; oranlar gösterilen yuvarlanmış sürelerden hesaplandı. Bu, ölçülen çalışma koşulundaki arama zamanı karşılaştırmasıdır.
+
+**Yorum:** HNSW sonuçları exact vektör aramasına yüksek uyum gösterdi; bu biyolojik doğruluk, recall veya cevap güvenilirliği ölçümü değildir. Embedding batch ve arama gecikmeleri ilk işitilebilir ses veya uçtan uca sesli ajan performansı da değildir. Her soru ve koşul için tek capture; tekrarlı stres testi veya istatistiksel üstünlük testi değil. Test çıktısını yapılandırma seçiminde kullanmayacağım.
+
+**Durum:** AS2'nin teknik retrieval bölümü tamamlandı. Tam teknik özet JSON ve 2850 aday çiftinin içerik etiketleri ayrıca incelenecek. Altın standart relevance, AS1/AS3 doğrulamaları ve uçtan uca AS4 ölçümleri tamamlanmadı.
+
 ## LOG-108 — 2026-12-28
 
 **Konu:** V4 yerel doğrulaması ve etiketlerden bağımsız 95 soruluk teknik holdout ölçüm planının sabitlenmesi.
