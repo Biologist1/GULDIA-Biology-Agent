@@ -17,6 +17,16 @@ class ValidationTests(unittest.TestCase):
         p=self.root/name
         p.write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in values),encoding="utf-8")
         return p
+    def test_read_rows_unicode_separators(self):
+        values=[{"text":"alpha\u2028beta\u0085gamma\u2029delta"},
+                {"text":"literal escaped newline\nnext line"}]
+        path=self.jsonl("unicode.jsonl",values)
+        self.assertEqual(v.read_rows(path),values)
+    def test_read_rows_reports_malformed_physical_line(self):
+        p=self.root/"malformed.jsonl"
+        p.write_text('{"text":"alpha\u2028beta"}\nnot-json\n',encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"physical line 2"):
+            v.read_rows(p)
     def test_draft_counts(self):
         data=rows()
         self.assertEqual(len(data),120)
