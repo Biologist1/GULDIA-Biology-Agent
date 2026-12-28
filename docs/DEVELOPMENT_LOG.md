@@ -1,3 +1,15 @@
+## LOG-104 — 2026-12-28
+
+**Konu:** Pasaj değerlendirme arayüzündeki taslak kaydı ve uzman onayının ayrıştırılması.
+
+**Gerçekleşen:** Kaydet düğmelerinin çalışmadığı yönündeki bildirimi ele aldım. Kaydetme düğmelerini üst çubuğa da taşıdım; başarı, ağ/HTTP/oturum hatası ve uzman onayı eksiklerini görünür hale getirdim. Taslak kaydını eksik etiketlerle mümkün tuttum; uzman onayını kararsız etiket, cevaplanabilirlik ve gerçekten yapılmış ek arama koşullarına bağlı bıraktım. Kayıt sırasında alanları kilitledim; yalnızca kararsız/etiketsiz adayları gösteren filtre ekledim. Disk yazımı başarısızsa eski dosyayı ve bellekteki durumu korudum.
+
+**Doğrulama:** Python derleme ve JavaScript sözdizimi kontrollerini; 10 arayüz sunucusu ve 17 validasyon testi (27/27) ile tamamladım. Bunlar sentetik yerel testlerdir; kullanıcının WSL tarayıcısındaki özgül hata nedeni henüz doğrulanmadı.
+
+**Karar:** Mevcut çalışma durumunu değiştirmeden aynı dosyadan devam edeceğim. AI ön etiketleri ve kullanıcıyla genel yöntem mutabakatı, bağımsız uzman incelemesi veya corpus dışı aday araması yerine geçmez. Nihai gold etiketlerini ve test kümesi sonuçlarını henüz üretmedim. 
+
+**Durum:** Arayüz düzeltmesi araştırma dalında; kullanıcı ortamında yeniden başlatma ve gerçek taslak kaydı testi bekleniyor.
+
 # Mühendislik geliştirme günlüğü
 
 ## GULDIA — Biology Agent
