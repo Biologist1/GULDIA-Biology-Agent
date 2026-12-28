@@ -6,6 +6,35 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-100 — 2026-12-28
+
+**Aşama:** NLP-08.9.16 — AS2 geliştirme kümesinde ilk gerçek yerel retrieval ölçümü.
+
+**Gerçekleşen:** WSL'de araştırma dalımı 269913a commit'ine fast-forward ile eşitledim. V1 taslağımı koruyarak v2 dosyamı oluşturdum. 21 değişiklik, 120 madde, 25 dev/95 test dağılımı ve v2 SHA-256 `62db6efa963f12c8816eee11a73e22701a6611a5441005aa948b46192ada335e` geçici doğrulama çalışmasımla birebir eşleşti. Bu adımda test sorularına retrieval uygulamadım; yalnız 25 dev sorusunu ayrı dosyaya alıp altı koşulda mevcut 6793 pasajlık pilot indeksim üzerinde aday araması yaptım.
+
+**Donanım ön gözlemim:** RTX 5050 Laptop GPU, 8151 MiB toplam bellek; başlangıçta 0 MiB kullanım, %0 GPU kullanımı, 47 °C ve GPU süreçleri yok. BGE-M3 model yüklemesi başarılı; RAG initialization 14976.78 ms. Bu başlangıç gözleminden tepe VRAM veya eşzamanlı servis performansı çıkarmadım.
+
+**Ölçüm:** Her 25 dev sorusunda Türkçe, İngilizce, çift dilli sorgu × exact cosine/HNSW koşulları. Depth=20; sorgu başına altı yöntemin birleşik aday kümesinde tekrarlar kaldırılır. 25 tamamlanan soru ve toplam 709 soru–aday oluşumu kaydedildi (global benzersiz pasaj sayısı değildir).
+
+| Koşul | Ortalama arama (ms) | Medyan arama (ms) |
+|---|---:|---:|
+| TR exact | 1.770 | 1.521 |
+| TR HNSW | 3.233 | 2.946 |
+| EN exact | 1.681 | 1.524 |
+| EN HNSW | 2.616 | 2.587 |
+| Çift dilli exact | 1.655 | 1.483 |
+| Çift dilli HNSW | 2.812 | 2.568 |
+
+**Diğer ölçüm:** İki dilin sorgu embeddinglerinin birlikte oluşturulması ve normalizasyon/birleştirme dahil ortalama embedding aşaması 39.622 ms. Bu değer tek tek dil koşullarının bağımsız embedding maliyeti değildir.
+
+**Ön yorum:** Bu corpus boyutunda ve mevcut uygulamadaki birer arama ölçümünde üç dil stratejisinin tamamında exact araması ortalama olarak HNSW aramasından kısa sürdü. HNSW çağrısında ChromaDB erişim overhead'i de bulunmaktadır; farklı algoritma veya corpus boyutlarına genelleme yapmadım. Bu arama sürelerine cevap üretimi, ASR, ağ, ilk ses ve oynatma dahil değildir. Bir koşulu bilimsel olarak üstün veya nihai kazanan seçmedim.
+
+**Sınırlılık:** Gold pasaj etiketleri, bağımsız uzman incelemesi ve özel geçmiş deneylerin örtüşme kontrolü tamamlanmadı. Test kümesinin retrieval çıktısı üretilmedi. Dev gecikmelerini nihai test ve AS4 uçtan uca bulgusu olarak sunmayacağım. Tek koşul tekrarı nedeniyle istatistiksel anlamlılık iddia etmedim.
+
+**Sonraki adım:** Kaydedilen aday dosyasının soru kimliği/hash ve sıralama bütünlüğünü kontrol edip exact/HNSW ANN top-k örtüşmesini gold relevance metriklerinden ayrı hesaplayacağım. Geliştirme adaylarını strateji ve sıradan bağımsız olarak uzman etiketlemesine hazırlayacağım. Test ayarları ve gold değerlendirme protokolü sabitlenmeden test çalıştırmayacağım.
+
+**Durum:** AS2 geliştirme aday havuzu ve ilk arama süresi ölçümü tamamlandı; ANN bütünlük/örtüşme ve uzman relevance değerlendirmesi bekliyor.
+
 ## LOG-099 — 2026-12-28
 
 **Aşama:** NLP-08.9.16 — Benchmark soru ayrımında görünür veri sızıntısı ön kontrolü.
