@@ -138,8 +138,10 @@ class Review:
                  "expected_claims": claims, "key_terms": terms, "search_note": note,
                  "search_checked": data.get("search_checked") is True,
                  "approved": data.get("approved") is True}
-        self.state["reviews"][qid] = saved
-        atomic_json(self.state_path, self.state)
+        # Only report successful persistence after atomic file write.
+        updated = {**self.state, "reviews": {**self.state["reviews"], qid: saved}}
+        atomic_json(self.state_path, updated)
+        self.state = updated
         return saved
 
     def export(self):
@@ -167,9 +169,9 @@ HTML = r"""<!doctype html>
 :root{color-scheme:light;font:16px system-ui;color:#172626;background:#f4f6f5}
 body{max-width:1160px;margin:0 auto;padding:24px 20px 64px}h1{font-size:1.6rem;margin:0 0 12px}h2{font-size:1.2rem;margin:0 0 10px}header{position:sticky;top:0;background:#f4f6f5;padding:12px 0;z-index:2;border-bottom:1px solid #d6deda}button,input,select,textarea{font:inherit;border:1px solid #aebdb6;border-radius:6px;padding:8px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button.primary{background:#175c4d;color:white;border-color:#175c4d}button:disabled{opacity:.45;cursor:not-allowed}label{display:block;margin:8px 0;font-weight:600}textarea{width:100%;box-sizing:border-box;min-height:76px}section,article{background:white;padding:18px;margin:14px 0;border:1px solid #d6deda;border-radius:8px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row select{min-width:220px;max-width:100%}.text{white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}.small{font-size:.86rem;color:#526661}.selected{background:#e3f3eb;border-color:#20896c}.irrelevant{background:#f0f1f2;border-color:#879298}.uncertain{background:#fff4d0;border-color:#9b791c}.status{min-height:24px;font-weight:600}input[type=checkbox]{width:18px;height:18px} .wide{width:min(100%,600px)}
 </style>
-<header><h1>GÜLDİA — Pasaj değerlendirme</h1><div class="row"><select id="question"></select><button id="prev">Önceki</button><button id="next">Sonraki</button><span id="progress" class="small"></span></div></header>
+<header><h1>GÜLDİA — Pasaj değerlendirme</h1><div class="row"><select id="question"></select><button id="prev">Önceki</button><button id="next">Sonraki</button><span id="progress" class="small"></span></div><div class="row" style="margin-top:8px"><button id="topSave" class="primary">Taslağı kaydet</button><button id="topApprove">Uzman onayıyla kaydet</button><span id="topStatus" class="status" role="status" aria-live="polite">Yükleniyor…</span></div></header>
 <main><section><h2 id="tr"></h2><p id="en" class="small"></p><div id="passageProgress" class="small"></div><label>Değerlendiren uzman <input id="reviewer" placeholder="Ad / değerlendiren kodu"></label><p>Pasajın bir bilimsel iddiayı doğrudan destekleyip desteklemediğini değerlendir. Soru seçenekleri tek başına doğru bilgi sayılmaz. Kaynak adayları sıralamadan bağımsız karışık gösterilir.</p></section>
-<section><h2>Getirilen adaylar</h2><div id="cards"></div></section>
+<section><h2>Getirilen adaylar</h2><label><input type="checkbox" id="onlyUncertain"> Yalnızca kararsız / etiketsiz adayları göster</label><div id="cards"></div></section>
 <section><h2>Aktif corpus içinde ek kanıt ara</h2><div class="row"><input id="term" class="wide" placeholder="İngilizce sözcük veya terimler (| ile VE)"><button id="search">Ara</button></div><p id="searchInfo" class="small"></p><div id="hits"></div><div id="extra"></div></section>
 <section><h2>Soru değerlendirmesi</h2><label>Derlem kapsamında cevaplanabilirlik <select id="answer"><option value="">Henüz kararsız</option><option value="yes">Cevaplanabilir</option><option value="no">Cevaplanamaz</option></select></label>
 <label>Beklenen bilimsel iddialar (her satıra bir iddia)</label><textarea id="claims"></textarea><label>ASR anahtar terimleri (Türkçe soruda aynen geçen terimler, her satıra bir)</label><textarea id="terms"></textarea>
@@ -178,8 +180,15 @@ body{max-width:1160px;margin:0 auto;padding:24px 20px 64px}h1{font-size:1.6rem;m
 <script>
 const TOKEN="__TOKEN__", $=id=>document.getElementById(id);
 let overview=[], qid=null, labels={}, shown={}, saved={}, dirty=false;
-async function api(path, payload){const r=await fetch(path,payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':TOKEN},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||'İşlem başarısız');return j;}
-function status(t){$('status').textContent=t}
+async function api(path, payload){
+ const opts=payload===undefined?{cache:'no-store'}:{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-Review-Token':TOKEN},body:JSON.stringify(payload)};
+ let r;try{r=await fetch(path,opts)}catch(e){throw Error('Yerel sunucuya erişilemiyor. Terminali kontrol edip sayfayı yenile.')}
+ const raw=await r.text();let j;try{j=JSON.parse(raw)}catch(e){throw Error('Sunucu geçerli yanıt vermedi (HTTP '+r.status+'). Terminali kontrol et.')}
+ if(!r.ok){if(r.status===403)throw Error('Oturum geçersiz veya sunucu yeniden başlatılmış. Ctrl+F5 ile sayfayı yenile.');throw Error(j.error||'İşlem başarısız (HTTP '+r.status+')')}
+ return j;
+}
+function status(t,error=false){for(const id of ['status','topStatus']){const el=$(id);el.textContent=t;el.style.color=error?'#a22626':'#175c4d'}}
+function busy(on){document.querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=on)}
 function lines(id){return $(id).value.split(/\n/).map(s=>s.trim()).filter(Boolean)}
 function makeCard(c,parent){if(shown[c.id]?.includes(parent))return; (shown[c.id]??=[]).push(parent);
  const a=document.createElement('article'), meta=document.createElement('div'), txt=document.createElement('p'), row=document.createElement('div');meta.className='small';meta.textContent=c.source+' · PDF '+c.page+' · '+c.id.slice(0,12);txt.className='text';txt.textContent=c.text;row.className='row';
@@ -188,15 +197,35 @@ function makeCard(c,parent){if(shown[c.id]?.includes(parent))return; (shown[c.id
  for(const [val,name,cls] of choices){const b=document.createElement('button');b.textContent=name;b.dataset.value=val;b.dataset.cls=cls;b.onclick=()=>{labels[c.id]=val;dirty=true;document.querySelectorAll('article[data-cid="'+c.id+'"]').forEach(el=>{for(const bb of el.querySelectorAll('button'))bb.className=labels[c.id]===bb.dataset.value?bb.dataset.cls:''});updateCount()};row.append(b)}
  a.dataset.cid=c.id;a.append(meta,txt,row);parent.append(a);paint()
 }
-function updateCount(){const all=[...new Set(Object.keys(shown))];$('passageProgress').textContent=Object.keys(labels).length+' etiket · '+all.length+' görüntülenen aday/ek pasaj'}
+function updateCount(){const all=[...new Set(Object.keys(shown))], c=Object.values(labels);$('passageProgress').textContent=c.filter(x=>x==='relevant').length+' destekliyor · '+c.filter(x=>x==='irrelevant').length+' ilgisiz · '+c.filter(x=>x==='uncertain').length+' kararsız · '+all.length+' aday/ek pasaj';document.querySelectorAll('#cards article[data-cid]').forEach(el=>{el.hidden=$('onlyUncertain').checked&&['relevant','irrelevant'].includes(labels[el.dataset.cid])})}
 async function refresh(){overview=await api('/api/list');const old=$('question').value;$('question').replaceChildren(...overview.map(r=>{let o=document.createElement('option');o.value=r.id;o.textContent=(r.done?'✓ ':'')+r.id+' — '+r.question_tr;return o}));if(overview.some(r=>r.id===old))$('question').value=old;$('progress').textContent=overview.filter(x=>x.done).length+' / '+overview.length+' uzman onayı'}
 async function openQ(id){if(dirty&&!confirm('Kaydedilmemiş düzenlemeler var. Yine de geçilsin mi?')){$('question').value=qid;return}let d=await api('/api/question?id='+encodeURIComponent(id));qid=id;dirty=false;shown={};saved=d.review||{};labels={...(saved.labels||{})};$('question').value=id;$('tr').textContent=d.question.question_tr;$('en').textContent=d.question.question_en;$('reviewer').value=saved.reviewer||$('reviewer').value;$('answer').value=saved.answerable===true?'yes':saved.answerable===false?'no':'';$('claims').value=(saved.expected_claims||[]).join('\n');$('terms').value=(saved.key_terms||[]).join('\n');$('note').value=saved.search_note||'';$('checked').checked=!!saved.search_checked;for(let box of ['cards','hits','extra'])$(box).replaceChildren();$('searchInfo').textContent='';d.candidates.forEach(c=>makeCard(c,$('cards')));d.extra.forEach(c=>makeCard(c,$('extra')));updateCount();status(saved.approved?'Uzman onayı mevcut':'');}
-async function save(approved){try{const answer=$('answer').value;await api('/api/save',{id:qid,reviewer:$('reviewer').value,answerable:answer===''?null:answer==='yes',labels,expected_claims:lines('claims'),key_terms:lines('terms'),search_note:$('note').value,search_checked:$('checked').checked,approved});dirty=false;await refresh();$('question').value=qid;status(approved?'Uzman onayı kaydedildi':'Taslak kaydedildi')}catch(e){status(e.message)}}
+async function save(approved){
+ if(!qid){status('Önce bir soru yüklenmeli.',true);return}
+ if(approved){
+  const problems=[];
+  if(!$('reviewer').value.trim())problems.push('uzman adı');
+  if(!$('answer').value)problems.push('cevaplanabilirlik kararı');
+  if(Object.values(labels).includes('uncertain'))problems.push('kararsız pasajların çözülmesi');
+  if(!$('checked').checked||!$('note').value.trim())problems.push('gerçek ek corpus araması ve notu');
+  if($('answer').value==='yes'&&!lines('claims').length)problems.push('beklenen bilimsel iddialar');
+  if(problems.length){status('Uzman onayı için eksik: '+problems.join(', ')+'. Taslak kaydedebilirsin.',true);return}
+ }
+ busy(true);status('Kaydediliyor…');
+ try{
+  const answer=$('answer').value;
+  const result=await api('/api/save',{id:qid,reviewer:$('reviewer').value,answerable:answer===''?null:answer==='yes',labels,expected_claims:lines('claims'),key_terms:lines('terms'),search_note:$('note').value,search_checked:$('checked').checked,approved});
+  saved=result;dirty=false;
+  status(result.approved?'Uzman onayı kaydedildi.':'Taslak kaydedildi; uzman onayı bekliyor.');
+  try{await refresh();$('question').value=qid;}catch(e){status('Kayıt tamamlandı; soru listesi yenilenemedi: '+e.message,true)}
+ }catch(e){status('Kaydedilemedi: '+e.message,true)}finally{busy(false)}
+}
+ $('onlyUncertain').onchange=updateCount;
 for(const id of ['reviewer','answer','claims','terms','note','checked']){$(id).oninput=()=>dirty=true}
 $('question').onchange=()=>openQ($('question').value).catch(e=>status(e.message));
 for(const [key,delta] of [['prev',-1],['next',1]])$(key).onclick=()=>{let i=overview.findIndex(r=>r.id===qid)+delta;if(overview[i])openQ(overview[i].id).catch(e=>status(e.message))};
 $('search').onclick=async()=>{try{const d=await api('/api/search?term='+encodeURIComponent($('term').value));for(const k of Object.keys(shown)){shown[k]=shown[k].filter(el=>el!==$('hits'));if(!shown[k].length)delete shown[k]}$('hits').replaceChildren();$('searchInfo').textContent=d.total+' eşleşme; en fazla ilk 50 gösteriliyor. Gerekirse aramayı daralt.';d.results.forEach(c=>makeCard(c,$('hits')));updateCount()}catch(e){$('searchInfo').textContent=e.message}};
-$('save').onclick=()=>save(false);$('approve').onclick=()=>save(true);
+$('save').onclick=()=>save(false);$('approve').onclick=()=>save(true);$('topSave').onclick=()=>save(false);$('topApprove').onclick=()=>save(true);
 $('export').onclick=async()=>{try{if(dirty)throw Error('Önce mevcut düzenlemeleri kaydet');let d=await api('/api/export',{});status('Kaydedildi: '+d.path)}catch(e){status(e.message)}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 refresh().then(()=>openQ(overview[0].id)).catch(e=>status(e.message));
@@ -241,7 +270,7 @@ def serve(review, port):
                 self.send({"error": "Local host required"}, 403)
                 return
             try:
-                if self.headers.get("X-Review-Token") != token or self.headers.get("Content-Type") != "application/json":
+                if self.headers.get("X-Review-Token") != token or self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
                     self.send({"error": "Unauthorized request"}, 403)
                     return
                 length = int(self.headers.get("Content-Length", 0))
@@ -255,6 +284,8 @@ def serve(review, port):
                     self.send({"error": "Not found"}, 404)
             except (ValueError, KeyError, TypeError, FileExistsError) as e:
                 self.send({"error": str(e)}, 400)
+            except OSError as e:
+                self.send({"error": f"Yerel dosya yazılamadı: {e}"}, 500)
         def log_message(self, fmt, *args):
             # Do not log corpus search terms or reviewer content.
             return
