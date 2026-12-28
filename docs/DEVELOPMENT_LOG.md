@@ -6,6 +6,22 @@ Bu günlükte GÜLDİA projemin işlem tarihlerini, teknik kararlarımı,
 kanıtlarımı, test sonuçlarımı ve sonraki adımlarımı kaydediyorum.
 Doğrulanmamış sonuçları tamamlanmış olarak göstermiyorum.
 
+## LOG-099 — 2026-12-28
+
+**Aşama:** NLP-08.9.16 — Benchmark soru ayrımında görünür veri sızıntısı ön kontrolü.
+
+**Gerçekleşen:** Yerel WSL çıktımda 120 soruluk taslakta 25 geliştirme ve 95 test maddesi bulunduğunu doğruladım. Önceki retrieval geliştirme deneylerimi (LOG-020, LOG-049 ve sonraki exact/HNSW, reranking, çift dilli pilotlar, LOG-095) ve public kaynak ağacındaki bilimsel/ASR/yanıt test örneklerimi karşılaştırdım. Mitokondri, DNA replikasyonu, protein sentezi, mayoz, ATP, glikoliz, ışığa bağlı fotosentez, ekosistemde enerji akışı ve mutualizm gibi daha önce çalıştığım doğrudan veya kısmen örtüşen test hedeflerini temkinli biçimde dışlamak üzere 21 yeni Türkçe/İngilizce soru taslağı yazdım.
+
+**Tasarım:** `experiments/paper_prepare_split.py` betiğim orijinal generator ile birebir eşleşen etiketsiz v1 dosyasını kabul eder; 21 eski test kimliğini emekliye ayırıp -r2 son ekli 21 yeni kimlik üretir. Geliştirme satırlarını, diğer soruları ve konu/split dengesini değiştirmez. V1 silinmez; v2 ve değişiklik manifesti ayrı, yalnız yerel dosyalara yazılır. Kaynak ve hedef SHA-256 değerleri, eski/yeni kimlikler ve değişiklik gerekçeleri kaydedilir. Üzerine yazma reddedilir. Henüz ne uzman onayı ne gold pasajlar ne de cevaplanabilirlik işaretlenmiştir.
+
+**Doğrulama:** Salt okunur public kaynaklardan geçici dizinde üretilen generator v1 ile dört bağımsız kontrol başarılı: 120 soru, 95/25 dağılım ve 21 değişiklik ile kaynak dosyanın korunması; iki ayrı üretimde aynı v2 SHA-256; mevcut dosyanın üzerine yazma reddi; değiştirilmiş v1 girdisinin reddi. Geçici v2 SHA-256: `62db6efa963f12c8816eee11a73e22701a6611a5441005aa948b46192ada335e`. Gerçek WSL ortamında yeni betiği henüz çalıştırmadım; model, GPU ve corpus araması bu adımda yapılmadı.
+
+**Sınırlılık ve karar:** Bu, erişebildiğim pilot ve test örneklerinden yola çıkan muhafazakâr ön taramadır; yerel özel ASR kayıtları, diğer geçmiş soru setleri, yeni çeviri çiftleri ve kalan içerik örtüşmesi için kontrol bekliyor. Kurgusal tanımlayıcıların dev/test içinde aynı şablonu paylaşması nedeniyle kapsam deneyini ayrı tabaka olarak raporlayacağım. Nihai test seti henüz dondurulmadı. V2 adayları uzman incelemesi ve kapsam doğrulaması bekliyor. Eski çalışmaları tekrar test başarısı gibi sunmayacağım.
+
+**Sonraki adım:** Yerel WSL'de v2 dosyasını ve manifesti oluşturup SHA-256/dengesini karşılaştıracağım; kalan özel geliştirme örnekleriyle örtüşmeyi denetleyip split/çevirileri aday aramasından önce sabitleyeceğim. Retrieval koşulları ve gold etiketleme bundan sonra yürütülecek.
+
+**Durum:** V2 taslak hazırlama altyapısı tamamlandı; yerel doğrulama ve bağımsız benchmark onayı bekleniyor.
+
 ## LOG-098 — 2026-12-28
 
 **Aşama:** NLP-08.9.15 — Canlı pilot kaynak denetimini kapatma ve kontrollü benchmark hazırlığı.
