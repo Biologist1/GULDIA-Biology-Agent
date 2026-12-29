@@ -1,3 +1,20 @@
+## LOG-112 — 2026-12-29
+
+**Konu:** AS1 sesli sorgu kaynaklı bilgi erişimi sıralama değişiminin yerel ölçümü.
+
+**Gerçekleşen:** `experiments/paper_as1_retrieval_stability.py` betiğimi yerel WSL/GPU ortamında çalıştırdım. Daha önce ürettiğim bağımsız ASR sınamasındaki altı biyoloji kaydına ait dört yapılandırmayı (24 eşleştirilmiş karşılaştırma) aynı 6.793 pasajlık BGE-M3 Exact Cosine havuzunda referans metinlerle karşılaştırdım. RAG başlangıç süresi 14.086,9 ms olarak kaydedildi. Sonuç dosyam `results/paper_validation/as1_asr_retrieval_stability_v1.json` adresinde yerelde tutulmaktadır.
+
+| Yapılandırma | WER (%) | CER (%) | Terim tanıma (%) | Top-1 eşleşme | Overlap@5 (%) | Overlap@10 (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Kontrol | 51,2698 | 9,0985 | 41,6667 | 3/6 | 53,3333 | 58,3333 |
+| Initial Prompt | 37,3810 | 5,1703 | 58,3333 | 3/6 | 70,0000 | 66,6667 |
+| Hotwords | 39,7619 | 6,2814 | 41,6667 | 2/6 | 60,0000 | 58,3333 |
+| Hibrit | 37,3810 | 5,1703 | 58,3333 | 3/6 | 70,0000 | 66,6667 |
+
+**Bulgum:** Initial Prompt ve hibrit koşullarda kontrol koşuluna göre Overlap@5 16,67 yüzde puan, Overlap@10 8,33 yüzde puan arttı. İlk sıra eşleşmesi 3/6 düzeyinde değişmedi. Hiçbir yapılandırmada boş ASR sorgusu oluşmadı.
+
+**Sınırlılık:** Altı ses kaydına dayalı betimsel pilot sonuçtur. Temiz referansın sıralamasına göre teknik uyum ölçtüm. Uzman onaylı pasaj etiketlerine dayalı bilimsel Recall@10, çift-ASR'nin göreli üstünlüğü veya nedensel hata etkisi gösterilmedi. Özet sonuçları WSL terminal çıktısından aktardım; yereldeki ham JSON ve hash kayıtlarını bu GitHub günlüğüne yüklemedim.
+
 ## LOG-111 — 2026-12-29
 
 **Konu:** AS1 kapsamında mevcut bağımsız Whisper deneyimin bilgi erişimine etkisini değerlendirme altyapısı.
